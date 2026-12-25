@@ -501,8 +501,28 @@
         <div class="space-y-12">
           <section>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-ink/15 dark:border-dark-line pb-2">
-              <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-dark-ink">Ingredienti</h2>
-              <span class="no-print scalable-sm text-muted dark:text-dark-muted">Spunta mentre cucini</span>
+              <div class="flex items-baseline gap-3">
+                <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-dark-ink">Ingredienti</h2>
+                <span class="no-print scalable-sm text-muted dark:text-dark-muted">Spunta mentre cucini</span>
+              </div>
+              <button id="toggle-ingredients-edit-btn" class="no-print text-xs text-terracotta dark:text-dark-terracotta hover:underline font-medium">
+                Modifica ingredienti
+              </button>
+            </div>
+            <div id="ingredients-edit-panel" class="hidden no-print mb-5 p-4 bg-panna dark:bg-dark-bg border border-ocra dark:border-dark-ocra rounded-sm space-y-2.5">
+              <label for="ingredients-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">
+                Un ingrediente per riga
+              </label>
+              <textarea id="ingredients-input" rows="7" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="reset-ingredients-btn" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta underline">
+                  Ripristina originale
+                </button>
+                <div class="flex gap-2">
+                  <button id="cancel-ingredients-btn" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+                  <button id="save-ingredients-btn" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta dark:bg-dark-terracotta text-white rounded-sm">Salva modifiche</button>
+                </div>
+              </div>
             </div>
             <ul id="detail-ingredients" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
               <!-- Popolato da JS -->
@@ -510,10 +530,35 @@
           </section>
 
           <section>
-            <div class="text-center mb-10 pt-4">
+            <div class="text-center mb-6 pt-4">
               <h2 class="font-serif uppercase tracking-wider text-3xl sm:text-4xl text-ink dark:text-dark-ink">
                 Preparazione
               </h2>
+              <button id="toggle-steps-edit-btn" class="no-print mt-2 text-xs text-terracotta dark:text-dark-terracotta hover:underline font-medium">
+                Modifica preparazione
+              </button>
+            </div>
+
+            <!-- Avviso preparazione segnaposto -->
+            <div id="placeholder-steps-banner" class="hidden max-w-3xl mx-auto mb-6 p-3.5 bg-ocra/15 dark:bg-dark-ocra/15 border border-ocra dark:border-dark-ocra rounded-sm text-center scalable-sm text-ink dark:text-dark-ink">
+              <strong>Preparazione segnaposto</strong> — procedimento originale non presente negli appunti. Puoi completarlo cliccando su &ldquo;Modifica preparazione&rdquo;.
+            </div>
+
+            <!-- Pannello modifica preparazione -->
+            <div id="steps-edit-panel" class="hidden no-print max-w-3xl mx-auto mb-8 p-4 bg-panna dark:bg-dark-bg border border-ocra dark:border-dark-ocra rounded-sm space-y-2.5">
+              <label for="steps-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">
+                Un passaggio (step) per riga
+              </label>
+              <textarea id="steps-input" rows="6" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="reset-steps-btn" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta underline">
+                  Ripristina originale
+                </button>
+                <div class="flex gap-2">
+                  <button id="cancel-steps-btn" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+                  <button id="save-steps-btn" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta dark:bg-dark-terracotta text-white rounded-sm">Salva modifiche</button>
+                </div>
+              </div>
             </div>
 
             <div id="detail-steps" class="max-w-3xl mx-auto space-y-8">
@@ -671,44 +716,42 @@
       { id: 'frittelle-ciliegine-candite', title: 'Frittelle alle ciliegine candite', category: 'Fritti e Carnevale', page: 'Pag. 11', pageNum: 11, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Ciliegie', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina bianca', '80 gr. burro', '60 g. zucchero', '6 uova', 'Vino bianco', '2 cucchiai Kirsch', 'Ciliegie candite', 'Sale', '2 bustine zucchero vanigliato', 'Olio'], steps: ['Impastate tutti gli ingredienti come la pasta delle tagliatelle.', 'Spianate sottile e tagliate dischetti rotondi.', 'Sovrapponeteli a due a due schiacciandoli al centro.', 'Friggete, asciugate, spolverizzate di zucchero a velo e decorate con ciliegine candite.'] },
       { id: 'frittelle-uva-sultanina', title: 'Frittelle all’uva sultanina', category: 'Fritti e Carnevale', page: 'Pag. 12', pageNum: 12, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Uvetta', 'Rum'], anecdote: '', ingredients: ['125 g. farina', '175 g. zucchero', '25 g. burro', '1 uovo', '½ bicchiere vino bianco', '1 bicchierino rum', '50 g. uva sultanina', 'Olio', 'Zucchero al velo vanigliato'], steps: ['Fate rinvenire l’uvetta in acqua tiepida e macerate mezz’ora nel liquore.', 'Preparate la pastella con farina, burro fuso, vino e zucchero.', 'Unite tuorlo, uvetta e infine albume montato a neve.', 'Friggete a cucchiaiate e servite calde con zucchero a velo.'] },
       { id: 'cassata', title: 'Cassata', category: 'Torte e Crostate', page: 'Pag. 14', pageNum: 14, icon: 'cassata', traits: ['forno', 'liquore', 'tradizione'], tags: ['Mandorle', 'Scacchiera'], anecdote: '', ingredients: ['Sugna', 'Farina bianca gr. 300', 'Zucchero gr. 150', 'Bustina lievito [? 1]', 'Uova 2', 'Mandorle gr. 200', '1 limone grattugiato', '1 uovo', 'Zucchero gr. 200', 'Vermouth o liquore'], steps: ['Impastate la base e disponete la sfoglia nella teglia imburrata.', 'Impastate le mandorle con limone, uovo, zucchero e vermouth e spalmate sulla base.', 'Con la pasta rimasta create strisce a scacchiera e infornate.'] },
-      { id: 'torta-broccata', title: 'Torta broccata alle mandorle croccanti', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'crostata', traits: ['forno', 'frutta', 'senza_lattosio'], tags: ['Mandorle', 'Caramello'], anecdote: '', ingredients: ['Gr. 300 farina', 'Gr. 150 margarina Gradina', 'Gr. 300 zucchero', '1 uovo', 'Buccia limone', 'Sale', '1 mela', 'Gr. 150 mandorle sgusciate'], steps: ['Impastate farina, margarina fusa, 150 gr. zucchero, uovo, sale e limone.', 'Stendete in teglia e adagiate la mela a fettine sottilissime.', 'Caramellate sul fuoco i 150 gr. di zucchero rimasti con le mandorle, versate sopra e cuocete 45 minuti.'] },
-      { id: 'zelten-trentino', title: 'Zelten del Trentino', category: 'Torte e Crostate', page: 'Pag. 16-17', pageNum: 16, icon: 'zelten', traits: ['forno', 'frutta', 'tradizione'], tags: ['Natale', 'Fichi secchi'], anecdote: 'Più buono dopo 5-6 giorni, conservato avvolto in carta oleata.', ingredients: ['250 gr. fichi secchi', '150 gr. margarina Gradina', '200 gr. zucchero', '400 gr. farina', '3 uova', '100 gr. noci', '100 gr. uva sultanina', '50 gr. pinoli', '100 gr. mandorle', '50 gr. cedro candito', '1 bustina lievito', '1 dl. latte'], steps: ['Mettete i fichi a bagno nel latte la sera prima.', 'Battete margarina e zucchero, unite uova, farina e lievito.', 'Incorporate fichi, latte, frutta secca e canditi.', 'Decorate con mandorle e noci, pennellate di tuorlo e cuocete a 200° per 60 minuti.'] },
-      { id: 'pasta-lievitata', title: 'Pasta lievitata (Base)', category: 'Lievitati e Basi', page: 'Pag. 18', pageNum: 18, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Base', 'Brioche'], anecdote: '', ingredients: ['500 gr. farina', '450 gr. burro', '6 uova', '2 cucchiai zucchero', '15-20 gr. lievito di birra'], steps: ['Sciogliete il lievito di birra nel latte (15 gr. d’estate, 20 gr. d’inverno).', 'Procedete con panino di lievitazione, riposi e frigorifero secondo gli appunti originali.'] },
-      { id: 'brioches-baba', title: 'Brioches da colazione / Impasto da babà', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi per brioches o versate nello stampo per babà.', 'Cuocete 25 minuti a forno medio.'] },
-      { id: 'pasta-fritta', title: 'Pasta fritta (Base)', category: 'Lievitati e Basi', page: 'Pag. 20', pageNum: 20, icon: 'fritti', traits: ['fritto', 'liquore'], tags: ['Base', 'Fritti'], anecdote: '', ingredients: ['250 gr. farina', '2 uova', '2 bicchieri acqua o latte', '2 cucchiai burro fuso', '½ cucchiaino sale', 'Liquore a piacere'], steps: ['Amalgamate gli ingredienti fino a ottenere una pastella liscia e fate riposare prima di friggere.'] },
-      { id: 'frittelle-mele-soffiate', title: 'Frittelle di mele / Frittelle soffiate', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
-      { id: 'pasta-frolla-1', title: 'Pasta Frolla (1)', category: 'Lievitati e Basi', page: 'Pag. 22', pageNum: 22, icon: 'crostata', traits: ['forno', 'tradizione'], tags: ['Base', 'Crostate'], anecdote: '', ingredients: ['250 gr. farina', '200 gr. burro', '100 gr. zucchero', '1 tuorlo d’uovo', 'Sale'], steps: ['Amalgamare gli ingredienti e lasciare riposare 1 ora circa.'] },
-      { id: 'pasta-frolla-2', title: 'Pasta Frolla (2) per crostate di frutta', category: 'Lievitati e Basi', page: 'Pag. 23', pageNum: 23, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Base', 'Limone'], anecdote: '', ingredients: ['250 gr. farina', '150 gr. burro', '100 gr. zucchero', '[? 2] uova intere', 'Scorza di ½ limone'], steps: ['Impastate rapidamente e lasciate riposare in frigo per 1 ora circa.'] },
-      { id: 'dolce-casalingo', title: 'Dolce casalingo', category: 'Torte e Crostate', page: 'Pag. 24', pageNum: 24, icon: 'torta', traits: ['forno', 'liquore', 'tradizione'], tags: ['Grande dose', 'Vermouth'], anecdote: '', ingredients: ['1200 gr. farina di frumento', '600 gr. farina bianca', '1200 gr. zucchero', '[? Sugna]', 'Bustine lievito Bertolini', '8 uova', 'Vermouth'], steps: ['Impastate tutti gli ingredienti secondo le dosi di casa e cuocete in forno.'] },
-      { id: 'crostata-fragole', title: 'Crostata di fragole', category: 'Torte e Crostate', page: 'Pag. 25', pageNum: 25, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Fragole', 'Panna'], anecdote: '', ingredients: ['[? 300] gr. farina', '[? 200] gr. zucchero', 'Burro', 'Uova', 'Limone', 'Lievito Vanigliato Bertolini', '500 gr. fragole', 'Panna', 'Pistacchio'], steps: ['Cuocete la base circa 40 min a calore moderato, poi decorate con panna, fragole e pistacchio.'] },
-      { id: 'torta-jovecita', title: 'Torta Jovecita / di crema', category: 'Torte e Crostate', page: 'Pag. 26-27', pageNum: 26, icon: 'torta', traits: ['forno', 'liquore'], tags: ['Bignè', 'Crema', 'Festa'], anecdote: 'Una delle torte più scenografiche del quaderno, con 22 bignè piccoli.', ingredients: ['350 gr. farina', '200 gr. zucchero', 'Uova', 'Latte', 'Crema Novolina', 'Caffè ristretto', 'Crema marzapane', '22 bignè piccoli', 'Cacao', 'Panna montata', 'Mandorle dolci'], steps: ['Cuocete la base per ~50 minuti, poi farcite e coprite con crema, caffè, bignè, panna e mandorle.'] },
-      { id: 'zabaione-spumante', title: 'Zabaione allo spumante Brut natural', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 28', pageNum: 28, icon: 'crema', traits: ['liquore', 'senza_lattosio', 'tradizione'], tags: ['Bagnomaria', 'Spumante'], anecdote: 'La ricetta cita esplicitamente lo Spumante Durello Zonin.', ingredients: ['Tuorli d’uovo', '200 gr. zucchero', 'Durello Spumante Zonin'], steps: ['Montate tuorli e zucchero con lo spumante cuocendo a bagnomaria fino a consistenza spumosa.'] },
-      { id: 'panna-di-mele', title: 'Torta di frutta / Panna di mele', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 29', pageNum: 29, icon: 'crema', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Fichi'], anecdote: '', ingredients: ['3 grosse mele', '4 fichi', 'Arancia', 'Limone', 'Farina', 'Latte', 'Zucchero', 'Liquore'], steps: ['Cuocete ½ kg di mele al forno, setacciatele e montatele con albume a neve.'] },
-      { id: 'gelato-inverno', title: 'Gelato d’inverno', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 30', pageNum: 30, icon: 'granita', traits: ['liquore'], tags: ['Caffè', 'Rum'], anecdote: '', ingredients: ['250 gr. burro', '250 gr. zucchero', 'Tuorli', '4 bustine zucchero vanigliato', '2 tazze caffè tiepido', '2 bicchierini rum', '3 etti biscotti nel vermouth'], steps: ['Montate crema di burro, zucchero, tuorli, caffè e rum; alternate con biscotti imbevuti nel vermouth.'] },
-      { id: 'crostate-mele', title: 'Crostate di mele', category: 'Torte e Crostate', page: 'Pag. 31', pageNum: 31, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Mele', 'Frolla'], anecdote: '', ingredients: ['Pasta frolla', 'Mele', 'Zucchero', 'Latte', 'Farina'], steps: ['Foderate la teglia con pasta frolla, farcite con mele e cuocete a fuoco basso.'] },
-      { id: 'pasta-crespelle', title: 'Pasta per crespelle dolci', category: 'Lievitati e Basi', page: 'Pag. 32', pageNum: 32, icon: 'rotolo', traits: ['tradizione'], tags: ['Base', 'Crêpes'], anecdote: '', ingredients: ['250 gr. farina', 'Burro', 'Uova intere', '½ litro latte', 'Sale', '50 gr. zucchero vanigliato'], steps: ['Mescolate tutti gli ingredienti fino a ottenere una pastella liscia e cuocete in padella.'] },
-      { id: 'torta-sacher', title: 'Torta Sacher', category: 'Torte e Crostate', page: 'Pag. 33-34', pageNum: 33, icon: 'torta', traits: ['forno', 'tradizione'], tags: ['Cioccolato', 'Albicocca'], anecdote: '', ingredients: ['300 gr. cioccolato fondente', '6 uova', '300 gr. zucchero', '150 gr. farina', '150 gr. burro', 'Sale', '½ vasetto gelatina albicocca'], steps: ['Cuocete a 150°-160°, farcite con gelatina di albicocca e ricoprite di glassa al cioccolato.'] },
-      { id: 'torta-rose', title: 'Torta di rose', category: 'Lievitati e Basi', page: 'Pag. 35', pageNum: 35, icon: 'rotolo', traits: ['forno', 'tradizione'], tags: ['Ricotta', 'Limone'], anecdote: '', ingredients: ['500 gr. farina', '100 gr. zucchero', '300 gr. ricotta', 'Sale', '1 busta lievito', '60 gr. burro', '3 uova', '1 limone'], steps: ['Sfogliate con burro e limone, formate rotoli a rosa e cuocete in forno.'] },
-      { id: 'torta-farcita-mele', title: 'Torta farcita di mele', category: 'Torte e Crostate', page: 'Pag. 37-38', pageNum: 37, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Cannella', 'Brandy'], anecdote: '', ingredients: ['250 gr. farina', '250 gr. zucchero', 'Burro', 'Uova', 'Mandorle tritate', 'Limone', 'Brandy', 'Cannella', 'Lievito', 'Mele'], steps: ['Unite tutti gli ingredienti e le mele, poi cuocete in forno a 180° per circa 1 ora.'] },
-      { id: 'tiramisu', title: 'Tiramisù', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 39', pageNum: 39, icon: 'tiramisu', traits: ['liquore', 'tradizione'], tags: ['Mascarpone', 'Caffè'], anecdote: 'Ricetta tramandata dalla zia Franca', ingredients: ['500 gr. mascarpone', 'Savoiardi', 'Uova', '[? 150] gr. zucchero', 'Caffè', 'Marsala', 'Cacao'], steps: ['Montate tuorli e zucchero con il mascarpone.', 'Alternate savoiardi bagnati nel caffè e marsala alla crema, infine cacao amaro.'] },
-      { id: 'baci-di-ricotta', title: 'Baci di ricotta', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 41', pageNum: 41, icon: 'biscotti', traits: ['liquore'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', ingredients: ['100 gr. biscotti', '150 gr. ricotta', 'Cioccolato fondente', 'Zucchero', 'Mandorle', 'Brandy', 'Codette'], steps: ['Amalgamate gli ingredienti, formate delle palline e passatele nelle codette.'] },
-      { id: 'torta-bianca', title: 'Torta bianca', category: 'Torte e Crostate', page: 'Pag. 45', pageNum: 45, icon: 'torta', traits: ['forno'], tags: ['Soffice', 'Vaniglia'], anecdote: '', ingredients: ['Burro', '200 gr. zucchero', 'Farina', '75 gr. fecola', '3 albumi', '1 bust. vaniglia', '2 cucchiaini lievito', '1 bicchiere latte'], steps: ['Amalgamate gli ingredienti e cuocete in forno a 180° per circa 40 minuti.'] },
-      { id: 'mousse-fragole', title: 'Mousse di fragole', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 51', pageNum: 51, icon: 'crema', traits: ['frutta'], tags: ['Fragole', 'Panna'], anecdote: '', ingredients: ['250 gr. fragole', '150 gr. panna fresca', '1 bianco d’uovo', 'Zucchero', 'Succo limone'], steps: ['Frullate le fragole con zucchero e limone, incorporate panna e albume montati; riposo in frigo una notte.'] },
-      { id: 'torta-mandorle', title: 'Torta alle mandorle', category: 'Torte e Crostate', page: 'Pag. 55', pageNum: 55, icon: 'torta', traits: ['forno'], tags: ['Mandorle', 'Panna'], anecdote: '', ingredients: ['Uova', '200 gr. zucchero', '200 gr. panna liquida', '250 gr. farina', '1 bustina lievito', 'Glassa: burro, zucchero, mandorle, latte'], steps: ['Cuocete la base e completate con la glassa alle mandorle.'] },
-      { id: 'chiacchiere', title: 'Chiacchiere', category: 'Fritti e Carnevale', page: 'Pag. 60', pageNum: 60, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Carnevale', 'Limone'], anecdote: '', ingredients: ['Farina', 'Lievito di birra', '4 uova', '100 gr. burro', '3 limoni grattugiati', '300 gr. zucchero', '1 bicchiere latte', 'Olio'], steps: ['Impastate tutti gli ingredienti, tagliate a ventaglietti e friggete.'] },
-      { id: 'torta-a-sorpresa', title: 'Torta a sorpresa', category: 'Torte e Crostate', page: 'Pag. 61', pageNum: 61, icon: 'torta', traits: ['forno'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', ingredients: ['200 gr. biscotti secchi', '200 gr. burro', '200 gr. ricotta', 'Panna fresca', '150 gr. cioccolato fondente', 'Latte', '3 tuorli', '50 gr. farina 00', '50 gr. zucchero', 'Albumi'], steps: ['Lavorate i biscotti con il burro e farcite con la crema di ricotta e cioccolato secondo appunti originali.'] },
-      { id: 'torta-mele-golden', title: 'Torta di mele', category: 'Torte e Crostate', page: 'Pag. 62', pageNum: 62, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Frutta secca'], anecdote: '', ingredients: ['1 kg mele golden', '200 gr. farina', '150 gr. zucchero', '100 gr. liquore', '80 gr. frutta secca', '2 uova', '1 bustina lievito', 'Limone'], steps: ['Unite gli ingredienti alle mele tagliate e cuocete in forno a 180° per ~60 min.'] },
-      { id: 'bombolotti-messinese', title: 'Bombolotti alla messinese', category: 'Fritti e Carnevale', page: 'Pag. 63-64', pageNum: 63, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Cacao', 'Cannella'], anecdote: '', ingredients: ['500 gr. riso', 'Latte', '2 cucchiai cacao', '2 uova', 'Zucchero', 'Cioccolato fondente', 'Pangrattato', 'Cannella', 'Olio'], steps: ['Cuocete il riso nel latte con cacao e cannella, farcite con cioccolato, panate e friggete.'] },
-      { id: 'biscotti-arancia', title: 'Biscotti all’arancia', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 65', pageNum: 65, icon: 'biscotti', traits: ['forno', 'frutta'], tags: ['Arancia', 'Friabili'], anecdote: '', ingredients: ['120 gr. burro', '200 gr. farina', '100 gr. zucchero', '2 tuorli', '2 cucchiai succo d’arancia', 'Scorza di 2 arance'], steps: ['Impastate, formate i biscotti e cuocete in forno a 200° per ~15 minuti.'] },
-      { id: 'crostate-marmellata', title: 'Crostate di marmellata', category: 'Torte e Crostate', page: 'Pag. 67', pageNum: 67, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Marmellata', 'Nutella'], anecdote: '', ingredients: ['125 gr. burro', 'Zucchero', '250 gr. farina', 'Vanillina', 'Sale', 'Marmellata o Nutella'], steps: ['Preparate la frolla, fate riposare, stendete con le strisce e cuocete a 200° per 25 min.'] },
-      { id: 'zeppole-riso', title: 'Zeppole di riso', category: 'Fritti e Carnevale', page: 'Pag. 68', pageNum: 68, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Zia Franca'], anecdote: 'Ricetta tramandata dalla zia Franca', ingredients: ['Farina 00', 'Uova', '3 tuorli', 'Lievito', 'Latte'], steps: ['Amalgamate farina 00, uova, tuorli, lievito e latte, quindi friggete in olio caldo fino a doratura.'] },
-      { id: 'torta-ciambella-cioccolato', title: 'Torta ciambella al cioccolato', category: 'Torte e Crostate', page: 'Pag. 75', pageNum: 75, icon: 'ciambella', traits: ['forno', 'senza_lattosio'], tags: ['Cacao', 'Soffice'], anecdote: '', ingredients: ['300 gr. farina 00', '300 gr. zucchero', '3 uova intere', 'Lievito', 'Olio di semi', 'Latte', 'Cacao'], steps: ['Lavorate tutti gli ingredienti e cuocete in forno a 200° per 25 minuti.'] },
-      { id: 'ciciulii', title: 'Ciciulii', category: 'Biscotti e Piccola Pasticceria', page: 'Tradizione di casa', pageNum: 80.5, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Nonna Concetta', 'Famiglia'], anecdote: 'Ricetta tramandata dalla nonna Concetta', ingredients: ['[? Ingredienti e dosi da completare dagli appunti di famiglia]'], steps: ['Ricetta custodita nell’archivio di famiglia: completa o aggiorna la preparazione dal foglio originale.'] },
-      { id: 'granita-mandorle', title: 'Granita alle mandorle', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 81', pageNum: 81, icon: 'granita', traits: ['senza_lattosio', 'tradizione'], tags: ['Estate', 'Mandorle'], anecdote: '', ingredients: ['200 gr. mandorle pelate', '200 gr. zucchero', '700 gr. ghiaccio'], steps: ['Frullate mandorle e zucchero, aggiungete il ghiaccio e lavorate a velocità sostenuta e turbo.'] },
-      { id: 'cannoli-di-franca', title: 'I cannoli di Franca', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 82', pageNum: 82, icon: 'rotolo', traits: ['fritto', 'liquore', 'tradizione'], tags: ['Zia Franca', 'Sugna', 'Vino'], anecdote: 'Ricetta tramandata dalla zia Franca', ingredients: ['1 kg di farina 00', '200 gr di zucchero', '150 gr di sugna (strutto)', '1 limone spremuto', '2 uova intere', 'Vino quello che prende'], steps: ['Disponete la farina 00 a fontana e unite lo zucchero, la sugna (strutto), il succo di 1 limone spremuto e le 2 uova intere.', 'Impastate aggiungendo vino quanto basta (“quello che prende”) fino a ottenere una pasta liscia ed elastica.', 'Lasciate riposare, stendete sottile, avvolgete sulle formine da cannolo e friggete.'] },
-      { id: 'crema-cioccolato-franca', title: 'Crema al cioccolato di cognata Franca', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 84', pageNum: 84, icon: 'crema', traits: ['tradizione'], tags: ['Cioccolato', 'Famiglia'], anecdote: 'La crema al cioccolato della cognata Franca, custodita nelle ultime pagine del quaderno.', ingredients: ['1 litro latte', '150 gr. cacao amaro', 'Cioccolato fondente', 'Burro', 'Zucchero'], steps: ['Sciogliete cacao e zucchero nel latte caldo, unite cioccolato fondente e burro fino a consistenza cremosa.'] },
-      { id: 'biscotti-zenzero', title: 'Biscotti di zenzero', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 85', pageNum: 85, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Spezie', 'Natale'], anecdote: '', ingredients: ['350 gr. farina 00', 'Uovo', 'Cannella', 'Chiodi di garofano', 'Zucchero', 'Sale', 'Noce moscata', 'Bicarbonato', 'Burro', 'Miele', 'Zenzero'], steps: ['Impastate tutti gli ingredienti, ritagliate i biscotti e cuocete in forno.'] },
-      { id: 'torta-limone-brisee', title: 'Torta al limone / Crostata Brisée', category: 'Torte e Crostate', page: 'Pag. 88', pageNum: 88, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Limone', 'Pasta Brisée'], anecdote: 'È l’ultima ricetta scritta sul quaderno originale, a pagina 88.', ingredients: ['200 gr. farina', 'Sale', '100 gr. burro', 'Acqua', 'Farcitura: 3 limoni', '150 gr. zucchero', 'Burro', 'Panna'], steps: ['Preparate la pasta brisée, farcite con crema al limone e completate la cottura in forno.'] }
+      { id: 'pasta-lievitata', title: 'Pasta lievitata (Base)', category: 'Lievitati e Basi', page: 'Pag. 18', pageNum: 18, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Base', 'Brioche'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. farina', '450 gr. burro', '6 uova', '2 cucchiai zucchero', '15-20 gr. lievito di birra'], steps: ['Sciogliete il lievito di birra nel latte (15 gr. d’estate, 20 gr. d’inverno).', 'Procedete con panino di lievitazione, riposi e frigorifero secondo gli appunti originali.'] },
+      { id: 'brioches-baba', title: 'Brioches da colazione / Impasto da babà', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi per brioches o versate nello stampo per babà.', 'Cuocete 25 minuti a forno medio.'] },
+      { id: 'pasta-fritta', title: 'Pasta fritta (Base)', category: 'Lievitati e Basi', page: 'Pag. 20', pageNum: 20, icon: 'fritti', traits: ['fritto', 'liquore'], tags: ['Base', 'Fritti'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '2 uova', '2 bicchieri acqua o latte', '2 cucchiai burro fuso', '½ cucchiaino sale', 'Liquore a piacere'], steps: ['Amalgamate gli ingredienti fino a ottenere una pastella liscia e fate riposare prima di friggere.'] },
+      { id: 'frittelle-mele-soffiate', title: 'Frittelle di mele / Frittelle soffiate', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
+      { id: 'pasta-frolla-1', title: 'Pasta Frolla (1)', category: 'Lievitati e Basi', page: 'Pag. 22', pageNum: 22, icon: 'crostata', traits: ['forno', 'tradizione'], tags: ['Base', 'Crostate'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '200 gr. burro', '100 gr. zucchero', '1 tuorlo d’uovo', 'Sale'], steps: ['Amalgamare gli ingredienti e lasciare riposare 1 ora circa.'] },
+      { id: 'pasta-frolla-2', title: 'Pasta Frolla (2) per crostate di frutta', category: 'Lievitati e Basi', page: 'Pag. 23', pageNum: 23, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Base', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '150 gr. burro', '100 gr. zucchero', '[? 2] uova intere', 'Scorza di ½ limone'], steps: ['Impastate rapidamente e lasciate riposare in frigo per 1 ora circa.'] },
+      { id: 'dolce-casalingo', title: 'Dolce casalingo', category: 'Torte e Crostate', page: 'Pag. 24', pageNum: 24, icon: 'torta', traits: ['forno', 'liquore', 'tradizione'], tags: ['Grande dose', 'Vermouth'], anecdote: '', placeholderSteps: true, ingredients: ['1200 gr. farina di frumento', '600 gr. farina bianca', '1200 gr. zucchero', '[? Sugna]', 'Bustine lievito Bertolini', '8 uova', 'Vermouth'], steps: ['Impastate tutti gli ingredienti secondo le dosi di casa e cuocete in forno.'] },
+      { id: 'crostata-fragole', title: 'Crostata di fragole', category: 'Torte e Crostate', page: 'Pag. 25', pageNum: 25, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Fragole', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['[? 300] gr. farina', '[? 200] gr. zucchero', 'Burro', 'Uova', 'Limone', 'Lievito Vanigliato Bertolini', '500 gr. fragole', 'Panna', 'Pistacchio'], steps: ['Cuocete la base circa 40 min a calore moderato, poi decorate con panna, fragole e pistacchio.'] },
+      { id: 'torta-jovecita', title: 'Torta Jovecita / di crema', category: 'Torte e Crostate', page: 'Pag. 26-27', pageNum: 26, icon: 'torta', traits: ['forno', 'liquore'], tags: ['Bignè', 'Crema', 'Festa'], anecdote: 'Una delle torte più scenografiche del quaderno, con 22 bignè piccoli.', placeholderSteps: true, ingredients: ['350 gr. farina', '200 gr. zucchero', 'Uova', 'Latte', 'Crema Novolina', 'Caffè ristretto', 'Crema marzapane', '22 bignè piccoli', 'Cacao', 'Panna montata', 'Mandorle dolci'], steps: ['Cuocete la base per ~50 minuti, poi farcite e coprite con crema, caffè, bignè, panna e mandorle.'] },
+      { id: 'zabaione-spumante', title: 'Zabaione allo spumante Brut natural', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 28', pageNum: 28, icon: 'crema', traits: ['liquore', 'senza_lattosio', 'tradizione'], tags: ['Bagnomaria', 'Spumante'], anecdote: 'La ricetta cita esplicitamente lo Spumante Durello Zonin.', placeholderSteps: true, ingredients: ['Tuorli d’uovo', '200 gr. zucchero', 'Durello Spumante Zonin'], steps: ['Montate tuorli e zucchero con lo spumante cuocendo a bagnomaria fino a consistenza spumosa.'] },
+      { id: 'panna-di-mele', title: 'Torta di frutta / Panna di mele', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 29', pageNum: 29, icon: 'crema', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Fichi'], anecdote: '', placeholderSteps: true, ingredients: ['3 grosse mele', '4 fichi', 'Arancia', 'Limone', 'Farina', 'Latte', 'Zucchero', 'Liquore'], steps: ['Cuocete ½ kg di mele al forno, setacciatele e montatele con albume a neve.'] },
+      { id: 'gelato-inverno', title: 'Gelato d’inverno', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 30', pageNum: 30, icon: 'granita', traits: ['liquore'], tags: ['Caffè', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. burro', '250 gr. zucchero', 'Tuorli', '4 bustine zucchero vanigliato', '2 tazze caffè tiepido', '2 bicchierini rum', '3 etti biscotti nel vermouth'], steps: ['Montate crema di burro, zucchero, tuorli, caffè e rum; alternate con biscotti imbevuti nel vermouth.'] },
+      { id: 'crostate-mele', title: 'Crostate di mele', category: 'Torte e Crostate', page: 'Pag. 31', pageNum: 31, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Mele', 'Frolla'], anecdote: '', placeholderSteps: true, ingredients: ['Pasta frolla', 'Mele', 'Zucchero', 'Latte', 'Farina'], steps: ['Foderate la teglia con pasta frolla, farcite con mele e cuocete a fuoco basso.'] },
+      { id: 'pasta-crespelle', title: 'Pasta per crespelle dolci', category: 'Lievitati e Basi', page: 'Pag. 32', pageNum: 32, icon: 'rotolo', traits: ['tradizione'], tags: ['Base', 'Crêpes'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', 'Burro', 'Uova intere', '½ litro latte', 'Sale', '50 gr. zucchero vanigliato'], steps: ['Mescolate tutti gli ingredienti fino a ottenere una pastella liscia e cuocete in padella.'] },
+      { id: 'torta-sacher', title: 'Torta Sacher', category: 'Torte e Crostate', page: 'Pag. 33-34', pageNum: 33, icon: 'torta', traits: ['forno', 'tradizione'], tags: ['Cioccolato', 'Albicocca'], anecdote: '', placeholderSteps: true, ingredients: ['300 gr. cioccolato fondente', '6 uova', '300 gr. zucchero', '150 gr. farina', '150 gr. burro', 'Sale', '½ vasetto gelatina albicocca'], steps: ['Cuocete a 150°-160°, farcite con gelatina di albicocca e ricoprite di glassa al cioccolato.'] },
+      { id: 'torta-rose', title: 'Torta di rose', category: 'Lievitati e Basi', page: 'Pag. 35', pageNum: 35, icon: 'rotolo', traits: ['forno', 'tradizione'], tags: ['Ricotta', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. farina', '100 gr. zucchero', '300 gr. ricotta', 'Sale', '1 busta lievito', '60 gr. burro', '3 uova', '1 limone'], steps: ['Sfogliate con burro e limone, formate rotoli a rosa e cuocete in forno.'] },
+      { id: 'torta-farcita-mele', title: 'Torta farcita di mele', category: 'Torte e Crostate', page: 'Pag. 37-38', pageNum: 37, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Cannella', 'Brandy'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '250 gr. zucchero', 'Burro', 'Uova', 'Mandorle tritate', 'Limone', 'Brandy', 'Cannella', 'Lievito', 'Mele'], steps: ['Unite tutti gli ingredienti e le mele, poi cuocete in forno a 180° per circa 1 ora.'] },
+      { id: 'tiramisu', title: 'Tiramisù', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 39', pageNum: 39, icon: 'tiramisu', traits: ['liquore', 'tradizione'], tags: ['Mascarpone', 'Caffè'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['500 gr. mascarpone', '4 uova', '150 gr. di zucchero', 'Savoiardi', 'Caffè (caffettiera da 6 tazze) con 2 cucchiai di Marsala e 3 cucchiai di zucchero', 'Cacao'], steps: ['Montate tuorli e zucchero con il mascarpone.', 'Alternate savoiardi bagnati nel caffè zuccherato al Marsala alla crema, infine cacao amaro.'] },
+      { id: 'baci-di-ricotta', title: 'Baci di ricotta', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 41', pageNum: 41, icon: 'biscotti', traits: ['liquore'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['100 gr. biscotti', '150 gr. ricotta', 'Cioccolato fondente', 'Zucchero', 'Mandorle', 'Brandy', 'Codette'], steps: ['Amalgamate gli ingredienti, formate delle palline e passatele nelle codette.'] },
+      { id: 'torta-bianca', title: 'Torta bianca', category: 'Torte e Crostate', page: 'Pag. 45', pageNum: 45, icon: 'torta', traits: ['forno'], tags: ['Soffice', 'Vaniglia'], anecdote: '', placeholderSteps: true, ingredients: ['Burro', '200 gr. zucchero', 'Farina', '75 gr. fecola', '3 albumi', '1 bust. vaniglia', '2 cucchiaini lievito', '1 bicchiere latte'], steps: ['Amalgamate gli ingredienti e cuocete in forno a 180° per circa 40 minuti.'] },
+      { id: 'mousse-fragole', title: 'Mousse di fragole', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 51', pageNum: 51, icon: 'crema', traits: ['frutta'], tags: ['Fragole', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. fragole', '150 gr. panna fresca', '1 bianco d’uovo', 'Zucchero', 'Succo limone'], steps: ['Frullate le fragole con zucchero e limone, incorporate panna e albume montati; riposo in frigo una notte.'] },
+      { id: 'torta-mandorle', title: 'Torta alle mandorle', category: 'Torte e Crostate', page: 'Pag. 55', pageNum: 55, icon: 'torta', traits: ['forno'], tags: ['Mandorle', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['Uova', '200 gr. zucchero', '200 gr. panna liquida', '250 gr. farina', '1 bustina lievito', 'Glassa: burro, zucchero, mandorle, latte'], steps: ['Cuocete la base e completate con la glassa alle mandorle.'] },
+      { id: 'chiacchiere', title: 'Chiacchiere', category: 'Fritti e Carnevale', page: 'Pag. 60', pageNum: 60, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Carnevale', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['Farina', 'Lievito di birra', '4 uova', '100 gr. burro', '3 limoni grattugiati', '300 gr. zucchero', '1 bicchiere latte', 'Olio'], steps: ['Impastate tutti gli ingredienti, tagliate a ventaglietti e friggete.'] },
+      { id: 'torta-a-sorpresa', title: 'Torta a sorpresa', category: 'Torte e Crostate', page: 'Pag. 61', pageNum: 61, icon: 'torta', traits: ['forno'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. biscotti secchi', '200 gr. burro', '200 gr. ricotta', 'Panna fresca', '150 gr. cioccolato fondente', 'Latte', '3 tuorli', '50 gr. farina 00', '50 gr. zucchero', 'Albumi'], steps: ['Lavorate i biscotti con il burro e farcite con la crema di ricotta e cioccolato secondo appunti originali.'] },
+      { id: 'torta-mele-golden', title: 'Torta di mele', category: 'Torte e Crostate', page: 'Pag. 62', pageNum: 62, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Frutta secca'], anecdote: '', placeholderSteps: true, ingredients: ['1 kg mele golden', '200 gr. farina', '150 gr. zucchero', '100 gr. liquore', '80 gr. frutta secca', '2 uova', '1 bustina lievito', 'Limone'], steps: ['Unite gli ingredienti alle mele tagliate e cuocete in forno a 180° per ~60 min.'] },
+      { id: 'bombolotti-messinese', title: 'Bombolotti alla messinese', category: 'Fritti e Carnevale', page: 'Pag. 63-64', pageNum: 63, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Cacao', 'Cannella'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. riso', 'Latte', '2 cucchiai cacao', '2 uova', 'Zucchero', 'Cioccolato fondente', 'Pangrattato', 'Cannella', 'Olio'], steps: ['Cuocete il riso nel latte con cacao e cannella, farcite con cioccolato, panate e friggete.'] },
+      { id: 'biscotti-arancia', title: 'Biscotti all’arancia', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 65', pageNum: 65, icon: 'biscotti', traits: ['forno', 'frutta'], tags: ['Arancia', 'Friabili'], anecdote: '', placeholderSteps: true, ingredients: ['120 gr. burro', '200 gr. farina', '100 gr. zucchero', '2 tuorli', '2 cucchiai succo d’arancia', 'Scorza di 2 arance'], steps: ['Impastate, formate i biscotti e cuocete in forno a 200° per ~15 minuti.'] },
+      { id: 'crostate-marmellata', title: 'Crostate di marmellata', category: 'Torte e Crostate', page: 'Pag. 67', pageNum: 67, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Marmellata', 'Nutella'], anecdote: '', placeholderSteps: true, ingredients: ['125 gr. burro', 'Zucchero', '250 gr. farina', 'Vanillina', 'Sale', 'Marmellata o Nutella'], steps: ['Preparate la frolla, fate riposare, stendete con le strisce e cuocete a 200° per 25 min.'] },
+      { id: 'zeppole-riso', title: 'Zeppole di riso', category: 'Fritti e Carnevale', page: 'Pag. 68', pageNum: 68, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Zia Franca'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['Farina 00', 'Uova', '3 tuorli', 'Lievito', 'Latte'], steps: ['Amalgamate farina 00, uova, tuorli, lievito e latte, quindi friggete in olio caldo fino a doratura.'] },
+      { id: 'torta-ciambella-cioccolato', title: 'Torta ciambella al cioccolato', category: 'Torte e Crostate', page: 'Pag. 75', pageNum: 75, icon: 'ciambella', traits: ['forno', 'senza_lattosio'], tags: ['Cacao', 'Soffice'], anecdote: '', placeholderSteps: true, ingredients: ['300 gr. farina 00', '300 gr. zucchero', '3 uova intere', 'Lievito', 'Olio di semi', 'Latte', 'Cacao'], steps: ['Lavorate tutti gli ingredienti e cuocete in forno a 200° per 25 minuti.'] },
+      { id: 'ciciulii', title: 'Ciciulii', category: 'Biscotti e Piccola Pasticceria', page: 'Tradizione di casa', pageNum: 80.5, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Nonna Concetta', 'Famiglia'], anecdote: 'Ricetta tramandata dalla nonna Concetta', placeholderSteps: true, ingredients: ['[? Ingredienti e dosi da completare dagli appunti di famiglia]'], steps: ['Ricetta custodita nell’archivio di famiglia: completa o aggiorna la preparazione dal foglio originale.'] },
+      { id: 'granita-mandorle', title: 'Granita alle mandorle', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 81', pageNum: 81, icon: 'granita', traits: ['senza_lattosio', 'tradizione'], tags: ['Estate', 'Mandorle'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. mandorle pelate', '200 gr. zucchero', '700 gr. ghiaccio'], steps: ['Frullate mandorle e zucchero, aggiungete il ghiaccio e lavorate a velocità sostenuta e turbo.'] },
+      { id: 'cannoli-di-franca', title: 'I cannoli di Franca', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 82', pageNum: 82, icon: 'rotolo', traits: ['fritto', 'liquore', 'tradizione'], tags: ['Zia Franca', 'Sugna', 'Vino'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['1 kg di farina 00', '200 gr di zucchero', '150 gr di sugna (strutto)', '1 limone spremuto', '2 uova intere', 'Vino quello che prende'], steps: ['Disponete la farina 00 a fontana e unite lo zucchero, la sugna (strutto), il succo di 1 limone spremuto e le 2 uova intere.', 'Impastate aggiungendo vino quanto basta (“quello che prende”) fino a ottenere una pasta liscia ed elastica.', 'Lasciate riposare, stendete sottile, avvolgete sulle formine da cannolo e friggete.'] },
+      { id: 'crema-cioccolato-franca', title: 'Crema al cioccolato di cognata Franca', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 84', pageNum: 84, icon: 'crema', traits: ['tradizione'], tags: ['Cioccolato', 'Famiglia'], anecdote: 'La crema al cioccolato della cognata Franca, custodita nelle ultime pagine del quaderno.', placeholderSteps: true, ingredients: ['1 litro latte', '150 gr. cacao amaro', 'Cioccolato fondente', 'Burro', 'Zucchero'], steps: ['Sciogliete cacao e zucchero nel latte caldo, unite cioccolato fondente e burro fino a consistenza cremosa.'] },
+      { id: 'biscotti-zenzero', title: 'Biscotti di zenzero', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 85', pageNum: 85, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Spezie', 'Natale'], anecdote: '', placeholderSteps: true, ingredients: ['350 gr. farina 00', 'Uovo', 'Cannella', 'Chiodi di garofano', 'Zucchero', 'Sale', 'Noce moscata', 'Bicarbonato', 'Burro', 'Miele', 'Zenzero'], steps: ['Impastate tutti gli ingredienti, ritagliate i biscotti e cuocete in forno.'] },
+      { id: 'torta-limone-brisee', title: 'Torta al limone / Crostata Brisée', category: 'Torte e Crostate', page: 'Pag. 88', pageNum: 88, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Limone', 'Pasta Brisée'], anecdote: 'È l’ultima ricetta scritta sul quaderno originale, a pagina 88.', placeholderSteps: true, ingredients: ['200 gr. farina', 'Sale', '100 gr. burro', 'Acqua', 'Farcitura: 3 limoni', '150 gr. zucchero', 'Burro', 'Panna'], steps: ['Preparate la pasta brisée, farcite con crema al limone e completate la cottura in forno.'] }
     ];
 
     /* =========================================================================
@@ -724,6 +767,8 @@
       theme: localStorage.getItem('rina_theme') || 'light',
       driveLinks: JSON.parse(localStorage.getItem('rina_drive_links') || '{}'),
       anecdotes: JSON.parse(localStorage.getItem('rina_anecdotes') || '{}'),
+      customIngredients: JSON.parse(localStorage.getItem('rina_custom_ingredients') || '{}'),
+      customSteps: JSON.parse(localStorage.getItem('rina_custom_steps') || '{}'),
       checkedIngredients: JSON.parse(localStorage.getItem('rina_checked_ingredients') || '{}')
     };
 
@@ -966,24 +1011,97 @@
                   ${tag}
                 </span>
               `).join('')}
+              ${(r.placeholderSteps && !state.customSteps[r.id]) ? `
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 dark:bg-dark-ocra/20 border border-ocra/60 text-ink dark:text-dark-ink rounded-sm font-medium">
+                  Prep. segnaposto
+                </span>
+              ` : ''}
             </div>
           </div>
-          <div class="pt-3 border-b-2 border-ocra dark:border-dark-ocra flex items-center justify-between pb-1.5 text-xs uppercase tracking-widest font-semibold text-ink dark:text-dark-ink">
-            <span>Vai alla ricetta</span>
-            <span class="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
-          </div>
-        </article>
-      `).join('');
+    function renderIngredientsList(id, ingredients) {
+      const checkedMap = state.checkedIngredients[id] || {};
+      const ingList = document.getElementById('detail-ingredients');
+      ingList.innerHTML = ingredients.map((ing, idx) => {
+        const isChecked = !!checkedMap[idx];
+        return `
+          <li class="flex items-start gap-3.5 py-2 border-b border-line/70 dark:border-dark-line/50">
+            <input type="checkbox" data-idx="${idx}" ${isChecked ? 'checked' : ''} class="rina-checkbox ing-cb mt-1" />
+            <span class="scalable-body ${isChecked ? 'line-through text-muted dark:text-dark-muted' : 'text-ink dark:text-dark-ink'}">
+              ${ing}
+            </span>
+          </li>
+        `;
+      }).join('');
 
-      grid.querySelectorAll('.recipe-card').forEach(card => {
-        card.addEventListener('click', () => openRecipe(card.dataset.id));
+      ingList.querySelectorAll('.ing-cb').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (!state.checkedIngredients[id]) state.checkedIngredients[id] = {};
+          state.checkedIngredients[id][cb.dataset.idx] = cb.checked;
+          localStorage.setItem('rina_checked_ingredients', JSON.stringify(state.checkedIngredients));
+          cb.nextElementSibling.classList.toggle('line-through', cb.checked);
+          cb.nextElementSibling.classList.toggle('text-muted', cb.checked);
+          cb.nextElementSibling.classList.toggle('dark:text-dark-muted', cb.checked);
+        });
       });
     }
 
-    function showCatalogView() {
-      state.currentRecipeId = null;
-      document.getElementById('detail-view').classList.add('hidden');
-      document.getElementById('catalog-view').classList.remove('hidden');
+    function renderStepsList(steps) {
+      document.getElementById('detail-steps').innerHTML = steps.map((step, i) => `
+        <div class="flex items-start gap-4 sm:gap-6">
+          <div class="step-ribbon mt-1">${i + 1}</div>
+          <div class="border-l-2 border-ink/60 dark:border-dark-ink/40 pl-5 sm:pl-6 py-0.5 text-ink dark:text-dark-ink scalable-step flex-1">
+            ${step}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRecipe(id) {
+      const r = RECIPES.find(x => x.id === id);
+      if (!r) return;
+      state.currentRecipeId = id;
+
+      document.getElementById('catalog-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+      document.getElementById('detail-illustration').innerHTML = getIllustrationSVG(r.icon, true);
+      document.getElementById('detail-category').textContent = r.category;
+      document.getElementById('detail-page').textContent = `Pagina del ricettario originale: ${r.page}`;
+      document.getElementById('detail-title').textContent = r.title;
+
+      document.getElementById('detail-tags').innerHTML = r.tags.map(tag => `
+        <span class="text-xs uppercase tracking-wider px-2.5 py-1 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
+          ${tag}
+        </span>
+      `).join('');
+
+      const savedUrl = state.driveLinks[id] || '';
+      const driveLink = document.getElementById('detail-drive-link');
+      const driveLabel = document.getElementById('detail-drive-label');
+      driveLink.href = savedUrl || '#';
+      driveLabel.textContent = savedUrl
+        ? 'Apri la ricetta originale (Drive)'
+        : 'Pagina del ricettario originale (Drive) — link da collegare';
+      document.getElementById('drive-url-input').value = savedUrl;
+      document.getElementById('drive-edit-panel').classList.add('hidden');
+
+      const anecdoteText = state.anecdotes[id] ?? r.anecdote;
+      document.getElementById('detail-anecdote').textContent = anecdoteText
+        ? `“${anecdoteText}”`
+        : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
+      document.getElementById('anecdote-input').value = anecdoteText;
+      document.getElementById('anecdote-edit-panel').classList.add('hidden');
+
+      const currentIngredients = state.customIngredients[id] || r.ingredients;
+      document.getElementById('ingredients-input').value = currentIngredients.join('\n');
+      document.getElementById('ingredients-edit-panel').classList.add('hidden');
+      renderIngredientsList(id, currentIngredients);
+
+      const currentSteps = state.customSteps[id] || r.steps;
+      document.getElementById('steps-input').value = currentSteps.join('\n');
+      document.getElementById('steps-edit-panel').classList.add('hidden');
+      document.getElementById('placeholder-steps-banner').classList.toggle('hidden', !(r.placeholderSteps && !state.customSteps[id]));
+      renderStepsList(currentSteps);
+
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1185,6 +1303,76 @@
           : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
         document.getElementById('anecdote-edit-panel').classList.add('hidden');
         showToast('Aneddoto salvato');
+      });
+
+      // Edit Ingredienti
+      document.getElementById('toggle-ingredients-edit-btn').addEventListener('click', () => {
+        document.getElementById('ingredients-edit-panel').classList.toggle('hidden');
+      });
+      document.getElementById('cancel-ingredients-btn').addEventListener('click', () => {
+        document.getElementById('ingredients-edit-panel').classList.add('hidden');
+      });
+      document.getElementById('save-ingredients-btn').addEventListener('click', () => {
+        const id = state.currentRecipeId;
+        if (!id) return;
+        const lines = document.getElementById('ingredients-input').value
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean);
+        if (lines.length === 0) return;
+        state.customIngredients[id] = lines;
+        localStorage.setItem('rina_custom_ingredients', JSON.stringify(state.customIngredients));
+        renderIngredientsList(id, lines);
+        document.getElementById('ingredients-edit-panel').classList.add('hidden');
+        showToast('Ingredienti aggiornati');
+      });
+      document.getElementById('reset-ingredients-btn').addEventListener('click', () => {
+        const id = state.currentRecipeId;
+        const r = RECIPES.find(x => x.id === id);
+        if (!id || !r) return;
+        delete state.customIngredients[id];
+        localStorage.setItem('rina_custom_ingredients', JSON.stringify(state.customIngredients));
+        document.getElementById('ingredients-input').value = r.ingredients.join('\n');
+        renderIngredientsList(id, r.ingredients);
+        document.getElementById('ingredients-edit-panel').classList.add('hidden');
+        showToast('Ingredienti originali ripristinati');
+      });
+
+      // Edit Preparazione
+      document.getElementById('toggle-steps-edit-btn').addEventListener('click', () => {
+        document.getElementById('steps-edit-panel').classList.toggle('hidden');
+      });
+      document.getElementById('cancel-steps-btn').addEventListener('click', () => {
+        document.getElementById('steps-edit-panel').classList.add('hidden');
+      });
+      document.getElementById('save-steps-btn').addEventListener('click', () => {
+        const id = state.currentRecipeId;
+        if (!id) return;
+        const lines = document.getElementById('steps-input').value
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean);
+        if (lines.length === 0) return;
+        state.customSteps[id] = lines;
+        localStorage.setItem('rina_custom_steps', JSON.stringify(state.customSteps));
+        renderStepsList(lines);
+        document.getElementById('placeholder-steps-banner').classList.add('hidden');
+        document.getElementById('steps-edit-panel').classList.add('hidden');
+        renderGrid();
+        showToast('Preparazione aggiornata');
+      });
+      document.getElementById('reset-steps-btn').addEventListener('click', () => {
+        const id = state.currentRecipeId;
+        const r = RECIPES.find(x => x.id === id);
+        if (!id || !r) return;
+        delete state.customSteps[id];
+        localStorage.setItem('rina_custom_steps', JSON.stringify(state.customSteps));
+        document.getElementById('steps-input').value = r.steps.join('\n');
+        renderStepsList(r.steps);
+        document.getElementById('placeholder-steps-banner').classList.toggle('hidden', !r.placeholderSteps);
+        document.getElementById('steps-edit-panel').classList.add('hidden');
+        renderGrid();
+        showToast('Preparazione originale ripristinata');
       });
     });
   </script>
