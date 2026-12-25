@@ -406,12 +406,44 @@
             <div id="detail-illustration" class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line rounded-sm flex items-center justify-center p-6"></div>
           </div>
           <div class="md:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center gap-3">
-              <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta"></span>
-              <span class="text-muted/50 dark:text-dark-muted/50">&bull;</span>
-              <span id="detail-page" class="scalable-sm font-medium text-muted dark:text-dark-muted"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta"></span>
+                <span class="text-muted/50 dark:text-dark-muted/50">&bull;</span>
+                <span id="detail-page" class="scalable-sm font-medium text-muted dark:text-dark-muted"></span>
+              </div>
+              <button id="toggle-meta-edit-btn" type="button" class="no-print text-xs text-terracotta hover:underline font-medium">
+                Modifica titolo / categoria
+              </button>
             </div>
             <h1 id="detail-title" class="font-serif text-ink dark:text-dark-ink scalable-h1"></h1>
+
+            <div id="meta-edit-panel" class="hidden no-print p-4 bg-panna dark:bg-dark-bg border border-ocra rounded-sm space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="meta-title-input" class="block text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-dark-muted mb-1">Titolo del dolce</label>
+                  <input id="meta-title-input" type="text" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta" />
+                </div>
+                <div>
+                  <label for="meta-category-select" class="block text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-dark-muted mb-1">Categoria</label>
+                  <select id="meta-category-select" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta">
+                    <option value="Torte e Crostate">Torte e Crostate</option>
+                    <option value="Fritti e Carnevale">Fritti e Carnevale</option>
+                    <option value="Biscotti e Piccola Pasticceria">Biscotti e Piccola Pasticceria</option>
+                    <option value="Creme e Dolci al Cucchiaio">Creme e Dolci al Cucchiaio</option>
+                    <option value="Lievitati e Basi">Lievitati e Basi</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button id="reset-meta-btn" type="button" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta underline">Ripristina originale</button>
+                <div class="flex gap-2">
+                  <button id="cancel-meta-btn" type="button" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+                  <button id="save-meta-btn" type="button" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta text-white rounded-sm">Salva</button>
+                </div>
+              </div>
+            </div>
+
             <div id="detail-source-badge" class="hidden">
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 bg-ocra/20 border border-ocra text-ink dark:text-dark-ink rounded-sm">
                 <span>Provenienza:</span>
@@ -834,7 +866,7 @@
       { id: 'frittelle-ciliegine-candite', title: 'Frittelle alle ciliegine candite', category: 'Fritti e Carnevale', page: 'Pag. 11', pageNum: 11, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Ciliegie', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina bianca', '80 gr. burro', '60 g. zucchero', '6 uova', 'Vino bianco', '2 cucchiai Kirsch', 'Ciliegie candite', 'Sale', '2 bustine zucchero vanigliato', 'Olio'], steps: ['Impastate tutti gli ingredienti come la pasta delle tagliatelle.', 'Spianate sottile e tagliate dischetti rotondi.', 'Sovrapponeteli a due a due schiacciandoli al centro.', 'Friggete, asciugate, spolverizzate di zucchero a velo e decorate con ciliegine candite.'] },
       { id: 'frittelle-uva-sultanina', title: 'Frittelle all’uva sultanina', category: 'Fritti e Carnevale', page: 'Pag. 12', pageNum: 12, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Uvetta', 'Rum'], anecdote: '', ingredients: ['125 g. farina', '175 g. zucchero', '25 g. burro', '1 uovo', '½ bicchiere vino bianco', '1 bicchierino rum', '50 g. uva sultanina', 'Olio', 'Zucchero al velo vanigliato'], steps: ['Fate rinvenire l’uvetta in acqua tiepida e macerate mezz’ora nel liquore.', 'Preparate la pastella con farina, burro fuso, vino e zucchero.', 'Unite tuorlo, uvetta e infine albume montato a neve.', 'Friggete a cucchiaiate e servite calde con zucchero a velo.'] },
       { id: 'cassata', title: 'Cassata', category: 'Torte e Crostate', page: 'Pag. 14', pageNum: 14, icon: 'cassata', traits: ['forno', 'liquore', 'tradizione'], tags: ['Mandorle', 'Scacchiera'], anecdote: '', ingredients: ['Sugna', 'Farina bianca gr. 300', 'Zucchero gr. 150', 'Bustina lievito [? 1]', 'Uova 2', 'Mandorle gr. 200', '1 limone grattugiato', '1 uovo', 'Zucchero gr. 200', 'Vermouth o liquore'], steps: ['Impastate la base e disponete la sfoglia nella teglia imburrata.', 'Impastate le mandorle con limone, uovo, zucchero e vermouth e spalmate sulla base.', 'Con la pasta rimasta create strisce a scacchiera e infornate.'] },
-      { id: 'Croccata', title: 'Croccata', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Mandorle', 'Mela', 'Caramello'], anecdote: '', placeholderSteps: true, ingredients: ['gr. 300 farina', 'gr. 150 margarina Gradina', 'gr. 300 zucchero', '1 uovo', 'Buccia di limone', 'Sale', 'Una mela', 'gr. 150 mandorle sgusciate'], steps: ['Stendete la pasta in teglia, coprite con fettine di mela.', 'Caramellate zucchero rimasto e mandorle sul fuoco, versate sulla torta e cuocete 45 minuti.'] },
+      { id: 'croccata', title: 'Croccata', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Mandorle', 'Mela', 'Caramello'], anecdote: '', placeholderSteps: true, ingredients: ['gr. 300 farina', 'gr. 150 margarina Gradina', 'gr. 300 zucchero', '1 uovo', 'Buccia di limone', 'Sale', 'Una mela', 'gr. 150 mandorle sgusciate'], steps: ['Stendete la pasta in teglia, coprite con fettine di mela.', 'Caramellate zucchero rimasto e mandorle sul fuoco, versate sulla torta e cuocete 45 minuti.'] },
       { id: 'zelten', title: 'Zelten', category: 'Torte e Crostate', page: 'Pag. 16-17', pageNum: 16, icon: 'zelten', traits: ['forno', 'frutta', 'tradizione'], tags: ['Trentino', 'Fichi', 'Noci'], anecdote: 'Ottimo se consumato dopo 5-6 giorni avvolto in carta oleata.', placeholderSteps: true, ingredients: ['250 gr. fichi secchi', '150 gr. margarina Gradina', '200 gr. zucchero', '400 gr. farina', '3 uova', '100 gr. noci', '100 gr. uva sultanina', '50 gr. pinoli', '100 gr. mandorle', '50 gr. cedro candito', '1 bustina lievito', '1 dl. latte'], steps: ['Lasciate i fichi a bagno nel latte la sera prima.', 'Unite margarina, zucchero, uova, farina, lievito e tutta la frutta secca.', 'Formate un ovale, decorate con mandorle e noci, spennellate con tuorlo e cuocete a 200° per 60 minuti.'] },
       { id: 'brioches-colazione', title: 'Brioches da prima colazione', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi (rosette, mezzaluna, spirale), decorate con uvetta o zucchero granellato e cuocete 25 minuti a forno medio.'] },
       { id: 'frittelle-mele', title: 'Frittelle di mele', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
@@ -885,6 +917,8 @@
       theme: 'light',
       driveLinks: {},
       anecdotes: {},
+      customTitles: {},
+      customCategories: {},
       customIngredients: {},
       customSteps: {},
       checkedIngredients: {},
@@ -898,8 +932,14 @@
       appId: 'i-dolci-di-rina'
     };
 
+    function getEffectiveRecipe(r) {
+      const title = state.customTitles[r.id] || r.title;
+      const category = state.customCategories[r.id] || r.category;
+      return { ...r, title, category };
+    }
+
     function getAllRecipes() {
-      return [...BASE_RECIPES, ...state.customRecipes];
+      return [...BASE_RECIPES, ...state.customRecipes].map(getEffectiveRecipe);
     }
 
     function detectSourceNameFromUrl(url) {
@@ -979,6 +1019,10 @@
               const id = d.id;
               if (data.driveUrl !== undefined) state.driveLinks[id] = data.driveUrl;
               if (data.anecdote !== undefined) state.anecdotes[id] = data.anecdote;
+              if (typeof data.title === 'string' && data.title.trim()) state.customTitles[id] = data.title.trim();
+              else if (data.title === null) delete state.customTitles[id];
+              if (typeof data.category === 'string' && CATEGORIES.includes(data.category)) state.customCategories[id] = data.category;
+              else if (data.category === null) delete state.customCategories[id];
               if (Array.isArray(data.ingredients)) state.customIngredients[id] = data.ingredients;
               else if (data.ingredients === null) delete state.customIngredients[id];
               if (Array.isArray(data.steps)) state.customSteps[id] = data.steps;
@@ -1111,13 +1155,11 @@ Estrai in modo fedele i dati nel formato JSON richiesto.
     }
 
     async function extractRecipeFromUrl(url) {
-      // Scarica l'HTML della pagina passando da un proxy CORS pubblico
       const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
       const res = await fetch(proxyUrl);
       if (!res.ok) throw new Error("Impossibile raggiungere il link");
       const htmlText = await res.text();
 
-      // Estrae testo leggibile dal DOM rimuovendo script/style
       const parser = new DOMParser();
       const docHtml = parser.parseFromString(htmlText, 'text/html');
       docHtml.querySelectorAll('script, style, nav, footer, noscript, svg').forEach(el => el.remove());
@@ -1556,6 +1598,12 @@ ${cleanText}`;
         : `Pagina del ricettario originale: ${r.page}`;
       document.getElementById('detail-title').textContent = r.title;
 
+      if (!silent) {
+        document.getElementById('meta-title-input').value = r.title;
+        document.getElementById('meta-category-select').value = CATEGORIES.includes(r.category) ? r.category : 'Torte e Crostate';
+        document.getElementById('meta-edit-panel').classList.add('hidden');
+      }
+
       // Badge Provenienza
       const sourceBadge = document.getElementById('detail-source-badge');
       const sourceText = document.getElementById('detail-source-text');
@@ -1745,7 +1793,6 @@ ${cleanText}`;
         const linkStatus = document.getElementById('link-status-msg');
         if (!url) return;
 
-        // Precompila subito link e provenienza stimata dal dominio
         document.getElementById('new-drive').value = url;
         const guessedSource = detectSourceNameFromUrl(url);
         if (guessedSource) document.getElementById('new-source').value = guessedSource;
@@ -1893,6 +1940,55 @@ ${cleanText}`;
       // Torna al ricettario & Stampa
       document.getElementById('back-to-catalog-btn').addEventListener('click', showCatalogView);
       document.getElementById('print-recipe-btn').addEventListener('click', () => window.print());
+
+      // Edit Titolo & Categoria
+      document.getElementById('toggle-meta-edit-btn').addEventListener('click', () => {
+        const panel = document.getElementById('meta-edit-panel');
+        const r = getAllRecipes().find(x => x.id === state.currentRecipeId);
+        if (r && panel.classList.contains('hidden')) {
+          document.getElementById('meta-title-input').value = r.title;
+          document.getElementById('meta-category-select').value = CATEGORIES.includes(r.category) ? r.category : 'Torte e Crostate';
+        }
+        panel.classList.toggle('hidden');
+      });
+      document.getElementById('cancel-meta-btn').addEventListener('click', () => {
+        document.getElementById('meta-edit-panel').classList.add('hidden');
+      });
+      document.getElementById('save-meta-btn').addEventListener('click', async () => {
+        const id = state.currentRecipeId;
+        if (!id) return;
+        const newTitle = document.getElementById('meta-title-input').value.trim();
+        const newCategory = document.getElementById('meta-category-select').value;
+        if (!newTitle || !CATEGORIES.includes(newCategory)) return;
+
+        const baseOrCustom = [...BASE_RECIPES, ...state.customRecipes].find(x => x.id === id);
+        if (baseOrCustom?.isCustom) {
+          baseOrCustom.title = newTitle;
+          baseOrCustom.category = newCategory;
+          await saveCustomRecipeToCloud(baseOrCustom);
+        } else {
+          state.customTitles[id] = newTitle;
+          state.customCategories[id] = newCategory;
+          await saveRecipeOverride(id, { title: newTitle, category: newCategory });
+        }
+
+        document.getElementById('meta-edit-panel').classList.add('hidden');
+        renderGrid();
+        openRecipe(id, true);
+        showToast(state.firebaseReady ? 'Titolo e categoria sincronizzati' : 'Titolo e categoria aggiornati');
+      });
+      document.getElementById('reset-meta-btn').addEventListener('click', async () => {
+        const id = state.currentRecipeId;
+        const base = BASE_RECIPES.find(x => x.id === id);
+        if (!id || !base) return;
+        delete state.customTitles[id];
+        delete state.customCategories[id];
+        document.getElementById('meta-edit-panel').classList.add('hidden');
+        await saveRecipeOverride(id, { title: null, category: null });
+        renderGrid();
+        openRecipe(id, true);
+        showToast('Titolo e categoria originali ripristinati');
+      });
 
       // Eliminazione ricetta personalizzata
       const deleteModal = document.getElementById('confirm-delete-modal');
