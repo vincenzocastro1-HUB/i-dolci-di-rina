@@ -865,7 +865,7 @@
       firebaseReady: false,
       user: null,
       db: null,
-      appId: typeof __app_id !== 'undefined' ? __app_id : 'default-app-id'
+      appId: 'i-dolci-di-rina'
     };
 
     function getAllRecipes() {
@@ -893,11 +893,14 @@
 
     async function initFirebase() {
       try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          setSyncStatus('local', 'Modalità locale');
-          return;
-        }
-        const firebaseConfig = JSON.parse(__firebase_config);
+        const firebaseConfig = {
+          apiKey: "AIzaSyBsmge6xbiPCgixoNMIIUFwnE0w2VE01PA",
+          authDomain: "i-dolci-di-rina.firebaseapp.com",
+          projectId: "i-dolci-di-rina",
+          storageBucket: "i-dolci-di-rina.firebasestorage.app",
+          messagingSenderId: "91098097488",
+          appId: "1:91098097488:web:4f1660bf96247898842e55"
+        };
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
