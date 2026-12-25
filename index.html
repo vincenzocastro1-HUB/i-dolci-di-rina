@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>I dolci di Rina — Ricettario di casa</title>
 
+  <!-- Favicon SVG & Apple Touch Icon (muffin/pirottino hand-drawn) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2E2D0'/%3E%3Cg fill='none' stroke='%23D94814' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 40c2-11 6-22 10-22 4 0 9 5 13 8 6-1 9-1 13 0 4-3 9-8 13-8 4 0 8 11 10 22'/%3E%3Cpath d='M25 40c5-11 14-14 25-14s20 3 25 14'/%3E%3Cpath d='M19 42c3 14 7 31 15 39 5 5 12 7 16 7s11-2 16-7c8-8 12-25 15-39-7 5-14 14-21 24-3-4-8-9-10-11-5 6-11 13-16 20-5-7-10-18-15-33z'/%3E%3Cpath d='M67 60l2 8M73 57l2 8'/%3E%3C/g%3E%3Cg fill='%23D94814'%3E%3Ccircle cx='25' cy='25' r='3'/%3E%3Ccircle cx='21' cy='31' r='2'/%3E%3Ccircle cx='44' cy='33' r='3'/%3E%3Ccircle cx='58' cy='37' r='3.6'/%3E%3Ccircle cx='41' cy='43' r='2.8'/%3E%3Ccircle cx='48' cy='50' r='2'/%3E%3Ccircle cx='33' cy='40' r='1.5'/%3E%3Ccircle cx='69' cy='40' r='1.5'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F2E2D0'/%3E%3Cg fill='none' stroke='%23D94814' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M25 40c2-11 6-22 10-22 4 0 9 5 13 8 6-1 9-1 13 0 4-3 9-8 13-8 4 0 8 11 10 22'/%3E%3Cpath d='M25 40c5-11 14-14 25-14s20 3 25 14'/%3E%3Cpath d='M19 42c3 14 7 31 15 39 5 5 12 7 16 7s11-2 16-7c8-8 12-25 15-39-7 5-14 14-21 24-3-4-8-9-10-11-5 6-11 13-16 20-5-7-10-18-15-33z'/%3E%3Cpath d='M67 60l2 8M73 57l2 8'/%3E%3C/g%3E%3Cg fill='%23D94814'%3E%3Ccircle cx='25' cy='25' r='3'/%3E%3Ccircle cx='21' cy='31' r='2'/%3E%3Ccircle cx='44' cy='33' r='3'/%3E%3Ccircle cx='58' cy='37' r='3.6'/%3E%3Ccircle cx='41' cy='43' r='2.8'/%3E%3Ccircle cx='48' cy='50' r='2'/%3E%3Ccircle cx='33' cy='40' r='1.5'/%3E%3Ccircle cx='69' cy='40' r='1.5'/%3E%3C/g%3E%3C/svg%3E" />
+
   <!-- Google Fonts: Instrument Serif & Work Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,18 +27,18 @@
           },
           colors: {
             panna: '#F6EFE2',
-            paper: '#FBF7F0',
+            paper: '#FAF6EE',
             ink: '#2B2623',
             muted: '#635A52',
             line: '#E2D8C9',
             terracotta: '#D95D39',
             ocra: '#E5A93B',
             'dark-bg': '#1F1B18',
-            'dark-card': '#28231F',
+            'dark-card': '#2A2420',
             'dark-ink': '#F3ECE1',
             'dark-muted': '#B5ABA0',
             'dark-line': '#3E3630',
-            'dark-terracotta': '#E06B47',
+            'dark-terracotta': '#D95D39',
             'dark-ocra': '#E5A93B',
           }
         }
@@ -43,9 +47,6 @@
   </script>
 
   <style>
-    /* =========================================================================
-       SCALA TIPOGRAFICA A 3 LIVELLI (con A++ extra-grande per alta leggibilità)
-       ========================================================================= */
     :root {
       --paper-texture: radial-gradient(rgba(43, 38, 35, 0.035) 1px, transparent 0);
     }
@@ -68,7 +69,7 @@
     /* Livello A - Normale */
     html.font-scale-sm .scalable-body { font-size: 0.98rem; line-height: 1.65; }
     html.font-scale-sm .scalable-sm { font-size: 0.84rem; line-height: 1.5; }
-    html.font-scale-sm .scalable-title { font-size: 1.6rem; line-height: 1.15; }
+    html.font-scale-sm .scalable-title { font-size: 1.65rem; line-height: 1.15; }
     html.font-scale-sm .scalable-h1 { font-size: clamp(2.3rem, 5vw, 3.2rem); line-height: 1.05; }
     html.font-scale-sm .scalable-step { font-size: 1.02rem; line-height: 1.7; }
     html.font-scale-sm .step-ribbon { min-width: 40px; height: 36px; font-size: 1rem; }
@@ -85,12 +86,12 @@
     html.font-scale-md .rina-checkbox { width: 23px; height: 23px; }
     html.font-scale-md .rina-checkbox::before { width: 13px; height: 13px; }
 
-    /* Livello A++ - Grande (iper-leggibile per chi ha difficoltà visive) */
+    /* Livello A++ - Grande (iper-leggibile per ipovedenti) */
     html.font-scale-lg .scalable-body { font-size: 1.55rem; line-height: 1.7; }
     html.font-scale-lg .scalable-sm { font-size: 1.2rem; line-height: 1.55; }
     html.font-scale-lg .scalable-title { font-size: 2.35rem; line-height: 1.12; }
     html.font-scale-lg .scalable-h1 { font-size: clamp(3rem, 6.2vw, 4.4rem); line-height: 1.05; }
-    html.font-scale-lg .scalable-step { font-size: 1.75rem; line-height: 1.68; } /* 28px */
+    html.font-scale-lg .scalable-step { font-size: 1.75rem; line-height: 1.68; }
     html.font-scale-lg .step-ribbon { min-width: 48px; height: 52px; font-size: 1.5rem; }
     html.font-scale-lg .rina-checkbox { width: 28px; height: 28px; border-width: 2px; }
     html.font-scale-lg .rina-checkbox::before { width: 16px; height: 16px; }
@@ -103,7 +104,7 @@
       }
     }
 
-    /* Bandierina numerata per gli step della preparazione */
+    /* Bandierina terracotta numerata per gli step */
     .step-ribbon {
       position: relative;
       display: inline-flex;
@@ -115,9 +116,6 @@
       padding: 0 12px 0 14px;
       clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 8px 50%);
       flex-shrink: 0;
-    }
-    html.dark .step-ribbon {
-      background-color: #E06B47;
     }
 
     /* Checkbox personalizzata */
@@ -150,18 +148,15 @@
       transform: scale(1);
     }
 
-    /* Nascondi scrollbar orizzontale su nav */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Animazione morbida */
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
 
-    /* Stile pulito per la stampa */
     @media print {
       body {
         background: #FFFFFF !important;
@@ -190,7 +185,7 @@
 <body class="min-h-screen antialiased selection:bg-ocra/40 selection:text-ink dark:selection:text-dark-ink overflow-x-hidden">
 
   <!-- TOP BAR TERRACOTTA -->
-  <div class="no-print bg-terracotta dark:bg-dark-terracotta text-white text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide">
+  <div class="no-print bg-terracotta text-white text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide">
     <span>Archivio manoscritto di famiglia &bull; 88 pagine originali</span>
   </div>
 
@@ -199,8 +194,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-4 py-4">
         <!-- Logo tipografico: solo Instrument Serif, posizionato a sinistra, SENZA alcuna icona -->
-        <button id="home-logo-btn" class="text-left group focus:outline-none">
-          <div class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-none tracking-tight text-ink dark:text-dark-ink group-hover:text-terracotta dark:group-hover:text-dark-terracotta transition-colors">
+        <button id="home-logo-btn" type="button" class="text-left group focus:outline-none">
+          <div class="font-serif text-3xl sm:text-4xl lg:text-5xl leading-none tracking-tight text-ink dark:text-dark-ink group-hover:text-terracotta transition-colors">
             I dolci <span class="italic">di Rina</span>
           </div>
           <div class="text-[11px] uppercase tracking-[0.18em] text-muted dark:text-dark-muted mt-1.5 font-sans">
@@ -208,24 +203,16 @@
           </div>
         </button>
 
-        <!-- Controlli Desktop (visibili da md in su) -->
+        <!-- Controlli Desktop -->
         <div class="hidden md:flex items-center gap-3">
-          <!-- Ingrandimento Testo a 3 livelli -->
           <div class="flex items-center border border-ink/25 dark:border-dark-line rounded-full p-0.5 bg-paper dark:bg-dark-card" role="group" aria-label="Dimensione testo">
             <span class="text-[11px] uppercase tracking-wider text-muted dark:text-dark-muted pl-3 pr-1.5">Testo</span>
-            <button data-scale="sm" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo normale">
-              A <span class="hidden lg:inline">Normale</span>
-            </button>
-            <button data-scale="md" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo medio">
-              A+ <span class="hidden lg:inline">Medio</span>
-            </button>
-            <button data-scale="lg" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo grande">
-              A++ <span class="hidden lg:inline">Grande</span>
-            </button>
+            <button type="button" data-scale="sm" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo normale">A</button>
+            <button type="button" data-scale="md" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo medio">A+</button>
+            <button type="button" data-scale="lg" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo grande">A++</button>
           </div>
 
-          <!-- Toggle Tema Chiaro (Panna) / Scuro -->
-          <button id="theme-toggle-btn" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card text-xs font-medium text-ink dark:text-dark-ink hover:border-terracotta dark:hover:border-dark-terracotta transition-colors" aria-label="Cambia tema chiaro o scuro">
+          <button id="theme-toggle-btn" type="button" class="flex items-center gap-2 px-3.5 py-2 rounded-full border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card text-xs font-medium text-ink dark:text-dark-ink hover:border-terracotta transition-colors" aria-label="Cambia tema chiaro o scuro">
             <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -237,8 +224,8 @@
           </button>
         </div>
 
-        <!-- Menu Burger a tre linee (44x44px, visibile solo su mobile < 768px) -->
-        <button id="mobile-menu-open-btn" class="md:hidden w-11 h-11 rounded-sm border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card flex items-center justify-center text-ink dark:text-dark-ink hover:border-terracotta transition-colors" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <!-- Menu Burger Mobile (44x44px) -->
+        <button id="mobile-menu-open-btn" type="button" class="md:hidden w-11 h-11 rounded-sm border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card flex items-center justify-center text-ink dark:text-dark-ink hover:border-terracotta transition-colors" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-current fill-none" stroke-width="2.2" stroke-linecap="round">
             <line x1="4" y1="6" x2="20" y2="6" />
             <line x1="4" y1="12" x2="20" y2="12" />
@@ -247,19 +234,17 @@
         </button>
       </div>
 
-      <!-- Navigazione orizzontale categorie Desktop (solo dolci, senza icone) -->
-      <nav id="top-categories-nav" class="hidden md:flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar border-t border-ink/10 dark:border-dark-line/60">
-        <!-- Popolato da JS -->
-      </nav>
+      <!-- Menu orizzontale desktop (senza icone) -->
+      <nav id="top-categories-nav" class="hidden md:flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar border-t border-ink/10 dark:border-dark-line/60"></nav>
     </div>
   </header>
 
-  <!-- OVERLAY & DRAWER LATERALE MOBILE (< 768px) -->
+  <!-- OVERLAY & DRAWER LATERALE MOBILE -->
   <div id="mobile-overlay" class="no-print fixed inset-0 bg-black/50 z-40 hidden transition-opacity"></div>
-  <aside id="mobile-drawer" class="no-print fixed top-0 right-0 h-full w-[84%] max-w-xs bg-panna dark:bg-dark-bg border-l border-ink/20 dark:border-dark-line z-50 transform translate-x-full transition-transform duration-250 ease-out flex flex-col">
+  <aside id="mobile-drawer" class="no-print fixed top-0 right-0 h-full w-[84%] max-w-xs bg-panna dark:bg-dark-bg border-l border-ink/20 dark:border-dark-line z-50 transform translate-x-full transition-transform duration-200 ease-out flex flex-col">
     <div class="flex items-center justify-between px-5 py-4 border-b border-ink/15 dark:border-dark-line">
       <span class="font-serif text-2xl text-ink dark:text-dark-ink">I dolci <span class="italic">di Rina</span></span>
-      <button id="mobile-menu-close-btn" class="w-11 h-11 rounded-sm border border-ink/20 dark:border-dark-line flex items-center justify-center text-ink dark:text-dark-ink" aria-label="Chiudi menu">
+      <button id="mobile-menu-close-btn" type="button" class="w-11 h-11 rounded-sm border border-ink/20 dark:border-dark-line flex items-center justify-center text-ink dark:text-dark-ink" aria-label="Chiudi menu">
         <svg viewBox="0 0 24 24" class="w-6 h-6 stroke-current fill-none" stroke-width="2" stroke-linecap="round">
           <line x1="6" y1="6" x2="18" y2="18" />
           <line x1="18" y1="6" x2="6" y2="18" />
@@ -268,40 +253,29 @@
     </div>
 
     <div class="flex-1 overflow-y-auto px-5 py-5 space-y-7">
-      <!-- Categorie dolci nel drawer -->
       <div>
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">
-          Categorie Dolci
-        </h3>
-        <div id="mobile-categories-list" class="flex flex-col space-y-1">
-          <!-- Popolato da JS -->
-        </div>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">Categorie Dolci</h3>
+        <div id="mobile-categories-list" class="flex flex-col space-y-1"></div>
       </div>
 
-      <!-- Controlli Dimensione testo nel drawer -->
       <div class="pt-4 border-t border-ink/15 dark:border-dark-line">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">
-          Dimensione testo
-        </h3>
+        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">Dimensione testo</h3>
         <div class="grid grid-cols-3 gap-2">
-          <button data-scale="sm" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
+          <button type="button" data-scale="sm" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
             A<div class="text-[10px] font-normal mt-0.5">Normale</div>
           </button>
-          <button data-scale="md" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
+          <button type="button" data-scale="md" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
             A+<div class="text-[10px] font-normal mt-0.5">Medio</div>
           </button>
-          <button data-scale="lg" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
+          <button type="button" data-scale="lg" class="scale-btn py-3 rounded-sm border border-ink/25 dark:border-dark-line text-sm font-semibold transition-colors">
             A++<div class="text-[10px] font-normal mt-0.5">Grande</div>
           </button>
         </div>
       </div>
 
-      <!-- Toggle Tema nel drawer -->
       <div class="pt-4 border-t border-ink/15 dark:border-dark-line">
-        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">
-          Aspetto pagina
-        </h3>
-        <button id="mobile-theme-toggle-btn" class="w-full py-3 px-4 rounded-sm border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card flex items-center justify-between text-sm font-medium text-ink dark:text-dark-ink">
+        <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">Aspetto pagina</h3>
+        <button id="mobile-theme-toggle-btn" type="button" class="w-full py-3 px-4 rounded-sm border border-ink/25 dark:border-dark-line bg-paper dark:bg-dark-card flex items-center justify-between text-sm font-medium text-ink dark:text-dark-ink">
           <span id="mobile-theme-label">Passa a Tema Scuro</span>
           <span class="w-3 h-3 rounded-full bg-terracotta dark:bg-ocra"></span>
         </button>
@@ -326,81 +300,63 @@
           placeholder="Cerca tra i dolci di Rina (es. mele, mandorle, cannoli, Franca...)"
           class="w-full bg-transparent text-ink dark:text-dark-ink placeholder:text-muted/80 dark:placeholder:text-dark-muted/70 focus:outline-none scalable-body"
         />
-        <button id="clear-search-btn" class="hidden text-xs uppercase tracking-wider text-terracotta dark:text-dark-terracotta hover:underline font-semibold flex-shrink-0">
+        <button id="clear-search-btn" type="button" class="hidden text-xs uppercase tracking-wider text-terracotta hover:underline font-semibold flex-shrink-0">
           Pulisci
         </button>
       </div>
 
       <!-- Titolo sezione -->
       <div class="text-center mb-10 sm:mb-12">
-        <h1 id="catalog-heading" class="font-serif text-ink dark:text-dark-ink scalable-h1">
-          Tutte le ricette
-        </h1>
+        <h1 id="catalog-heading" class="font-serif text-ink dark:text-dark-ink scalable-h1">Tutte le ricette</h1>
         <p class="text-muted dark:text-dark-muted mt-2 scalable-body">
-          Ho raccolto per te <span id="recipe-count" class="font-semibold text-terracotta dark:text-dark-terracotta">42</span> dolci
+          Ho raccolto per te <span id="recipe-count" class="font-semibold text-terracotta">46</span> dolci
         </p>
       </div>
 
-      <!-- Layout a 2 colonne: Sidebar sinistra + Griglia destra -->
+      <!-- Griglia: Sidebar sinistra + Card destra -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-        <!-- SIDEBAR FILTRI -->
         <aside class="lg:col-span-3 space-y-5">
           <div class="flex items-center justify-between border-b border-ink/15 dark:border-dark-line pb-2">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-dark-ink">
-              Filtra e ordina
-            </h2>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-dark-ink">Filtra e ordina</h2>
           </div>
 
-          <!-- Categorie Dolci -->
-          <details open class="border border-ocra dark:border-dark-ocra bg-paper/80 dark:bg-dark-card rounded-sm group">
+          <details open class="border border-ocra bg-paper/80 dark:bg-dark-card rounded-sm group">
             <summary class="flex items-center justify-between px-4 py-3 cursor-pointer text-xs font-semibold uppercase tracking-widest text-ink dark:text-dark-ink list-none">
               <span>Categorie Dolci</span>
-              <span class="transition-transform group-open:rotate-180">⌄</span>
+              <span class="transition-transform group-open:rotate-180">&#8964;</span>
             </summary>
-            <div id="sidebar-categories" class="px-4 pb-4 pt-1 space-y-2.5 border-t border-ocra/30 dark:border-dark-ocra/30">
-              <!-- Popolato da JS -->
-            </div>
+            <div id="sidebar-categories" class="px-4 pb-4 pt-1 space-y-2.5 border-t border-ocra/30"></div>
           </details>
 
-          <!-- Ordina per -->
-          <details open class="border border-ocra dark:border-dark-ocra bg-paper/80 dark:bg-dark-card rounded-sm group">
+          <details open class="border border-ocra bg-paper/80 dark:bg-dark-card rounded-sm group">
             <summary class="flex items-center justify-between px-4 py-3 cursor-pointer text-xs font-semibold uppercase tracking-widest text-ink dark:text-dark-ink list-none">
               <span>Ordina per</span>
-              <span class="transition-transform group-open:rotate-180">⌄</span>
+              <span class="transition-transform group-open:rotate-180">&#8964;</span>
             </summary>
-            <div class="px-4 pb-4 pt-2 space-y-2 border-t border-ocra/30 dark:border-dark-ocra/30">
+            <div class="px-4 pb-4 pt-2 space-y-2 border-t border-ocra/30">
               <label class="flex items-center gap-2.5 cursor-pointer scalable-sm text-ink dark:text-dark-ink">
-                <input type="radio" name="sort" value="page" checked class="accent-terracotta dark:accent-dark-terracotta" />
+                <input type="radio" name="sort" value="page" checked class="accent-terracotta" />
                 <span>Pagina originale</span>
               </label>
               <label class="flex items-center gap-2.5 cursor-pointer scalable-sm text-ink dark:text-dark-ink">
-                <input type="radio" name="sort" value="az" class="accent-terracotta dark:accent-dark-terracotta" />
+                <input type="radio" name="sort" value="az" class="accent-terracotta" />
                 <span>Dalla A alla Z</span>
               </label>
             </div>
           </details>
 
-          <!-- Caratteristiche -->
           <div class="pt-2">
-            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-dark-ink mb-4">
-              Caratteristiche
-            </h3>
-            <div id="trait-filters" class="grid grid-cols-3 gap-3 text-center">
-              <!-- Popolato da JS -->
-            </div>
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-ink dark:text-dark-ink mb-4">Caratteristiche</h3>
+            <div id="trait-filters" class="grid grid-cols-3 gap-3 text-center"></div>
           </div>
 
-          <button id="reset-filters-btn" class="w-full py-2.5 text-xs uppercase tracking-widest font-semibold border border-ink/25 dark:border-dark-line hover:border-terracotta dark:hover:border-dark-terracotta text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta rounded-sm transition-colors">
+          <button id="reset-filters-btn" type="button" class="w-full py-2.5 text-xs uppercase tracking-widest font-semibold border border-ink/25 dark:border-dark-line hover:border-terracotta text-muted dark:text-dark-muted hover:text-terracotta rounded-sm transition-colors">
             Azzera filtri
           </button>
         </aside>
 
-        <!-- GRIGLIA RICETTE -->
         <div class="lg:col-span-9">
-          <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-            <!-- Card popolate da JS -->
-          </div>
+          <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
           <div id="empty-state" class="hidden text-center py-16 border border-dashed border-ink/25 dark:border-dark-line rounded-sm bg-paper/50 dark:bg-dark-card/50">
             <p class="font-serif text-3xl text-ink dark:text-dark-ink">Nessun dolce trovato</p>
             <p class="text-muted dark:text-dark-muted mt-2 scalable-sm">Prova a modificare la ricerca o a rimuovere qualche filtro.</p>
@@ -411,14 +367,13 @@
 
     <!-- ================= VISTA DETTAGLIO RICETTA ================= -->
     <section id="detail-view" class="hidden animate-fade">
-      <!-- Barra azioni superiore (non stampata) -->
       <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-ink/15 dark:border-dark-line">
-        <button id="back-to-catalog-btn" class="inline-flex items-center gap-2 scalable-sm font-medium text-ink dark:text-dark-ink hover:text-terracotta dark:hover:text-dark-terracotta transition-colors">
+        <button id="back-to-catalog-btn" type="button" class="inline-flex items-center gap-2 scalable-sm font-medium text-ink dark:text-dark-ink hover:text-terracotta transition-colors">
           <span>&larr;</span>
           <span>Torna al ricettario</span>
         </button>
 
-        <button id="print-recipe-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-ink dark:border-dark-ink bg-paper dark:bg-dark-card text-xs uppercase tracking-widest font-semibold hover:bg-terracotta hover:border-terracotta hover:text-white dark:hover:bg-dark-terracotta dark:hover:border-dark-terracotta transition-colors">
+        <button id="print-recipe-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-ink dark:border-dark-ink bg-paper dark:bg-dark-card text-xs uppercase tracking-widest font-semibold hover:bg-terracotta hover:border-terracotta hover:text-white transition-colors">
           <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
             <rect x="6" y="14" width="12" height="8" />
@@ -427,39 +382,30 @@
         </button>
       </div>
 
-      <!-- Intestazione esclusiva per stampa -->
       <div class="print-only mb-4 pb-2 border-b border-gray-300 text-xs uppercase tracking-widest text-gray-500">
         I dolci di Rina &bull; Archivio Manoscritto di Casa
       </div>
 
       <article class="print-card bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm p-5 sm:p-10">
-        <!-- Header ricetta -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center pb-8 border-b border-line dark:border-dark-line">
           <div class="md:col-span-5">
-            <div id="detail-illustration" class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line rounded-sm flex items-center justify-center p-6">
-              <!-- SVG hand-drawn grande -->
-            </div>
+            <div id="detail-illustration" class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line rounded-sm flex items-center justify-center p-6"></div>
           </div>
           <div class="md:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-3">
-              <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta dark:text-dark-terracotta"></span>
+              <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta"></span>
               <span class="text-muted/50 dark:text-dark-muted/50">&bull;</span>
               <span id="detail-page" class="scalable-sm font-medium text-muted dark:text-dark-muted"></span>
             </div>
             <h1 id="detail-title" class="font-serif text-ink dark:text-dark-ink scalable-h1"></h1>
             <div id="detail-tags" class="flex flex-wrap gap-2"></div>
 
-            <!-- Card Pagina del ricettario originale (Google Drive) -->
-            <div class="no-print mt-4 p-4 bg-panna dark:bg-dark-bg border border-ocra dark:border-dark-ocra rounded-sm">
+            <div class="no-print mt-4 p-4 bg-panna dark:bg-dark-bg border border-ocra rounded-sm">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold uppercase tracking-widest text-ink dark:text-dark-ink">
-                  Pagina del ricettario originale
-                </span>
-                <button id="toggle-drive-edit-btn" class="text-xs text-terracotta dark:text-dark-terracotta hover:underline font-medium">
-                  Collega / modifica link Drive
-                </button>
+                <span class="text-xs font-semibold uppercase tracking-widest text-ink dark:text-dark-ink">Pagina del ricettario originale</span>
+                <button id="toggle-drive-edit-btn" type="button" class="text-xs text-terracotta hover:underline font-medium">Collega / modifica link Drive</button>
               </div>
-              <a id="detail-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 scalable-sm font-medium text-ink dark:text-dark-ink hover:text-terracotta dark:hover:text-dark-terracotta underline decoration-ocra underline-offset-4">
+              <a id="detail-drive-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 scalable-sm font-medium text-ink dark:text-dark-ink hover:text-terracotta underline decoration-ocra underline-offset-4">
                 <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current flex-shrink-0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                   <polyline points="15 3 21 3 21 9" />
@@ -469,35 +415,29 @@
               </a>
               <div id="drive-edit-panel" class="hidden mt-3 flex flex-col sm:flex-row gap-2">
                 <input id="drive-url-input" type="url" placeholder="Incolla qui il link Google Drive della foto..." class="flex-1 px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta" />
-                <button id="save-drive-url-btn" class="px-4 py-2 bg-terracotta dark:bg-dark-terracotta text-white text-xs uppercase tracking-widest font-semibold rounded-sm hover:opacity-90">
-                  Salva
-                </button>
+                <button id="save-drive-url-btn" type="button" class="px-4 py-2 bg-terracotta text-white text-xs uppercase tracking-widest font-semibold rounded-sm hover:opacity-90">Salva</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Sezione Aneddoto di famiglia -->
-        <div class="my-8 p-5 sm:p-6 bg-panna dark:bg-dark-bg border-l-4 border-ocra dark:border-dark-ocra rounded-r-sm">
+        <!-- Aneddoto di famiglia -->
+        <div class="my-8 p-5 sm:p-6 bg-panna dark:bg-dark-bg border-l-4 border-ocra rounded-r-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta dark:text-dark-terracotta">
-              Aneddoto di famiglia
-            </h2>
-            <button id="toggle-anecdote-edit-btn" class="no-print text-xs text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta underline">
-              Modifica / aggiungi aneddoto
-            </button>
+            <h2 class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta">Aneddoto di famiglia</h2>
+            <button id="toggle-anecdote-edit-btn" type="button" class="no-print text-xs text-muted dark:text-dark-muted hover:text-terracotta underline">Modifica / aggiungi aneddoto</button>
           </div>
           <p id="detail-anecdote" class="italic text-ink dark:text-dark-ink scalable-body"></p>
           <div id="anecdote-edit-panel" class="hidden no-print mt-3 space-y-2">
             <textarea id="anecdote-input" rows="3" placeholder="Scrivi un ricordo su questa ricetta..." class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta"></textarea>
             <div class="flex gap-2 justify-end">
-              <button id="cancel-anecdote-btn" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
-              <button id="save-anecdote-btn" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta dark:bg-dark-terracotta text-white rounded-sm">Salva ricordo</button>
+              <button id="cancel-anecdote-btn" type="button" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+              <button id="save-anecdote-btn" type="button" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta text-white rounded-sm">Salva ricordo</button>
             </div>
           </div>
         </div>
 
-        <!-- Corpo ricetta: Ingredienti + Preparazione -->
+        <!-- Ingredienti + Preparazione -->
         <div class="space-y-12">
           <section>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5 border-b border-ink/15 dark:border-dark-line pb-2">
@@ -505,65 +445,47 @@
                 <h2 class="font-serif text-3xl sm:text-4xl text-ink dark:text-dark-ink">Ingredienti</h2>
                 <span class="no-print scalable-sm text-muted dark:text-dark-muted">Spunta mentre cucini</span>
               </div>
-              <button id="toggle-ingredients-edit-btn" class="no-print text-xs text-terracotta dark:text-dark-terracotta hover:underline font-medium">
-                Modifica ingredienti
-              </button>
+              <button id="toggle-ingredients-edit-btn" type="button" class="no-print text-xs text-terracotta hover:underline font-medium">Modifica ingredienti</button>
             </div>
-            <div id="ingredients-edit-panel" class="hidden no-print mb-5 p-4 bg-panna dark:bg-dark-bg border border-ocra dark:border-dark-ocra rounded-sm space-y-2.5">
-              <label for="ingredients-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">
-                Un ingrediente per riga
-              </label>
+
+            <div id="ingredients-edit-panel" class="hidden no-print mb-5 p-4 bg-panna dark:bg-dark-bg border border-ocra rounded-sm space-y-2.5">
+              <label for="ingredients-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">Un ingrediente per riga</label>
               <textarea id="ingredients-input" rows="7" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta"></textarea>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="reset-ingredients-btn" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta underline">
-                  Ripristina originale
-                </button>
+                <button id="reset-ingredients-btn" type="button" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta underline">Ripristina originale</button>
                 <div class="flex gap-2">
-                  <button id="cancel-ingredients-btn" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
-                  <button id="save-ingredients-btn" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta dark:bg-dark-terracotta text-white rounded-sm">Salva modifiche</button>
+                  <button id="cancel-ingredients-btn" type="button" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+                  <button id="save-ingredients-btn" type="button" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta text-white rounded-sm">Salva modifiche</button>
                 </div>
               </div>
             </div>
-            <ul id="detail-ingredients" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-              <!-- Popolato da JS -->
-            </ul>
+
+            <ul id="detail-ingredients" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4"></ul>
           </section>
 
           <section>
             <div class="text-center mb-6 pt-4">
-              <h2 class="font-serif uppercase tracking-wider text-3xl sm:text-4xl text-ink dark:text-dark-ink">
-                Preparazione
-              </h2>
-              <button id="toggle-steps-edit-btn" class="no-print mt-2 text-xs text-terracotta dark:text-dark-terracotta hover:underline font-medium">
-                Modifica preparazione
-              </button>
+              <h2 class="font-serif uppercase tracking-wider text-3xl sm:text-4xl text-ink dark:text-dark-ink">Preparazione</h2>
+              <button id="toggle-steps-edit-btn" type="button" class="no-print mt-2 text-xs text-terracotta hover:underline font-medium">Modifica preparazione</button>
             </div>
 
-            <!-- Avviso preparazione segnaposto -->
-            <div id="placeholder-steps-banner" class="hidden max-w-3xl mx-auto mb-6 p-3.5 bg-ocra/15 dark:bg-dark-ocra/15 border border-ocra dark:border-dark-ocra rounded-sm text-center scalable-sm text-ink dark:text-dark-ink">
-              <strong>Preparazione segnaposto</strong> — procedimento originale non presente negli appunti. Puoi completarlo cliccando su &ldquo;Modifica preparazione&rdquo;.
+            <div id="placeholder-steps-banner" class="hidden max-w-3xl mx-auto mb-6 p-3.5 bg-ocra/15 border border-ocra rounded-sm text-center scalable-sm text-ink dark:text-dark-ink">
+              <strong>Preparazione segnaposto</strong> &mdash; procedimento originale non presente negli appunti. Puoi completarlo cliccando su &ldquo;Modifica preparazione&rdquo;.
             </div>
 
-            <!-- Pannello modifica preparazione -->
-            <div id="steps-edit-panel" class="hidden no-print max-w-3xl mx-auto mb-8 p-4 bg-panna dark:bg-dark-bg border border-ocra dark:border-dark-ocra rounded-sm space-y-2.5">
-              <label for="steps-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">
-                Un passaggio (step) per riga
-              </label>
+            <div id="steps-edit-panel" class="hidden no-print max-w-3xl mx-auto mb-8 p-4 bg-panna dark:bg-dark-bg border border-ocra rounded-sm space-y-2.5">
+              <label for="steps-input" class="block text-xs font-semibold uppercase tracking-wider text-muted dark:text-dark-muted">Un passaggio (step) per riga</label>
               <textarea id="steps-input" rows="6" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta"></textarea>
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="reset-steps-btn" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta dark:hover:text-dark-terracotta underline">
-                  Ripristina originale
-                </button>
+                <button id="reset-steps-btn" type="button" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta underline">Ripristina originale</button>
                 <div class="flex gap-2">
-                  <button id="cancel-steps-btn" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
-                  <button id="save-steps-btn" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta dark:bg-dark-terracotta text-white rounded-sm">Salva modifiche</button>
+                  <button id="cancel-steps-btn" type="button" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+                  <button id="save-steps-btn" type="button" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta text-white rounded-sm">Salva modifiche</button>
                 </div>
               </div>
             </div>
 
-            <div id="detail-steps" class="max-w-3xl mx-auto space-y-8">
-              <!-- Popolato da JS -->
-            </div>
+            <div id="detail-steps" class="max-w-3xl mx-auto space-y-8"></div>
           </section>
         </div>
       </article>
@@ -583,7 +505,6 @@
     </div>
   </footer>
 
-  <!-- Toast notifiche -->
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 bg-ink dark:bg-dark-ink text-panna dark:text-dark-bg text-xs font-medium rounded-sm shadow-lg"></div>
 
   <script>
@@ -685,14 +606,14 @@
     }
 
     /* =========================================================================
-       2. CATALOGO DELLE 42 RICETTE DOLCI DAL PDF "RICETTARIO DI CASA"
+       2. CATALOGO DELLE 46 RICETTE DOLCI
        ========================================================================= */
     const CATEGORIES = [
       'Tutte',
       'Torte e Crostate',
       'Fritti e Carnevale',
       'Biscotti e Piccola Pasticceria',
-      'Dolci al Cucchiaio e Creme',
+      'Creme e Dolci al Cucchiaio',
       'Lievitati e Basi'
     ];
 
@@ -707,7 +628,7 @@
 
     const RECIPES = [
       { id: 'una-torta-buona', title: 'Una torta buona', category: 'Torte e Crostate', page: 'Pag. 2-3', pageNum: 2, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Credenza', 'Uva passa', 'Canditi'], anecdote: 'Annotata all’inizio del quaderno: il segreto era lavorarla per mezz’ora intera con tanta pazienza.', ingredients: ['Farina finissima gr. 300', 'Burro gr. 100', 'Zucchero gr. 100', 'Uva passa', 'Un pizzico di sale', 'Bicarbonato [? gr. 5 / 1 cucchiaino]', 'Un uovo e due tuorli', 'Cremor di tartaro gr. 10', 'Canditi a pezzettini gr. 20', 'Latte (per la consistenza)'], steps: ['Ammorbidire il burro a bagnomaria e lavorarlo nella ciotola con le uova.', 'Aggiungere poco per volta la farina e poi il resto, meno l’uva e le polveri; lavorare il composto per mezz’ora almeno.', 'Ridurlo con il latte a giusta consistenza e aggiungere l’uva immersa in acqua tiepida, colata e passata nella farina.', 'Unire il bicarbonato disciolto in poco latte e poi il cremor di tartaro disciolto in 2-3 cucchiaini di latte.', 'Versare in uno stampo alto unto di burro e spolverizzato con zucchero a velo e farina.', 'Cuocere in forno moderato circa mezz’ora finché si forma in cima un rigonfiamento screpolato.'] },
-      { id: 'budino-pane', title: 'Il budino con il pane', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 5', pageNum: 5, icon: 'budino', traits: ['forno', 'frutta', 'liquore', 'tradizione'], tags: ['Recupero', 'Bagnomaria', 'Caramello'], anecdote: 'La ricetta di casa per trasformare il pane secco nel dolce della domenica.', ingredients: ['Due etti e mezzo di pane secco', 'Un po’ di latte', '3 uova', '3 cucchiai di zucchero', 'Un po’ di mandorle', 'Un po’ di frutta candita', 'Uvette', 'Rum'], steps: ['Tagliate a dadetti il pane secco e fatelo rinvenire nel latte caldo schiacciandolo con la forchetta; scolate il latte in più.', 'Unite uova battute, zucchero, mandorle, uvetta, frutta candita e rum.', 'Rivestite di zucchero caramellato uno stampo da forno e versatevi il composto.', 'Mettete in forno a bagnomaria per circa mezz’ora.'] },
+      { id: 'budino-pane', title: 'Il budino con il pane', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 5', pageNum: 5, icon: 'budino', traits: ['forno', 'frutta', 'liquore', 'tradizione'], tags: ['Recupero', 'Bagnomaria', 'Caramello'], anecdote: 'La ricetta di casa per trasformare il pane secco nel dolce della domenica.', ingredients: ['Due etti e mezzo di pane secco', 'Un po’ di latte', '3 uova', '3 cucchiai di zucchero', 'Un po’ di mandorle', 'Un po’ di frutta candita', 'Uvette', 'Rum'], steps: ['Tagliate a dadetti il pane secco e fatelo rinvenire nel latte caldo schiacciandolo con la forchetta; scolate il latte in più.', 'Unite uova battute, zucchero, mandorle, uvetta, frutta candita e rum.', 'Rivestite di zucchero caramellato uno stampo da forno e versatevi il composto.', 'Mettete in forno a bagnomaria per circa mezz’ora.'] },
       { id: 'plum-cake-macchiato', title: 'Plum-cake macchiato', category: 'Torte e Crostate', page: 'Pag. 5-6', pageNum: 5.5, icon: 'plumcake', traits: ['forno', 'frutta'], tags: ['Colazione', 'Cacao', 'Canditi'], anecdote: '', ingredients: ['2 etti di farina bianca', 'Un etto e mezzo di burro', '[? 2] cucchiai di lievito in polvere', '1 pizzico di sale', '[? 3] uova', '1 etto e mezzo di zucchero', '[? 1] etto di uve sultanine', 'Un etto di arance e limoni canditi', '[? Mandorle]', 'Cacao'], steps: ['Lavorate la farina con lievito, burro, zucchero, due tuorli; unite tutto con 2 uova, uva e canditi.', 'Foderate uno stampo a cassetta con carta oleata o burro e versate la pasta non oltre i tre quarti.', 'Versate da una parte un po’ di cacao sciolto nel latte.', 'Cuocete in forno caldo per circa un’ora.'] },
       { id: 'rotolo-riso-canditi', title: 'Rotolo di riso ai canditi', category: 'Torte e Crostate', page: 'Pag. 6-7', pageNum: 6, icon: 'rotolo', traits: ['forno', 'frutta', 'liquore'], tags: ['Riso', 'Cognac', 'Festa'], anecdote: '', ingredients: ['Circa 3 etti di riso', '2 uova', '1 cucchiaio farina bianca', '1 bicchiere latte', 'Sale', '25 gr. uve passe', '25 gr. pinoli', '150 gr. cedro e ciliegine candite', 'Mezzo etto zucchero', '2 bicchierini cognac'], steps: ['Fate bollire il riso in acqua appena salata e scolatelo al dente.', 'Preparate una frittata larga e sottile con 2 uova, farina sciolta nel latte e pizzico di sale.', 'Unite al riso uvetta, pinoli, canditi, zucchero e cognac; riempite la frittata e arrotolatela.', 'Cospargete di zucchero, passate in forno pochi minuti e annaffiate con il cognac rimasto.'] },
       { id: 'ciambelle-fritte-miele', title: 'Ciambelle fritte al miele', category: 'Fritti e Carnevale', page: 'Pag. 7', pageNum: 7, icon: 'ciambella', traits: ['fritto', 'senza_lattosio', 'tradizione'], tags: ['Miele', 'Alloro', 'Fritto'], anecdote: 'Il profumo unico delle foglie di lauro bollite con il miele.', ingredients: ['500 gr. farina', '40 gr. semolino', '8 tuorli d’uovo', '300 gr. miele', '2 foglie di lauro', '1 litro d’acqua', 'Poco sale', 'Zucchero', 'Strutto per friggere'], steps: ['In casseruola mettete miele, strutto, sale e foglie di lauro.', 'Fate bollire, togliete dal fuoco e unite farina e semolino mescolando velocemente.', 'Rimettete sul fuoco alcuni minuti sempre rimestando.', 'Quando è tiepido togliete il lauro e unite uno alla volta i tuorli.', 'Formate ciambelline, friggete in strutto bollente e cospargete di zucchero.'] },
@@ -716,42 +637,42 @@
       { id: 'frittelle-ciliegine-candite', title: 'Frittelle alle ciliegine candite', category: 'Fritti e Carnevale', page: 'Pag. 11', pageNum: 11, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Ciliegie', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina bianca', '80 gr. burro', '60 g. zucchero', '6 uova', 'Vino bianco', '2 cucchiai Kirsch', 'Ciliegie candite', 'Sale', '2 bustine zucchero vanigliato', 'Olio'], steps: ['Impastate tutti gli ingredienti come la pasta delle tagliatelle.', 'Spianate sottile e tagliate dischetti rotondi.', 'Sovrapponeteli a due a due schiacciandoli al centro.', 'Friggete, asciugate, spolverizzate di zucchero a velo e decorate con ciliegine candite.'] },
       { id: 'frittelle-uva-sultanina', title: 'Frittelle all’uva sultanina', category: 'Fritti e Carnevale', page: 'Pag. 12', pageNum: 12, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Uvetta', 'Rum'], anecdote: '', ingredients: ['125 g. farina', '175 g. zucchero', '25 g. burro', '1 uovo', '½ bicchiere vino bianco', '1 bicchierino rum', '50 g. uva sultanina', 'Olio', 'Zucchero al velo vanigliato'], steps: ['Fate rinvenire l’uvetta in acqua tiepida e macerate mezz’ora nel liquore.', 'Preparate la pastella con farina, burro fuso, vino e zucchero.', 'Unite tuorlo, uvetta e infine albume montato a neve.', 'Friggete a cucchiaiate e servite calde con zucchero a velo.'] },
       { id: 'cassata', title: 'Cassata', category: 'Torte e Crostate', page: 'Pag. 14', pageNum: 14, icon: 'cassata', traits: ['forno', 'liquore', 'tradizione'], tags: ['Mandorle', 'Scacchiera'], anecdote: '', ingredients: ['Sugna', 'Farina bianca gr. 300', 'Zucchero gr. 150', 'Bustina lievito [? 1]', 'Uova 2', 'Mandorle gr. 200', '1 limone grattugiato', '1 uovo', 'Zucchero gr. 200', 'Vermouth o liquore'], steps: ['Impastate la base e disponete la sfoglia nella teglia imburrata.', 'Impastate le mandorle con limone, uovo, zucchero e vermouth e spalmate sulla base.', 'Con la pasta rimasta create strisce a scacchiera e infornate.'] },
-      { id: 'pasta-lievitata', title: 'Pasta lievitata (Base)', category: 'Lievitati e Basi', page: 'Pag. 18', pageNum: 18, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Base', 'Brioche'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. farina', '450 gr. burro', '6 uova', '2 cucchiai zucchero', '15-20 gr. lievito di birra'], steps: ['Sciogliete il lievito di birra nel latte (15 gr. d’estate, 20 gr. d’inverno).', 'Procedete con panino di lievitazione, riposi e frigorifero secondo gli appunti originali.'] },
-      { id: 'brioches-baba', title: 'Brioches da colazione / Impasto da babà', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi per brioches o versate nello stampo per babà.', 'Cuocete 25 minuti a forno medio.'] },
-      { id: 'pasta-fritta', title: 'Pasta fritta (Base)', category: 'Lievitati e Basi', page: 'Pag. 20', pageNum: 20, icon: 'fritti', traits: ['fritto', 'liquore'], tags: ['Base', 'Fritti'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '2 uova', '2 bicchieri acqua o latte', '2 cucchiai burro fuso', '½ cucchiaino sale', 'Liquore a piacere'], steps: ['Amalgamate gli ingredienti fino a ottenere una pastella liscia e fate riposare prima di friggere.'] },
-      { id: 'frittelle-mele-soffiate', title: 'Frittelle di mele / Frittelle soffiate', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
-      { id: 'pasta-frolla-1', title: 'Pasta Frolla (1)', category: 'Lievitati e Basi', page: 'Pag. 22', pageNum: 22, icon: 'crostata', traits: ['forno', 'tradizione'], tags: ['Base', 'Crostate'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '200 gr. burro', '100 gr. zucchero', '1 tuorlo d’uovo', 'Sale'], steps: ['Amalgamare gli ingredienti e lasciare riposare 1 ora circa.'] },
-      { id: 'pasta-frolla-2', title: 'Pasta Frolla (2) per crostate di frutta', category: 'Lievitati e Basi', page: 'Pag. 23', pageNum: 23, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Base', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '150 gr. burro', '100 gr. zucchero', '[? 2] uova intere', 'Scorza di ½ limone'], steps: ['Impastate rapidamente e lasciate riposare in frigo per 1 ora circa.'] },
+      { id: 'torta-broccata', title: 'Torta broccata', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Mandorle', 'Mela', 'Caramello'], anecdote: '', placeholderSteps: true, ingredients: ['gr. 300 farina', 'gr. 150 margarina Gradina', 'gr. 300 zucchero', '1 uovo', 'Buccia di limone', 'Sale', 'Una mela', 'gr. 150 mandorle sgusciate'], steps: ['Stendete la pasta in teglia, coprite con fettine di mela.', 'Caramellate zucchero rimasto e mandorle sul fuoco, versate sulla torta e cuocete 45 minuti.'] },
+      { id: 'zelten', title: 'Zelten', category: 'Torte e Crostate', page: 'Pag. 16-17', pageNum: 16, icon: 'zelten', traits: ['forno', 'frutta', 'tradizione'], tags: ['Trentino', 'Fichi', 'Noci'], anecdote: 'Ottimo se consumato dopo 5-6 giorni avvolto in carta oleata.', placeholderSteps: true, ingredients: ['250 gr. fichi secchi', '150 gr. margarina Gradina', '200 gr. zucchero', '400 gr. farina', '3 uova', '100 gr. noci', '100 gr. uva sultanina', '50 gr. pinoli', '100 gr. mandorle', '50 gr. cedro candito', '1 bustina lievito', '1 dl. latte'], steps: ['Lasciate i fichi a bagno nel latte la sera prima.', 'Unite margarina, zucchero, uova, farina, lievito e tutta la frutta secca.', 'Formate un ovale, decorate con mandorle e noci, spennellate con tuorlo e cuocete a 200° per 60 minuti.'] },
+      { id: 'brioches-colazione', title: 'Brioches da prima colazione', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi (rosette, mezzaluna, spirale), decorate con uvetta o zucchero granellato e cuocete 25 minuti a forno medio.'] },
+      { id: 'frittelle-mele', title: 'Frittelle di mele', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
+      { id: 'pasta-frolla', title: 'Pasta frolla', category: 'Lievitati e Basi', page: 'Pag. 22', pageNum: 22, icon: 'crostata', traits: ['forno', 'tradizione'], tags: ['Base', 'Crostate'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '200 gr. burro', '100 gr. zucchero', '1 tuorlo d’uovo', 'Sale'], steps: ['Amalgamate gli ingredienti rapidamente e lasciate riposare 1 ora circa.'] },
       { id: 'dolce-casalingo', title: 'Dolce casalingo', category: 'Torte e Crostate', page: 'Pag. 24', pageNum: 24, icon: 'torta', traits: ['forno', 'liquore', 'tradizione'], tags: ['Grande dose', 'Vermouth'], anecdote: '', placeholderSteps: true, ingredients: ['1200 gr. farina di frumento', '600 gr. farina bianca', '1200 gr. zucchero', '[? Sugna]', 'Bustine lievito Bertolini', '8 uova', 'Vermouth'], steps: ['Impastate tutti gli ingredienti secondo le dosi di casa e cuocete in forno.'] },
       { id: 'crostata-fragole', title: 'Crostata di fragole', category: 'Torte e Crostate', page: 'Pag. 25', pageNum: 25, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Fragole', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['[? 300] gr. farina', '[? 200] gr. zucchero', 'Burro', 'Uova', 'Limone', 'Lievito Vanigliato Bertolini', '500 gr. fragole', 'Panna', 'Pistacchio'], steps: ['Cuocete la base circa 40 min a calore moderato, poi decorate con panna, fragole e pistacchio.'] },
-      { id: 'torta-jovecita', title: 'Torta Jovecita / di crema', category: 'Torte e Crostate', page: 'Pag. 26-27', pageNum: 26, icon: 'torta', traits: ['forno', 'liquore'], tags: ['Bignè', 'Crema', 'Festa'], anecdote: 'Una delle torte più scenografiche del quaderno, con 22 bignè piccoli.', placeholderSteps: true, ingredients: ['350 gr. farina', '200 gr. zucchero', 'Uova', 'Latte', 'Crema Novolina', 'Caffè ristretto', 'Crema marzapane', '22 bignè piccoli', 'Cacao', 'Panna montata', 'Mandorle dolci'], steps: ['Cuocete la base per ~50 minuti, poi farcite e coprite con crema, caffè, bignè, panna e mandorle.'] },
-      { id: 'zabaione-spumante', title: 'Zabaione allo spumante Brut natural', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 28', pageNum: 28, icon: 'crema', traits: ['liquore', 'senza_lattosio', 'tradizione'], tags: ['Bagnomaria', 'Spumante'], anecdote: 'La ricetta cita esplicitamente lo Spumante Durello Zonin.', placeholderSteps: true, ingredients: ['Tuorli d’uovo', '200 gr. zucchero', 'Durello Spumante Zonin'], steps: ['Montate tuorli e zucchero con lo spumante cuocendo a bagnomaria fino a consistenza spumosa.'] },
-      { id: 'panna-di-mele', title: 'Torta di frutta / Panna di mele', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 29', pageNum: 29, icon: 'crema', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Fichi'], anecdote: '', placeholderSteps: true, ingredients: ['3 grosse mele', '4 fichi', 'Arancia', 'Limone', 'Farina', 'Latte', 'Zucchero', 'Liquore'], steps: ['Cuocete ½ kg di mele al forno, setacciatele e montatele con albume a neve.'] },
-      { id: 'gelato-inverno', title: 'Gelato d’inverno', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 30', pageNum: 30, icon: 'granita', traits: ['liquore'], tags: ['Caffè', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. burro', '250 gr. zucchero', 'Tuorli', '4 bustine zucchero vanigliato', '2 tazze caffè tiepido', '2 bicchierini rum', '3 etti biscotti nel vermouth'], steps: ['Montate crema di burro, zucchero, tuorli, caffè e rum; alternate con biscotti imbevuti nel vermouth.'] },
+      { id: 'torta-jovecita', title: 'Torta Jovecita', category: 'Torte e Crostate', page: 'Pag. 26-27', pageNum: 26, icon: 'torta', traits: ['forno', 'liquore'], tags: ['Bignè', 'Crema', 'Festa'], anecdote: 'Una delle torte più scenografiche del quaderno, con 22 bignè piccoli.', placeholderSteps: true, ingredients: ['350 gr. farina', '200 gr. zucchero', 'Uova', 'Latte', 'Crema Novolina', 'Caffè ristretto', 'Crema marzapane', '22 bignè piccoli', 'Cacao', 'Panna montata', 'Mandorle dolci'], steps: ['Cuocete la base per ~50 minuti, poi farcite e coprite con crema, caffè, bignè, panna e mandorle.'] },
+      { id: 'zabaione-spumante', title: 'Zabaione allo spumante', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 28', pageNum: 28, icon: 'crema', traits: ['liquore', 'senza_lattosio', 'tradizione'], tags: ['Bagnomaria', 'Spumante'], anecdote: 'La ricetta cita esplicitamente lo Spumante Durello Zonin.', placeholderSteps: true, ingredients: ['Tuorli d’uovo', '200 gr. zucchero', 'Durello Spumante Zonin'], steps: ['Montate tuorli e zucchero con lo spumante cuocendo a bagnomaria fino a consistenza spumosa.'] },
+      { id: 'gelato-inverno', title: 'Gelato d’inverno', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 30', pageNum: 30, icon: 'granita', traits: ['liquore'], tags: ['Caffè', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. burro', '250 gr. zucchero', 'Tuorli', '4 bustine zucchero vanigliato', '2 tazze caffè tiepido', '2 bicchierini rum', '3 etti biscotti nel vermouth'], steps: ['Montate crema di burro, zucchero, tuorli, caffè e rum; alternate con biscotti imbevuti nel vermouth.'] },
       { id: 'crostate-mele', title: 'Crostate di mele', category: 'Torte e Crostate', page: 'Pag. 31', pageNum: 31, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Mele', 'Frolla'], anecdote: '', placeholderSteps: true, ingredients: ['Pasta frolla', 'Mele', 'Zucchero', 'Latte', 'Farina'], steps: ['Foderate la teglia con pasta frolla, farcite con mele e cuocete a fuoco basso.'] },
-      { id: 'pasta-crespelle', title: 'Pasta per crespelle dolci', category: 'Lievitati e Basi', page: 'Pag. 32', pageNum: 32, icon: 'rotolo', traits: ['tradizione'], tags: ['Base', 'Crêpes'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', 'Burro', 'Uova intere', '½ litro latte', 'Sale', '50 gr. zucchero vanigliato'], steps: ['Mescolate tutti gli ingredienti fino a ottenere una pastella liscia e cuocete in padella.'] },
       { id: 'torta-sacher', title: 'Torta Sacher', category: 'Torte e Crostate', page: 'Pag. 33-34', pageNum: 33, icon: 'torta', traits: ['forno', 'tradizione'], tags: ['Cioccolato', 'Albicocca'], anecdote: '', placeholderSteps: true, ingredients: ['300 gr. cioccolato fondente', '6 uova', '300 gr. zucchero', '150 gr. farina', '150 gr. burro', 'Sale', '½ vasetto gelatina albicocca'], steps: ['Cuocete a 150°-160°, farcite con gelatina di albicocca e ricoprite di glassa al cioccolato.'] },
       { id: 'torta-rose', title: 'Torta di rose', category: 'Lievitati e Basi', page: 'Pag. 35', pageNum: 35, icon: 'rotolo', traits: ['forno', 'tradizione'], tags: ['Ricotta', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. farina', '100 gr. zucchero', '300 gr. ricotta', 'Sale', '1 busta lievito', '60 gr. burro', '3 uova', '1 limone'], steps: ['Sfogliate con burro e limone, formate rotoli a rosa e cuocete in forno.'] },
       { id: 'torta-farcita-mele', title: 'Torta farcita di mele', category: 'Torte e Crostate', page: 'Pag. 37-38', pageNum: 37, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Cannella', 'Brandy'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '250 gr. zucchero', 'Burro', 'Uova', 'Mandorle tritate', 'Limone', 'Brandy', 'Cannella', 'Lievito', 'Mele'], steps: ['Unite tutti gli ingredienti e le mele, poi cuocete in forno a 180° per circa 1 ora.'] },
-      { id: 'tiramisu', title: 'Tiramisù', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 39', pageNum: 39, icon: 'tiramisu', traits: ['liquore', 'tradizione'], tags: ['Mascarpone', 'Caffè'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['500 gr. mascarpone', '4 uova', '150 gr. di zucchero', 'Savoiardi', 'Caffè (caffettiera da 6 tazze) con 2 cucchiai di Marsala e 3 cucchiai di zucchero', 'Cacao'], steps: ['Montate tuorli e zucchero con il mascarpone.', 'Alternate savoiardi bagnati nel caffè zuccherato al Marsala alla crema, infine cacao amaro.'] },
+      { id: 'tiramisu', title: 'Tiramisù', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 39', pageNum: 39, icon: 'tiramisu', traits: ['liquore', 'tradizione'], tags: ['Mascarpone', 'Caffè'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['500 gr. mascarpone', '4 uova', '150 gr. di zucchero', 'Savoiardi', 'Caffè (caffettiera da 6 tazze) con 2 cucchiai di Marsala e 3 cucchiai di zucchero', 'Cacao'], steps: ['Montate tuorli e zucchero con il mascarpone.', 'Alternate savoiardi bagnati nel caffè zuccherato al Marsala alla crema, infine cacao amaro.'] },
+      { id: 'pignolate', title: 'Pignolate', category: 'Fritti e Carnevale', page: 'Pag. 40', pageNum: 40, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Appunti', 'Festa'], anecdote: '', placeholderSteps: true, ingredients: ['3 uova', '1 kg farina [?]', '100/200 gr. zucchero/olio'], steps: ['Appunti parziali presenti sul quaderno: completa la preparazione dalla foto originale.'] },
       { id: 'baci-di-ricotta', title: 'Baci di ricotta', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 41', pageNum: 41, icon: 'biscotti', traits: ['liquore'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['100 gr. biscotti', '150 gr. ricotta', 'Cioccolato fondente', 'Zucchero', 'Mandorle', 'Brandy', 'Codette'], steps: ['Amalgamate gli ingredienti, formate delle palline e passatele nelle codette.'] },
       { id: 'torta-bianca', title: 'Torta bianca', category: 'Torte e Crostate', page: 'Pag. 45', pageNum: 45, icon: 'torta', traits: ['forno'], tags: ['Soffice', 'Vaniglia'], anecdote: '', placeholderSteps: true, ingredients: ['Burro', '200 gr. zucchero', 'Farina', '75 gr. fecola', '3 albumi', '1 bust. vaniglia', '2 cucchiaini lievito', '1 bicchiere latte'], steps: ['Amalgamate gli ingredienti e cuocete in forno a 180° per circa 40 minuti.'] },
-      { id: 'mousse-fragole', title: 'Mousse di fragole', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 51', pageNum: 51, icon: 'crema', traits: ['frutta'], tags: ['Fragole', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. fragole', '150 gr. panna fresca', '1 bianco d’uovo', 'Zucchero', 'Succo limone'], steps: ['Frullate le fragole con zucchero e limone, incorporate panna e albume montati; riposo in frigo una notte.'] },
-      { id: 'torta-mandorle', title: 'Torta alle mandorle', category: 'Torte e Crostate', page: 'Pag. 55', pageNum: 55, icon: 'torta', traits: ['forno'], tags: ['Mandorle', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['Uova', '200 gr. zucchero', '200 gr. panna liquida', '250 gr. farina', '1 bustina lievito', 'Glassa: burro, zucchero, mandorle, latte'], steps: ['Cuocete la base e completate con la glassa alle mandorle.'] },
       { id: 'chiacchiere', title: 'Chiacchiere', category: 'Fritti e Carnevale', page: 'Pag. 60', pageNum: 60, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Carnevale', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['Farina', 'Lievito di birra', '4 uova', '100 gr. burro', '3 limoni grattugiati', '300 gr. zucchero', '1 bicchiere latte', 'Olio'], steps: ['Impastate tutti gli ingredienti, tagliate a ventaglietti e friggete.'] },
       { id: 'torta-a-sorpresa', title: 'Torta a sorpresa', category: 'Torte e Crostate', page: 'Pag. 61', pageNum: 61, icon: 'torta', traits: ['forno'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. biscotti secchi', '200 gr. burro', '200 gr. ricotta', 'Panna fresca', '150 gr. cioccolato fondente', 'Latte', '3 tuorli', '50 gr. farina 00', '50 gr. zucchero', 'Albumi'], steps: ['Lavorate i biscotti con il burro e farcite con la crema di ricotta e cioccolato secondo appunti originali.'] },
       { id: 'torta-mele-golden', title: 'Torta di mele', category: 'Torte e Crostate', page: 'Pag. 62', pageNum: 62, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Frutta secca'], anecdote: '', placeholderSteps: true, ingredients: ['1 kg mele golden', '200 gr. farina', '150 gr. zucchero', '100 gr. liquore', '80 gr. frutta secca', '2 uova', '1 bustina lievito', 'Limone'], steps: ['Unite gli ingredienti alle mele tagliate e cuocete in forno a 180° per ~60 min.'] },
       { id: 'bombolotti-messinese', title: 'Bombolotti alla messinese', category: 'Fritti e Carnevale', page: 'Pag. 63-64', pageNum: 63, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Cacao', 'Cannella'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. riso', 'Latte', '2 cucchiai cacao', '2 uova', 'Zucchero', 'Cioccolato fondente', 'Pangrattato', 'Cannella', 'Olio'], steps: ['Cuocete il riso nel latte con cacao e cannella, farcite con cioccolato, panate e friggete.'] },
+      { id: 'ciambelline-rustiche', title: 'Ciambelline rustiche', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 64', pageNum: 64, icon: 'ciambella', traits: ['forno', 'senza_lattosio', 'tradizione'], tags: ['Vino rosso', 'Anice'], anecdote: '', placeholderSteps: true, ingredients: ['Farina integrale', 'Zucchero', 'Vino rosso', 'Olio di semi', 'Semi di anice'], steps: ['Impastate tutti gli ingredienti, formate le ciambelline e cuocete in forno a 200°.'] },
       { id: 'biscotti-arancia', title: 'Biscotti all’arancia', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 65', pageNum: 65, icon: 'biscotti', traits: ['forno', 'frutta'], tags: ['Arancia', 'Friabili'], anecdote: '', placeholderSteps: true, ingredients: ['120 gr. burro', '200 gr. farina', '100 gr. zucchero', '2 tuorli', '2 cucchiai succo d’arancia', 'Scorza di 2 arance'], steps: ['Impastate, formate i biscotti e cuocete in forno a 200° per ~15 minuti.'] },
       { id: 'crostate-marmellata', title: 'Crostate di marmellata', category: 'Torte e Crostate', page: 'Pag. 67', pageNum: 67, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Marmellata', 'Nutella'], anecdote: '', placeholderSteps: true, ingredients: ['125 gr. burro', 'Zucchero', '250 gr. farina', 'Vanillina', 'Sale', 'Marmellata o Nutella'], steps: ['Preparate la frolla, fate riposare, stendete con le strisce e cuocete a 200° per 25 min.'] },
       { id: 'zeppole-riso', title: 'Zeppole di riso', category: 'Fritti e Carnevale', page: 'Pag. 68', pageNum: 68, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Zia Franca'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['Farina 00', 'Uova', '3 tuorli', 'Lievito', 'Latte'], steps: ['Amalgamate farina 00, uova, tuorli, lievito e latte, quindi friggete in olio caldo fino a doratura.'] },
       { id: 'torta-ciambella-cioccolato', title: 'Torta ciambella al cioccolato', category: 'Torte e Crostate', page: 'Pag. 75', pageNum: 75, icon: 'ciambella', traits: ['forno', 'senza_lattosio'], tags: ['Cacao', 'Soffice'], anecdote: '', placeholderSteps: true, ingredients: ['300 gr. farina 00', '300 gr. zucchero', '3 uova intere', 'Lievito', 'Olio di semi', 'Latte', 'Cacao'], steps: ['Lavorate tutti gli ingredienti e cuocete in forno a 200° per 25 minuti.'] },
+      { id: 'crema-pasticcera', title: 'Crema pasticcera', category: 'Lievitati e Basi', page: 'Pag. 76-77', pageNum: 76, icon: 'crema', traits: ['tradizione'], tags: ['Base', 'Bertolini'], anecdote: '', placeholderSteps: true, ingredients: ['1 litro (o 1,5 / 2 litri) di latte', 'Zucchero', 'Farina 00', 'Sale', 'Tuorli', 'Vanillina', 'Limone'], steps: ['Lavorate tuorli, zucchero e farina, unite il latte caldo aromatizzato al limone e cuocete mescolando.'] },
+      { id: 'torta-paradiso', title: 'Torta Paradiso', category: 'Torte e Crostate', page: 'Pag. 79', pageNum: 79, icon: 'torta', traits: ['forno', 'tradizione'], tags: ['Soffice', 'Panna', 'Miele'], anecdote: '', placeholderSteps: true, ingredients: ['Uova', 'Zucchero', 'Farina', 'Burro', 'Tuorli', 'Albumi', 'Limone', 'Lievito', 'Farcitura: panna, miele, gelatina'], steps: ['Preparate la base soffice in forno e farcite con panna, miele e gelatina.'] },
       { id: 'ciciulii', title: 'Ciciulii', category: 'Biscotti e Piccola Pasticceria', page: 'Tradizione di casa', pageNum: 80.5, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Nonna Concetta', 'Famiglia'], anecdote: 'Ricetta tramandata dalla nonna Concetta', placeholderSteps: true, ingredients: ['[? Ingredienti e dosi da completare dagli appunti di famiglia]'], steps: ['Ricetta custodita nell’archivio di famiglia: completa o aggiorna la preparazione dal foglio originale.'] },
-      { id: 'granita-mandorle', title: 'Granita alle mandorle', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 81', pageNum: 81, icon: 'granita', traits: ['senza_lattosio', 'tradizione'], tags: ['Estate', 'Mandorle'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. mandorle pelate', '200 gr. zucchero', '700 gr. ghiaccio'], steps: ['Frullate mandorle e zucchero, aggiungete il ghiaccio e lavorate a velocità sostenuta e turbo.'] },
-      { id: 'cannoli-di-franca', title: 'I cannoli di Franca', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 82', pageNum: 82, icon: 'rotolo', traits: ['fritto', 'liquore', 'tradizione'], tags: ['Zia Franca', 'Sugna', 'Vino'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['1 kg di farina 00', '200 gr di zucchero', '150 gr di sugna (strutto)', '1 limone spremuto', '2 uova intere', 'Vino quello che prende'], steps: ['Disponete la farina 00 a fontana e unite lo zucchero, la sugna (strutto), il succo di 1 limone spremuto e le 2 uova intere.', 'Impastate aggiungendo vino quanto basta (“quello che prende”) fino a ottenere una pasta liscia ed elastica.', 'Lasciate riposare, stendete sottile, avvolgete sulle formine da cannolo e friggete.'] },
-      { id: 'crema-cioccolato-franca', title: 'Crema al cioccolato di cognata Franca', category: 'Dolci al Cucchiaio e Creme', page: 'Pag. 84', pageNum: 84, icon: 'crema', traits: ['tradizione'], tags: ['Cioccolato', 'Famiglia'], anecdote: 'La crema al cioccolato della cognata Franca, custodita nelle ultime pagine del quaderno.', placeholderSteps: true, ingredients: ['1 litro latte', '150 gr. cacao amaro', 'Cioccolato fondente', 'Burro', 'Zucchero'], steps: ['Sciogliete cacao e zucchero nel latte caldo, unite cioccolato fondente e burro fino a consistenza cremosa.'] },
+      { id: 'granita-mandorle', title: 'Granita alle mandorle', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 81', pageNum: 81, icon: 'granita', traits: ['senza_lattosio', 'tradizione'], tags: ['Estate', 'Mandorle'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. mandorle pelate', '200 gr. zucchero', '700 gr. ghiaccio'], steps: ['Frullate mandorle e zucchero, aggiungete il ghiaccio e lavorate a velocità sostenuta e turbo.'] },
+      { id: 'cannoli-di-franca', title: 'I cannoli di Franca', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 82', pageNum: 82, icon: 'rotolo', traits: ['fritto', 'liquore', 'tradizione'], tags: ['Zia Franca', 'Sugna', 'Vino'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['1 kg di farina 00', '200 gr di zucchero', '150 gr di sugna (strutto)', '1 limone spremuto', '2 uova intere', 'vino quello che prende'], steps: ['Disponete la farina 00 a fontana e unite lo zucchero, la sugna (strutto), il succo di 1 limone spremuto e le 2 uova intere.', 'Impastate aggiungendo vino quanto basta (“quello che prende”) fino a ottenere una pasta liscia ed elastica.', 'Lasciate riposare, stendete sottile, avvolgete sulle formine da cannolo e friggete.'] },
+      { id: 'crema-cioccolato-franca', title: 'Crema al cioccolato di cognata Franca', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 84', pageNum: 84, icon: 'crema', traits: ['tradizione'], tags: ['Cioccolato', 'Famiglia'], anecdote: 'La crema al cioccolato della cognata Franca, custodita nelle ultime pagine del quaderno.', placeholderSteps: true, ingredients: ['1 litro latte', '150 gr. cacao amaro', 'Cioccolato fondente', 'Burro', 'Zucchero'], steps: ['Sciogliete cacao e zucchero nel latte caldo, unite cioccolato fondente e burro fino a consistenza cremosa.'] },
       { id: 'biscotti-zenzero', title: 'Biscotti di zenzero', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 85', pageNum: 85, icon: 'biscotti', traits: ['forno', 'tradizione'], tags: ['Spezie', 'Natale'], anecdote: '', placeholderSteps: true, ingredients: ['350 gr. farina 00', 'Uovo', 'Cannella', 'Chiodi di garofano', 'Zucchero', 'Sale', 'Noce moscata', 'Bicarbonato', 'Burro', 'Miele', 'Zenzero'], steps: ['Impastate tutti gli ingredienti, ritagliate i biscotti e cuocete in forno.'] },
-      { id: 'torta-limone-brisee', title: 'Torta al limone / Crostata Brisée', category: 'Torte e Crostate', page: 'Pag. 88', pageNum: 88, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Limone', 'Pasta Brisée'], anecdote: 'È l’ultima ricetta scritta sul quaderno originale, a pagina 88.', placeholderSteps: true, ingredients: ['200 gr. farina', 'Sale', '100 gr. burro', 'Acqua', 'Farcitura: 3 limoni', '150 gr. zucchero', 'Burro', 'Panna'], steps: ['Preparate la pasta brisée, farcite con crema al limone e completate la cottura in forno.'] }
+      { id: 'torta-alla-frutta', title: 'Torta alla frutta', category: 'Torte e Crostate', page: 'Pag. 86', pageNum: 86, icon: 'torta', traits: ['forno', 'frutta'], tags: ['Canditi', 'Uvetta'], anecdote: '', placeholderSteps: true, ingredients: ['Canditi', 'Uvetta', 'Limone/arancia', '125 gr. burro', '100 gr. zucchero', 'Zucchero vanigliato', '3 uova', '250 gr. farina', '1,5 busta lievito', 'Latte'], steps: ['Lavorate burro, zucchero e uova, unite farina, lievito, latte, uvetta e canditi, poi cuocete in forno.'] },
+      { id: 'torta-al-limone', title: 'Torta al limone', category: 'Torte e Crostate', page: 'Pag. 88', pageNum: 88, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Limone', 'Pasta Brisée'], anecdote: 'È l’ultima ricetta scritta sul quaderno originale, a pagina 88.', placeholderSteps: true, ingredients: ['200 gr. farina', 'Sale', '100 gr. burro', 'Acqua', 'Farcitura: 3 limoni', '150 gr. zucchero', 'Burro', 'Panna'], steps: ['Preparate la pasta brisée, farcite con crema al limone e completate la cottura in forno.'] }
     ];
 
     /* =========================================================================
@@ -806,7 +727,6 @@
       document.querySelectorAll('.scale-btn').forEach(btn => {
         const active = btn.dataset.scale === scale;
         btn.classList.toggle('bg-terracotta', active);
-        btn.classList.toggle('dark:bg-dark-terracotta', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('border-terracotta', active);
         btn.classList.toggle('text-ink', !active);
@@ -826,8 +746,15 @@
       document.getElementById('mobile-menu-open-btn').setAttribute('aria-expanded', 'false');
     }
 
+    function showCatalogView() {
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('catalog-view').classList.remove('hidden');
+      state.currentRecipeId = null;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     /* =========================================================================
-       4. RENDER NAVIGAZIONE DESKTOP & MOBILE
+       4. RENDER NAVIGAZIONE & FILTRI
        ========================================================================= */
     function renderNavigation() {
       const nav = document.getElementById('top-categories-nav');
@@ -835,10 +762,11 @@
         const active = state.activeCategory === cat;
         return `
           <button
+            type="button"
             data-cat="${cat}"
             class="cat-nav-btn whitespace-nowrap px-3 py-1.5 text-xs uppercase tracking-widest font-medium border-b-2 transition-colors ${
               active
-                ? 'border-terracotta dark:border-dark-terracotta text-terracotta dark:text-dark-terracotta font-semibold'
+                ? 'border-terracotta text-terracotta font-semibold'
                 : 'border-transparent text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink'
             }">
             ${cat}
@@ -864,10 +792,11 @@
         const active = state.activeCategory === cat;
         return `
           <button
+            type="button"
             data-cat="${cat}"
             class="mobile-cat-btn w-full text-left px-3 py-3 rounded-sm text-base transition-colors ${
               active
-                ? 'bg-terracotta/15 dark:bg-dark-terracotta/20 text-terracotta dark:text-dark-terracotta font-semibold'
+                ? 'bg-terracotta/15 text-terracotta font-semibold'
                 : 'text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-card'
             }">
             ${cat}
@@ -916,17 +845,17 @@
       container.innerHTML = TRAITS.map(t => {
         const active = state.activeTraits.has(t.id);
         return `
-          <button data-trait="${t.id}" class="trait-btn flex flex-col items-center gap-1.5 group focus:outline-none">
+          <button type="button" data-trait="${t.id}" class="trait-btn flex flex-col items-center gap-1.5 group focus:outline-none">
             <div class="w-12 h-12 rounded-full border-[1.8px] flex items-center justify-center transition-colors ${
               active
-                ? 'border-terracotta bg-terracotta/15 dark:border-dark-terracotta dark:bg-dark-terracotta/20 text-terracotta dark:text-dark-terracotta'
-                : 'border-ink dark:border-dark-ink text-ink dark:text-dark-ink group-hover:border-terracotta dark:group-hover:border-dark-terracotta'
+                ? 'border-terracotta bg-terracotta/15 text-terracotta'
+                : 'border-ink dark:border-dark-ink text-ink dark:text-dark-ink group-hover:border-terracotta'
             }">
               <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                 ${t.icon}
               </svg>
             </div>
-            <span class="text-[11px] leading-tight text-ink dark:text-dark-ink ${active ? 'font-semibold text-terracotta dark:text-dark-terracotta' : ''}">
+            <span class="text-[11px] leading-tight text-ink dark:text-dark-ink ${active ? 'font-semibold text-terracotta' : ''}">
               ${t.label}
             </span>
           </button>
@@ -949,7 +878,7 @@
        ========================================================================= */
     function getFilteredRecipes() {
       const q = state.searchQuery.trim().toLowerCase();
-      let list = RECIPES.filter(r => {
+      const list = RECIPES.filter(r => {
         if (state.activeCategory !== 'Tutte' && r.category !== state.activeCategory) return false;
         if (state.activeTraits.size > 0) {
           for (const tr of state.activeTraits) {
@@ -957,10 +886,13 @@
           }
         }
         if (q) {
+          const customIng = state.customIngredients[r.id] || r.ingredients;
           const hay = [
-            r.title, r.category, r.page,
+            r.title,
+            r.category,
+            r.page,
             r.tags.join(' '),
-            r.ingredients.join(' '),
+            customIng.join(' '),
             r.anecdote,
             state.anecdotes[r.id] || ''
           ].join(' ').toLowerCase();
@@ -991,18 +923,18 @@
       empty.classList.add('hidden');
 
       grid.innerHTML = list.map(r => `
-        <article data-id="${r.id}" class="recipe-card cursor-pointer bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm flex flex-col justify-between p-4 hover:shadow-md hover:border-terracotta dark:hover:border-dark-terracotta transition-all group">
+        <article data-id="${r.id}" class="recipe-card cursor-pointer bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm flex flex-col justify-between p-4 hover:shadow-md hover:border-terracotta transition-all group">
           <div>
             <div class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line/80 rounded-sm flex items-center justify-center p-4 mb-4">
               ${getIllustrationSVG(r.icon, false)}
             </div>
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta dark:text-dark-terracotta">
+              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
                 ${r.category}
               </span>
               <span class="text-[11px] text-muted dark:text-dark-muted">${r.page}</span>
             </div>
-            <h3 class="font-serif text-ink dark:text-dark-ink scalable-title group-hover:text-terracotta dark:group-hover:text-dark-terracotta transition-colors">
+            <h3 class="font-serif text-ink dark:text-dark-ink scalable-title group-hover:text-terracotta transition-colors">
               ${r.title}
             </h3>
             <div class="flex flex-wrap gap-1.5 mt-2.5 mb-4">
@@ -1012,12 +944,24 @@
                 </span>
               `).join('')}
               ${(r.placeholderSteps && !state.customSteps[r.id]) ? `
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 dark:bg-dark-ocra/20 border border-ocra/60 text-ink dark:text-dark-ink rounded-sm font-medium">
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 border border-ocra/60 text-ink dark:text-dark-ink rounded-sm font-medium">
                   Prep. segnaposto
                 </span>
               ` : ''}
             </div>
           </div>
+          <div class="pt-3 border-t border-ocra/60 flex items-center justify-between text-xs uppercase tracking-[0.14em] font-semibold text-ink dark:text-dark-ink group-hover:text-terracotta transition-colors">
+            <span>Vai alla ricetta</span>
+            <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.recipe-card').forEach(card => {
+        card.addEventListener('click', () => openRecipe(card.dataset.id));
+      });
+    }
+
     function renderIngredientsList(id, ingredients) {
       const checkedMap = state.checkedIngredients[id] || {};
       const ingList = document.getElementById('detail-ingredients');
@@ -1105,78 +1049,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openRecipe(id) {
-      const r = RECIPES.find(x => x.id === id);
-      if (!r) return;
-      state.currentRecipeId = id;
-
-      document.getElementById('catalog-view').classList.add('hidden');
-      document.getElementById('detail-view').classList.remove('hidden');
-      document.getElementById('detail-illustration').innerHTML = getIllustrationSVG(r.icon, true);
-      document.getElementById('detail-category').textContent = r.category;
-      document.getElementById('detail-page').textContent = `Pagina del ricettario originale: ${r.page}`;
-      document.getElementById('detail-title').textContent = r.title;
-
-      document.getElementById('detail-tags').innerHTML = r.tags.map(tag => `
-        <span class="text-xs uppercase tracking-wider px-2.5 py-1 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
-          ${tag}
-        </span>
-      `).join('');
-
-      const savedUrl = state.driveLinks[id] || '';
-      const driveLink = document.getElementById('detail-drive-link');
-      const driveLabel = document.getElementById('detail-drive-label');
-      driveLink.href = savedUrl || '#';
-      driveLabel.textContent = savedUrl
-        ? 'Apri la ricetta originale (Drive)'
-        : 'Pagina del ricettario originale (Drive) — link da collegare';
-      document.getElementById('drive-url-input').value = savedUrl;
-      document.getElementById('drive-edit-panel').classList.add('hidden');
-
-      const anecdoteText = state.anecdotes[id] ?? r.anecdote;
-      document.getElementById('detail-anecdote').textContent = anecdoteText
-        ? `“${anecdoteText}”`
-        : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
-      document.getElementById('anecdote-input').value = anecdoteText;
-      document.getElementById('anecdote-edit-panel').classList.add('hidden');
-
-      const checkedMap = state.checkedIngredients[id] || {};
-      const ingList = document.getElementById('detail-ingredients');
-      ingList.innerHTML = r.ingredients.map((ing, idx) => {
-        const isChecked = !!checkedMap[idx];
-        return `
-          <li class="flex items-start gap-3.5 py-2 border-b border-line/70 dark:border-dark-line/50">
-            <input type="checkbox" data-idx="${idx}" ${isChecked ? 'checked' : ''} class="rina-checkbox ing-cb mt-1" />
-            <span class="scalable-body ${isChecked ? 'line-through text-muted dark:text-dark-muted' : 'text-ink dark:text-dark-ink'}">
-              ${ing}
-            </span>
-          </li>
-        `;
-      }).join('');
-
-      ingList.querySelectorAll('.ing-cb').forEach(cb => {
-        cb.addEventListener('change', () => {
-          if (!state.checkedIngredients[id]) state.checkedIngredients[id] = {};
-          state.checkedIngredients[id][cb.dataset.idx] = cb.checked;
-          localStorage.setItem('rina_checked_ingredients', JSON.stringify(state.checkedIngredients));
-          cb.nextElementSibling.classList.toggle('line-through', cb.checked);
-          cb.nextElementSibling.classList.toggle('text-muted', cb.checked);
-          cb.nextElementSibling.classList.toggle('dark:text-dark-muted', cb.checked);
-        });
-      });
-
-      document.getElementById('detail-steps').innerHTML = r.steps.map((step, i) => `
-        <div class="flex items-start gap-4 sm:gap-6">
-          <div class="step-ribbon mt-1">${i + 1}</div>
-          <div class="border-l-2 border-ink/60 dark:border-dark-ink/40 pl-5 sm:pl-6 py-0.5 text-ink dark:text-dark-ink scalable-step flex-1">
-            ${step}
-          </div>
-        </div>
-      `).join('');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     /* =========================================================================
        6. EVENT LISTENER & INIZIALIZZAZIONE
        ========================================================================= */
@@ -1194,7 +1066,7 @@
         btn.addEventListener('click', () => applyFontScale(btn.dataset.scale));
       });
 
-      // Tema Chiaro/Scuro (desktop + mobile drawer)
+      // Tema Chiaro/Scuro
       document.getElementById('theme-toggle-btn').addEventListener('click', () => {
         applyTheme(state.theme === 'dark' ? 'light' : 'dark');
       });
