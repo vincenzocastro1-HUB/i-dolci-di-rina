@@ -184,9 +184,15 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-ocra/40 selection:text-ink dark:selection:text-dark-ink overflow-x-hidden">
 
-  <!-- TOP BAR TERRACOTTA -->
-  <div class="no-print bg-terracotta text-white text-center py-2 px-4 text-xs sm:text-sm font-medium tracking-wide">
-    <span>Archivio manoscritto di famiglia &bull; 88 pagine originali</span>
+  <!-- TOP BAR TERRACOTTA CON STATO SINCRONIZZAZIONE -->
+  <div class="no-print bg-terracotta text-white py-2 px-4 text-xs sm:text-sm font-medium tracking-wide">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2">
+      <span>Archivio manoscritto di famiglia &bull; 88 pagine originali</span>
+      <span id="sync-status" class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider bg-black/15 px-2.5 py-0.5 rounded-full">
+        <span id="sync-dot" class="w-2 h-2 rounded-full bg-ocra animate-pulse"></span>
+        <span id="sync-label">Connessione...</span>
+      </span>
+    </div>
   </div>
 
   <!-- HEADER -->
@@ -204,7 +210,11 @@
         </button>
 
         <!-- Controlli Desktop -->
-        <div class="hidden md:flex items-center gap-3">
+        <div class="hidden md:flex items-center gap-2.5 lg:gap-3">
+          <button id="open-new-recipe-btn" type="button" class="px-4 py-2 rounded-full bg-terracotta text-white text-xs uppercase tracking-widest font-semibold hover:opacity-90 transition-opacity shadow-sm">
+            + Nuova ricetta
+          </button>
+
           <div class="flex items-center border border-ink/25 dark:border-dark-line rounded-full p-0.5 bg-paper dark:bg-dark-card" role="group" aria-label="Dimensione testo">
             <span class="text-[11px] uppercase tracking-wider text-muted dark:text-dark-muted pl-3 pr-1.5">Testo</span>
             <button type="button" data-scale="sm" class="scale-btn px-3 py-1.5 rounded-full text-xs font-medium transition-colors" title="Testo normale">A</button>
@@ -252,7 +262,11 @@
       </button>
     </div>
 
-    <div class="flex-1 overflow-y-auto px-5 py-5 space-y-7">
+    <div class="flex-1 overflow-y-auto px-5 py-5 space-y-6">
+      <button id="mobile-new-recipe-btn" type="button" class="w-full py-3.5 px-4 rounded-sm bg-terracotta text-white text-sm uppercase tracking-widest font-semibold hover:opacity-90 transition-opacity">
+        + Aggiungi nuova ricetta
+      </button>
+
       <div>
         <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-muted dark:text-dark-muted mb-3">Categorie Dolci</h3>
         <div id="mobile-categories-list" class="flex flex-col space-y-1"></div>
@@ -373,13 +387,18 @@
           <span>Torna al ricettario</span>
         </button>
 
-        <button id="print-recipe-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-ink dark:border-dark-ink bg-paper dark:bg-dark-card text-xs uppercase tracking-widest font-semibold hover:bg-terracotta hover:border-terracotta hover:text-white transition-colors">
-          <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-            <rect x="6" y="14" width="12" height="8" />
-          </svg>
-          <span>Versione Stampabile</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button id="delete-custom-recipe-btn" type="button" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-sm border border-red-400 text-red-600 dark:text-red-400 text-xs uppercase tracking-widest font-semibold hover:bg-red-500 hover:text-white transition-colors">
+            Elimina
+          </button>
+          <button id="print-recipe-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm border border-ink dark:border-dark-ink bg-paper dark:bg-dark-card text-xs uppercase tracking-widest font-semibold hover:bg-terracotta hover:border-terracotta hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-none stroke-current" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Versione Stampabile</span>
+          </button>
+        </div>
       </div>
 
       <div class="print-only mb-4 pb-2 border-b border-gray-300 text-xs uppercase tracking-widest text-gray-500">
@@ -490,7 +509,135 @@
         </div>
       </article>
     </section>
+
+    <!-- ================= VISTA NUOVA RICETTA ================= -->
+    <section id="new-recipe-view" class="hidden animate-fade">
+      <div class="no-print flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-ink/15 dark:border-dark-line">
+        <button id="back-from-new-btn" type="button" class="inline-flex items-center gap-2 scalable-sm font-medium text-ink dark:text-dark-ink hover:text-terracotta transition-colors">
+          <span>&larr;</span>
+          <span>Torna al ricettario</span>
+        </button>
+      </div>
+
+      <div class="max-w-4xl mx-auto bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm p-5 sm:p-10">
+        <div class="text-center mb-8">
+          <h1 class="font-serif text-ink dark:text-dark-ink scalable-h1">Aggiungi una nuova ricetta</h1>
+          <p class="text-muted dark:text-dark-muted mt-2 scalable-body">Scrivila da zero oppure carica una foto o uno screenshot e lascia che venga trascritta in automatico.</p>
+        </div>
+
+        <!-- Tabs: Da zero / Da screenshot -->
+        <div class="grid grid-cols-2 gap-3 mb-8 p-1.5 bg-panna dark:bg-dark-bg border border-ink/20 dark:border-dark-line rounded-sm">
+          <button id="tab-manual-btn" type="button" class="py-3 px-4 rounded-sm text-xs sm:text-sm uppercase tracking-widest font-semibold transition-colors bg-terracotta text-white">
+            1. Da zero
+          </button>
+          <button id="tab-screenshot-btn" type="button" class="py-3 px-4 rounded-sm text-xs sm:text-sm uppercase tracking-widest font-semibold transition-colors text-ink dark:text-dark-ink hover:text-terracotta">
+            2. Da screenshot / foto
+          </button>
+        </div>
+
+        <!-- Pannello Screenshot / AI -->
+        <div id="screenshot-panel" class="hidden mb-8 p-6 bg-panna dark:bg-dark-bg border-2 border-dashed border-ocra rounded-sm text-center space-y-5">
+          <input id="screenshot-file-input" type="file" accept="image/*" class="hidden" />
+          <div id="dropzone-area" class="cursor-pointer py-6 px-4 rounded-sm hover:bg-ocra/10 transition-colors">
+            <svg viewBox="0 0 24 24" class="w-10 h-10 mx-auto stroke-terracotta fill-none mb-3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+            <p class="scalable-body font-medium text-ink dark:text-dark-ink">Tocca qui o trascina lo screenshot di una ricetta</p>
+            <p class="scalable-sm text-muted dark:text-dark-muted mt-1">Funziona con foto di quaderni manoscritti, pagine di libri o screenshot dal telefono</p>
+          </div>
+
+          <div id="screenshot-preview-wrap" class="hidden space-y-4">
+            <img id="screenshot-preview-img" src="" alt="Anteprima ricetta caricata" class="max-h-72 mx-auto rounded-sm border border-ink/20 dark:border-dark-line object-contain" />
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button id="change-screenshot-btn" type="button" class="px-4 py-2.5 text-xs uppercase tracking-widest font-semibold border border-ink/25 dark:border-dark-line rounded-sm text-ink dark:text-dark-ink hover:border-terracotta">
+                Cambia foto
+              </button>
+              <button id="extract-ai-btn" type="button" class="px-6 py-2.5 bg-terracotta text-white text-xs uppercase tracking-widest font-semibold rounded-sm hover:opacity-90 inline-flex items-center gap-2">
+                <span id="extract-ai-spinner" class="hidden w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"></span>
+                <span id="extract-ai-label">Estrai ricetta con AI</span>
+              </button>
+            </div>
+            <p id="ai-status-msg" class="hidden scalable-sm text-terracotta font-medium"></p>
+          </div>
+        </div>
+
+        <!-- Form condiviso (compilato a mano o automaticamente dall'AI per la revisione) -->
+        <form id="new-recipe-form" class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="new-title" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Titolo del dolce *</label>
+              <input id="new-title" type="text" required placeholder="Es. Ciambellone allo yogurt della zia" class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body" />
+            </div>
+            <div>
+              <label for="new-category" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Categoria *</label>
+              <select id="new-category" class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body">
+                <option value="Torte e Crostate">Torte e Crostate</option>
+                <option value="Fritti e Carnevale">Fritti e Carnevale</option>
+                <option value="Biscotti e Piccola Pasticceria">Biscotti e Piccola Pasticceria</option>
+                <option value="Creme e Dolci al Cucchiaio">Creme e Dolci al Cucchiaio</option>
+                <option value="Lievitati e Basi">Lievitati e Basi</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+              <label for="new-tags" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Tag (separati da virgola)</label>
+              <input id="new-tags" type="text" placeholder="Es. Colazione, Veloce, Limone" class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body" />
+            </div>
+            <div>
+              <label for="new-drive" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Link foto originale (Google Drive)</label>
+              <input id="new-drive" type="url" placeholder="https://drive.google.com/..." class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body" />
+            </div>
+          </div>
+
+          <!-- Scelta rapida illustrazione SVG -->
+          <div>
+            <span class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-3">Scegli l'illustrazione</span>
+            <div id="new-icon-picker" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-7 gap-2.5"></div>
+          </div>
+
+          <div>
+            <label for="new-ingredients" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Ingredienti * (uno per riga)</label>
+            <textarea id="new-ingredients" required rows="6" placeholder="300 gr di farina 00&#10;150 gr di zucchero&#10;3 uova&#10;..." class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body"></textarea>
+          </div>
+
+          <div>
+            <label for="new-steps" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Preparazione * (un passaggio per riga)</label>
+            <textarea id="new-steps" required rows="6" placeholder="Montate le uova con lo zucchero fino a renderle spumose.&#10;Unite la farina setacciata e il lievito.&#10;..." class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body"></textarea>
+          </div>
+
+          <div>
+            <label for="new-anecdote" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Aneddoto di famiglia (opzionale)</label>
+            <textarea id="new-anecdote" rows="2" placeholder="Es. Questa ricetta me la diede la zia Franca..." class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body"></textarea>
+          </div>
+
+          <div class="pt-4 border-t border-ink/15 dark:border-dark-line flex flex-wrap items-center justify-end gap-3">
+            <button id="cancel-new-recipe-btn" type="button" class="px-5 py-3 text-xs uppercase tracking-widest font-semibold border border-ink/25 dark:border-dark-line rounded-sm text-ink dark:text-dark-ink hover:border-terracotta">
+              Annulla
+            </button>
+            <button type="submit" class="px-6 py-3 bg-terracotta text-white text-xs uppercase tracking-widest font-semibold rounded-sm hover:opacity-90 shadow-sm">
+              Salva nel ricettario
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <!-- MODALE DI CONFERMA ELIMINAZIONE (no confirm()) -->
+  <div id="confirm-delete-modal" class="no-print fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm max-w-sm w-full p-6 space-y-4 shadow-xl">
+      <h3 class="font-serif text-2xl text-ink dark:text-dark-ink">Eliminare questa ricetta?</h3>
+      <p class="scalable-sm text-muted dark:text-dark-muted">La ricetta aggiunta verrà rimossa definitivamente dal ricettario condiviso.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancel-delete-btn" type="button" class="px-4 py-2 text-xs uppercase tracking-widest font-semibold border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
+        <button id="confirm-delete-btn" type="button" class="px-4 py-2 text-xs uppercase tracking-widest font-semibold bg-red-600 text-white rounded-sm hover:bg-red-700">Elimina</button>
+      </div>
+    </div>
+  </div>
 
   <!-- FOOTER -->
   <footer class="no-print mt-16 border-t border-ink/15 dark:border-dark-line bg-paper/60 dark:bg-dark-card/60">
@@ -507,10 +654,30 @@
 
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 bg-ink dark:bg-dark-ink text-panna dark:text-dark-bg text-xs font-medium rounded-sm shadow-lg"></div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
     /* =========================================================================
        1. ILLUSTRAZIONI SVG HAND-DRAWN / DOODLE A PENNARELLO SPESSO (3.2-3.5)
        ========================================================================= */
+    const ICON_TYPES = [
+      { id: 'torta', label: 'Torta' },
+      { id: 'crostata', label: 'Crostata' },
+      { id: 'ciambella', label: 'Ciambella' },
+      { id: 'budino', label: 'Budino' },
+      { id: 'plumcake', label: 'Plumcake' },
+      { id: 'fritti', label: 'Fritti' },
+      { id: 'biscotti', label: 'Biscotti' },
+      { id: 'crema', label: 'Crema' },
+      { id: 'cassata', label: 'Cassata' },
+      { id: 'zelten', label: 'Zelten' },
+      { id: 'rotolo', label: 'Rotolo' },
+      { id: 'tiramisu', label: 'Tiramisù' },
+      { id: 'granita', label: 'Granita' }
+    ];
+
     function getIllustrationSVG(type, large = false) {
       const sizeClass = large ? 'w-full h-full max-h-56' : 'w-full h-full max-h-36';
       const common = `viewBox="0 0 160 110" class="${sizeClass}" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
@@ -606,7 +773,7 @@
     }
 
     /* =========================================================================
-       2. CATALOGO DELLE 46 RICETTE DOLCI
+       2. CATALOGO BASE DELLE 46 RICETTE DOLCI
        ========================================================================= */
     const CATEGORIES = [
       'Tutte',
@@ -626,7 +793,7 @@
       { id: 'tradizione', label: 'Tradizione', icon: '<path d="M12 3l2.2 4.8L19.5 8l-4 3.6 1 5.2L12 14.3 7.5 16.8l1-5.2-4-3.6 5.3-.2L12 3z"/>' }
     ];
 
-    const RECIPES = [
+    const BASE_RECIPES = [
       { id: 'una-torta-buona', title: 'Una torta buona', category: 'Torte e Crostate', page: 'Pag. 2-3', pageNum: 2, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Credenza', 'Uva passa', 'Canditi'], anecdote: 'Annotata all’inizio del quaderno: il segreto era lavorarla per mezz’ora intera con tanta pazienza.', ingredients: ['Farina finissima gr. 300', 'Burro gr. 100', 'Zucchero gr. 100', 'Uva passa', 'Un pizzico di sale', 'Bicarbonato [? gr. 5 / 1 cucchiaino]', 'Un uovo e due tuorli', 'Cremor di tartaro gr. 10', 'Canditi a pezzettini gr. 20', 'Latte (per la consistenza)'], steps: ['Ammorbidire il burro a bagnomaria e lavorarlo nella ciotola con le uova.', 'Aggiungere poco per volta la farina e poi il resto, meno l’uva e le polveri; lavorare il composto per mezz’ora almeno.', 'Ridurlo con il latte a giusta consistenza e aggiungere l’uva immersa in acqua tiepida, colata e passata nella farina.', 'Unire il bicarbonato disciolto in poco latte e poi il cremor di tartaro disciolto in 2-3 cucchiaini di latte.', 'Versare in uno stampo alto unto di burro e spolverizzato con zucchero a velo e farina.', 'Cuocere in forno moderato circa mezz’ora finché si forma in cima un rigonfiamento screpolato.'] },
       { id: 'budino-pane', title: 'Il budino con il pane', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 5', pageNum: 5, icon: 'budino', traits: ['forno', 'frutta', 'liquore', 'tradizione'], tags: ['Recupero', 'Bagnomaria', 'Caramello'], anecdote: 'La ricetta di casa per trasformare il pane secco nel dolce della domenica.', ingredients: ['Due etti e mezzo di pane secco', 'Un po’ di latte', '3 uova', '3 cucchiai di zucchero', 'Un po’ di mandorle', 'Un po’ di frutta candita', 'Uvette', 'Rum'], steps: ['Tagliate a dadetti il pane secco e fatelo rinvenire nel latte caldo schiacciandolo con la forchetta; scolate il latte in più.', 'Unite uova battute, zucchero, mandorle, uvetta, frutta candita e rum.', 'Rivestite di zucchero caramellato uno stampo da forno e versatevi il composto.', 'Mettete in forno a bagnomaria per circa mezz’ora.'] },
       { id: 'plum-cake-macchiato', title: 'Plum-cake macchiato', category: 'Torte e Crostate', page: 'Pag. 5-6', pageNum: 5.5, icon: 'plumcake', traits: ['forno', 'frutta'], tags: ['Colazione', 'Cacao', 'Canditi'], anecdote: '', ingredients: ['2 etti di farina bianca', 'Un etto e mezzo di burro', '[? 2] cucchiai di lievito in polvere', '1 pizzico di sale', '[? 3] uova', '1 etto e mezzo di zucchero', '[? 1] etto di uve sultanine', 'Un etto di arance e limoni canditi', '[? Mandorle]', 'Cacao'], steps: ['Lavorate la farina con lievito, burro, zucchero, due tuorli; unite tutto con 2 uova, uva e canditi.', 'Foderate uno stampo a cassetta con carta oleata o burro e versate la pasta non oltre i tre quarti.', 'Versate da una parte un po’ di cacao sciolto nel latte.', 'Cuocete in forno caldo per circa un’ora.'] },
@@ -676,7 +843,7 @@
     ];
 
     /* =========================================================================
-       3. STATO & PERSISTENZA
+       3. STATO & FIREBASE FIRESTORE (con fallback in memoria se offline)
        ========================================================================= */
     const state = {
       activeCategory: 'Tutte',
@@ -684,26 +851,217 @@
       sortBy: 'page',
       activeTraits: new Set(),
       currentRecipeId: null,
-      fontScale: localStorage.getItem('rina_font_scale') || 'sm',
-      theme: localStorage.getItem('rina_theme') || 'light',
-      driveLinks: JSON.parse(localStorage.getItem('rina_drive_links') || '{}'),
-      anecdotes: JSON.parse(localStorage.getItem('rina_anecdotes') || '{}'),
-      customIngredients: JSON.parse(localStorage.getItem('rina_custom_ingredients') || '{}'),
-      customSteps: JSON.parse(localStorage.getItem('rina_custom_steps') || '{}'),
-      checkedIngredients: JSON.parse(localStorage.getItem('rina_checked_ingredients') || '{}')
+      fontScale: 'sm',
+      theme: 'light',
+      driveLinks: {},
+      anecdotes: {},
+      customIngredients: {},
+      customSteps: {},
+      checkedIngredients: {},
+      customRecipes: [],
+      selectedNewIcon: 'torta',
+      uploadedImageBase64: null,
+      uploadedImageMime: 'image/png',
+      firebaseReady: false,
+      user: null,
+      db: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'default-app-id'
     };
+
+    function getAllRecipes() {
+      return [...BASE_RECIPES, ...state.customRecipes];
+    }
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById('sync-dot');
+      const label = document.getElementById('sync-label');
+      if (!dot || !label) return;
+      label.textContent = text;
+      dot.classList.remove('bg-ocra', 'bg-emerald-300', 'bg-white/60', 'animate-pulse');
+      if (mode === 'cloud') dot.classList.add('bg-emerald-300');
+      else if (mode === 'loading') dot.classList.add('bg-ocra', 'animate-pulse');
+      else dot.classList.add('bg-white/60');
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2400);
+      window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
     }
 
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncStatus('local', 'Modalità locale');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        state.db = db;
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          state.user = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          state.user = cred.user;
+        }
+
+        state.firebaseReady = true;
+        setSyncStatus('cloud', 'Cloud sincronizzato');
+
+        // Ascolto modifiche alle ricette base (driveLinks, anecdotes, ingredients, steps)
+        const overridesCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'recipes_overrides');
+        onSnapshot(
+          overridesCol,
+          (snapshot) => {
+            snapshot.forEach((d) => {
+              const data = d.data() || {};
+              const id = d.id;
+              if (data.driveUrl !== undefined) state.driveLinks[id] = data.driveUrl;
+              if (data.anecdote !== undefined) state.anecdotes[id] = data.anecdote;
+              if (Array.isArray(data.ingredients)) state.customIngredients[id] = data.ingredients;
+              else if (data.ingredients === null) delete state.customIngredients[id];
+              if (Array.isArray(data.steps)) state.customSteps[id] = data.steps;
+              else if (data.steps === null) delete state.customSteps[id];
+            });
+            renderGrid();
+            if (state.currentRecipeId) openRecipe(state.currentRecipeId, true);
+          },
+          (err) => {
+            console.warn('Firestore overrides error:', err);
+            setSyncStatus('local', 'Modalità locale');
+          }
+        );
+
+        // Ascolto nuove ricette aggiunte dalla famiglia
+        const customCol = collection(db, 'artifacts', state.appId, 'public', 'data', 'custom_recipes');
+        onSnapshot(
+          customCol,
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach((d) => {
+              list.push({ id: d.id, ...d.data(), isCustom: true });
+            });
+            state.customRecipes = list;
+            renderGrid();
+            if (state.currentRecipeId && state.currentRecipeId.startsWith('custom-')) {
+              const exists = list.some(x => x.id === state.currentRecipeId);
+              if (!exists) showCatalogView();
+            }
+          },
+          (err) => {
+            console.warn('Firestore custom recipes error:', err);
+          }
+        );
+      } catch (err) {
+        console.warn('Firebase init fallback:', err);
+        setSyncStatus('local', 'Modalità locale');
+      }
+    }
+
+    async function saveRecipeOverride(id, patch) {
+      if (!state.firebaseReady || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'recipes_overrides', id);
+        await setDoc(ref, { ...patch, updatedAt: Date.now() }, { merge: true });
+      } catch (err) {
+        console.warn('Error saving override:', err);
+      }
+    }
+
+    async function saveCustomRecipeToCloud(recipe) {
+      if (!state.firebaseReady || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'custom_recipes', recipe.id);
+        await setDoc(ref, { ...recipe, createdAt: Date.now() });
+      } catch (err) {
+        console.warn('Error saving custom recipe:', err);
+      }
+    }
+
+    async function deleteCustomRecipeFromCloud(id) {
+      if (!state.firebaseReady || !state.user || !state.db) return;
+      try {
+        const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'custom_recipes', id);
+        await deleteDoc(ref);
+      } catch (err) {
+        console.warn('Error deleting custom recipe:', err);
+      }
+    }
+
+    /* =========================================================================
+       4. ESTRAZIONE RICETTA DA SCREENSHOT CON GEMINI API
+       ========================================================================= */
+    async function extractRecipeFromImage(base64Data, mimeType) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const prompt = `Analizza questa immagine di una ricetta dolce (può essere uno screenshot, una foto di un libro o un quaderno scritto a mano in italiano).
+Estrai in modo fedele i dati nel formato JSON richiesto.
+- category deve essere una tra: "Torte e Crostate", "Fritti e Carnevale", "Biscotti e Piccola Pasticceria", "Creme e Dolci al Cucchiaio", "Lievitati e Basi".
+- tags: massimo 4 tag brevi in italiano.
+- ingredients: array di stringhe, un ingrediente per elemento con quantità.
+- steps: array di stringhe, un passaggio chiaro per elemento.
+- anecdote: eventuale nota, dedica o origine trovata nell'immagine (altrimenti stringa vuota).`;
+
+      const payload = {
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: prompt },
+              {
+                inlineData: {
+                  mimeType: mimeType || "image/png",
+                  data: base64Data
+                }
+              }
+            ]
+          }
+        ],
+        generationConfig: {
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              title: { type: "STRING" },
+              category: { type: "STRING" },
+              tags: { type: "ARRAY", items: { type: "STRING" } },
+              ingredients: { type: "ARRAY", items: { type: "STRING" } },
+              steps: { type: "ARRAY", items: { type: "STRING" } },
+              anecdote: { type: "STRING" }
+            },
+            required: ["title", "category", "ingredients", "steps"]
+          }
+        }
+      };
+
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawText) throw new Error("Risposta vuota dall'AI");
+      return JSON.parse(rawText);
+    }
+
+    /* =========================================================================
+       5. TEMA, SCALA TESTO, DRAWER, VISTE
+       ========================================================================= */
     function applyTheme(theme) {
       state.theme = theme;
-      localStorage.setItem('rina_theme', theme);
       const html = document.documentElement;
       const label = document.getElementById('theme-label');
       const mobileLabel = document.getElementById('mobile-theme-label');
@@ -720,7 +1078,6 @@
 
     function applyFontScale(scale) {
       state.fontScale = scale;
-      localStorage.setItem('rina_font_scale', scale);
       const html = document.documentElement;
       html.classList.remove('font-scale-sm', 'font-scale-md', 'font-scale-lg');
       html.classList.add(`font-scale-${scale}`);
@@ -748,13 +1105,70 @@
 
     function showCatalogView() {
       document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('new-recipe-view').classList.add('hidden');
       document.getElementById('catalog-view').classList.remove('hidden');
       state.currentRecipeId = null;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function showNewRecipeView(tab = 'manual') {
+      closeMobileDrawer();
+      document.getElementById('catalog-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.add('hidden');
+      document.getElementById('new-recipe-view').classList.remove('hidden');
+      state.currentRecipeId = null;
+      switchNewRecipeTab(tab);
+      renderIconPicker();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchNewRecipeTab(tab) {
+      const manualBtn = document.getElementById('tab-manual-btn');
+      const shotBtn = document.getElementById('tab-screenshot-btn');
+      const shotPanel = document.getElementById('screenshot-panel');
+      if (tab === 'screenshot') {
+        shotPanel.classList.remove('hidden');
+        shotBtn.classList.add('bg-terracotta', 'text-white');
+        shotBtn.classList.remove('text-ink', 'dark:text-dark-ink');
+        manualBtn.classList.remove('bg-terracotta', 'text-white');
+        manualBtn.classList.add('text-ink', 'dark:text-dark-ink');
+      } else {
+        shotPanel.classList.add('hidden');
+        manualBtn.classList.add('bg-terracotta', 'text-white');
+        manualBtn.classList.remove('text-ink', 'dark:text-dark-ink');
+        shotBtn.classList.remove('bg-terracotta', 'text-white');
+        shotBtn.classList.add('text-ink', 'dark:text-dark-ink');
+      }
+    }
+
+    function renderIconPicker() {
+      const container = document.getElementById('new-icon-picker');
+      container.innerHTML = ICON_TYPES.map(item => {
+        const active = state.selectedNewIcon === item.id;
+        return `
+          <button type="button" data-icon="${item.id}" class="icon-pick-btn p-2 rounded-sm border text-center transition-colors ${
+            active
+              ? 'border-terracotta bg-terracotta/15'
+              : 'border-line dark:border-dark-line bg-panna dark:bg-dark-bg hover:border-ocra'
+          }">
+            <div class="w-full h-12 flex items-center justify-center">
+              ${getIllustrationSVG(item.id, false)}
+            </div>
+            <div class="text-[10px] uppercase tracking-wider mt-1 text-ink dark:text-dark-ink">${item.label}</div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.icon-pick-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedNewIcon = btn.dataset.icon;
+          renderIconPicker();
+        });
+      });
+    }
+
     /* =========================================================================
-       4. RENDER NAVIGAZIONE & FILTRI
+       6. RENDER NAVIGAZIONE, FILTRI, GRIGLIA & DETTAGLIO
        ========================================================================= */
     function renderNavigation() {
       const nav = document.getElementById('top-categories-nav');
@@ -873,27 +1287,25 @@
       });
     }
 
-    /* =========================================================================
-       5. GRIGLIA & DETTAGLIO RICETTA
-       ========================================================================= */
     function getFilteredRecipes() {
       const q = state.searchQuery.trim().toLowerCase();
-      const list = RECIPES.filter(r => {
+      const list = getAllRecipes().filter(r => {
         if (state.activeCategory !== 'Tutte' && r.category !== state.activeCategory) return false;
         if (state.activeTraits.size > 0) {
+          const traits = r.traits || [];
           for (const tr of state.activeTraits) {
-            if (!r.traits.includes(tr)) return false;
+            if (!traits.includes(tr)) return false;
           }
         }
         if (q) {
-          const customIng = state.customIngredients[r.id] || r.ingredients;
+          const customIng = state.customIngredients[r.id] || r.ingredients || [];
           const hay = [
             r.title,
             r.category,
-            r.page,
-            r.tags.join(' '),
+            r.page || '',
+            (r.tags || []).join(' '),
             customIng.join(' '),
-            r.anecdote,
+            r.anecdote || '',
             state.anecdotes[r.id] || ''
           ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
@@ -902,7 +1314,7 @@
       });
 
       if (state.sortBy === 'az') list.sort((a, b) => a.title.localeCompare(b.title, 'it'));
-      else list.sort((a, b) => a.pageNum - b.pageNum);
+      else list.sort((a, b) => (a.pageNum || 999) - (b.pageNum || 999));
       return list;
     }
 
@@ -932,13 +1344,13 @@
               <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
                 ${r.category}
               </span>
-              <span class="text-[11px] text-muted dark:text-dark-muted">${r.page}</span>
+              <span class="text-[11px] text-muted dark:text-dark-muted">${r.page || 'Aggiunta di famiglia'}</span>
             </div>
             <h3 class="font-serif text-ink dark:text-dark-ink scalable-title group-hover:text-terracotta transition-colors">
               ${r.title}
             </h3>
             <div class="flex flex-wrap gap-1.5 mt-2.5 mb-4">
-              ${r.tags.slice(0, 3).map(tag => `
+              ${(r.tags || []).slice(0, 3).map(tag => `
                 <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
                   ${tag}
                 </span>
@@ -981,7 +1393,6 @@
         cb.addEventListener('change', () => {
           if (!state.checkedIngredients[id]) state.checkedIngredients[id] = {};
           state.checkedIngredients[id][cb.dataset.idx] = cb.checked;
-          localStorage.setItem('rina_checked_ingredients', JSON.stringify(state.checkedIngredients));
           cb.nextElementSibling.classList.toggle('line-through', cb.checked);
           cb.nextElementSibling.classList.toggle('text-muted', cb.checked);
           cb.nextElementSibling.classList.toggle('dark:text-dark-muted', cb.checked);
@@ -1000,57 +1411,70 @@
       `).join('');
     }
 
-    function openRecipe(id) {
-      const r = RECIPES.find(x => x.id === id);
+    function openRecipe(id, silent = false) {
+      const r = getAllRecipes().find(x => x.id === id);
       if (!r) return;
       state.currentRecipeId = id;
 
       document.getElementById('catalog-view').classList.add('hidden');
+      document.getElementById('new-recipe-view').classList.add('hidden');
       document.getElementById('detail-view').classList.remove('hidden');
+      document.getElementById('delete-custom-recipe-btn').classList.toggle('hidden', !r.isCustom);
+
       document.getElementById('detail-illustration').innerHTML = getIllustrationSVG(r.icon, true);
       document.getElementById('detail-category').textContent = r.category;
-      document.getElementById('detail-page').textContent = `Pagina del ricettario originale: ${r.page}`;
+      document.getElementById('detail-page').textContent = r.isCustom
+        ? 'Aggiunta di famiglia'
+        : `Pagina del ricettario originale: ${r.page}`;
       document.getElementById('detail-title').textContent = r.title;
 
-      document.getElementById('detail-tags').innerHTML = r.tags.map(tag => `
+      document.getElementById('detail-tags').innerHTML = (r.tags || []).map(tag => `
         <span class="text-xs uppercase tracking-wider px-2.5 py-1 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
           ${tag}
         </span>
       `).join('');
 
-      const savedUrl = state.driveLinks[id] || '';
+      const savedUrl = state.driveLinks[id] ?? (r.driveUrl || '');
       const driveLink = document.getElementById('detail-drive-link');
       const driveLabel = document.getElementById('detail-drive-label');
       driveLink.href = savedUrl || '#';
       driveLabel.textContent = savedUrl
         ? 'Apri la ricetta originale (Drive)'
         : 'Pagina del ricettario originale (Drive) — link da collegare';
-      document.getElementById('drive-url-input').value = savedUrl;
-      document.getElementById('drive-edit-panel').classList.add('hidden');
+      if (!silent) {
+        document.getElementById('drive-url-input').value = savedUrl;
+        document.getElementById('drive-edit-panel').classList.add('hidden');
+      }
 
-      const anecdoteText = state.anecdotes[id] ?? r.anecdote;
+      const anecdoteText = state.anecdotes[id] ?? (r.anecdote || '');
       document.getElementById('detail-anecdote').textContent = anecdoteText
         ? `“${anecdoteText}”`
         : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
-      document.getElementById('anecdote-input').value = anecdoteText;
-      document.getElementById('anecdote-edit-panel').classList.add('hidden');
+      if (!silent) {
+        document.getElementById('anecdote-input').value = anecdoteText;
+        document.getElementById('anecdote-edit-panel').classList.add('hidden');
+      }
 
-      const currentIngredients = state.customIngredients[id] || r.ingredients;
-      document.getElementById('ingredients-input').value = currentIngredients.join('\n');
-      document.getElementById('ingredients-edit-panel').classList.add('hidden');
+      const currentIngredients = state.customIngredients[id] || r.ingredients || [];
+      if (!silent) {
+        document.getElementById('ingredients-input').value = currentIngredients.join('\n');
+        document.getElementById('ingredients-edit-panel').classList.add('hidden');
+      }
       renderIngredientsList(id, currentIngredients);
 
-      const currentSteps = state.customSteps[id] || r.steps;
-      document.getElementById('steps-input').value = currentSteps.join('\n');
-      document.getElementById('steps-edit-panel').classList.add('hidden');
+      const currentSteps = state.customSteps[id] || r.steps || [];
+      if (!silent) {
+        document.getElementById('steps-input').value = currentSteps.join('\n');
+        document.getElementById('steps-edit-panel').classList.add('hidden');
+      }
       document.getElementById('placeholder-steps-banner').classList.toggle('hidden', !(r.placeholderSteps && !state.customSteps[id]));
       renderStepsList(currentSteps);
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     /* =========================================================================
-       6. EVENT LISTENER & INIZIALIZZAZIONE
+       7. INIZIALIZZAZIONE & EVENT LISTENER
        ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
@@ -1060,6 +1484,7 @@
       renderSidebarCategories();
       renderTraits();
       renderGrid();
+      initFirebase();
 
       // Scala testo (desktop + mobile drawer)
       document.querySelectorAll('.scale-btn').forEach(btn => {
@@ -1087,6 +1512,140 @@
         renderMobileCategories();
         renderSidebarCategories();
         renderGrid();
+      });
+
+      // Apertura sezione Nuova ricetta
+      document.getElementById('open-new-recipe-btn').addEventListener('click', () => showNewRecipeView('manual'));
+      document.getElementById('mobile-new-recipe-btn').addEventListener('click', () => showNewRecipeView('manual'));
+      document.getElementById('back-from-new-btn').addEventListener('click', showCatalogView);
+      document.getElementById('cancel-new-recipe-btn').addEventListener('click', showCatalogView);
+      document.getElementById('tab-manual-btn').addEventListener('click', () => switchNewRecipeTab('manual'));
+      document.getElementById('tab-screenshot-btn').addEventListener('click', () => switchNewRecipeTab('screenshot'));
+
+      // Upload Screenshot / Foto & Estrazione AI
+      const fileInput = document.getElementById('screenshot-file-input');
+      const dropzone = document.getElementById('dropzone-area');
+      const previewWrap = document.getElementById('screenshot-preview-wrap');
+      const previewImg = document.getElementById('screenshot-preview-img');
+      const aiStatus = document.getElementById('ai-status-msg');
+
+      function handleSelectedFile(file) {
+        if (!file || !file.type.startsWith('image/')) return;
+        state.uploadedImageMime = file.type;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          previewImg.src = dataUrl;
+          state.uploadedImageBase64 = dataUrl.split(',')[1];
+          dropzone.classList.add('hidden');
+          previewWrap.classList.remove('hidden');
+          aiStatus.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      document.getElementById('change-screenshot-btn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        handleSelectedFile(e.dataTransfer.files[0]);
+      });
+
+      document.getElementById('extract-ai-btn').addEventListener('click', async () => {
+        if (!state.uploadedImageBase64) return;
+        const btn = document.getElementById('extract-ai-btn');
+        const spinner = document.getElementById('extract-ai-spinner');
+        const label = document.getElementById('extract-ai-label');
+
+        btn.disabled = true;
+        spinner.classList.remove('hidden');
+        label.textContent = 'Lettura in corso...';
+        aiStatus.classList.remove('hidden');
+        aiStatus.textContent = 'Sto leggendo la ricetta dallo screenshot...';
+
+        try {
+          const extracted = await extractRecipeFromImage(state.uploadedImageBase64, state.uploadedImageMime);
+          if (extracted.title) document.getElementById('new-title').value = extracted.title;
+          if (extracted.category && CATEGORIES.includes(extracted.category)) {
+            document.getElementById('new-category').value = extracted.category;
+          }
+          if (Array.isArray(extracted.tags)) {
+            document.getElementById('new-tags').value = extracted.tags.join(', ');
+          }
+          if (Array.isArray(extracted.ingredients)) {
+            document.getElementById('new-ingredients').value = extracted.ingredients.join('\n');
+          }
+          if (Array.isArray(extracted.steps)) {
+            document.getElementById('new-steps').value = extracted.steps.join('\n');
+          }
+          if (extracted.anecdote) {
+            document.getElementById('new-anecdote').value = extracted.anecdote;
+          }
+          aiStatus.textContent = 'Ricetta estratta! Controlla i campi qui sotto e poi premi “Salva nel ricettario”.';
+          showToast('Ricetta estratta dallo screenshot');
+        } catch (err) {
+          console.warn('AI extraction error:', err);
+          aiStatus.textContent = 'Non sono riuscito a leggere la foto in automatico. Puoi comunque compilare i campi qui sotto.';
+        } finally {
+          btn.disabled = false;
+          spinner.classList.add('hidden');
+          label.textContent = 'Estrai ricetta con AI';
+        }
+      });
+
+      // Salvataggio Nuova Ricetta
+      document.getElementById('new-recipe-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const title = document.getElementById('new-title').value.trim();
+        const category = document.getElementById('new-category').value;
+        const tags = document.getElementById('new-tags').value
+          .split(',')
+          .map(t => t.trim())
+          .filter(Boolean);
+        const driveUrl = document.getElementById('new-drive').value.trim();
+        const ingredients = document.getElementById('new-ingredients').value
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean);
+        const steps = document.getElementById('new-steps').value
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean);
+        const anecdote = document.getElementById('new-anecdote').value.trim();
+
+        if (!title || ingredients.length === 0 || steps.length === 0) return;
+
+        const newRecipe = {
+          id: 'custom-' + Date.now(),
+          title,
+          category,
+          page: 'Aggiunta di famiglia',
+          pageNum: 100 + state.customRecipes.length,
+          icon: state.selectedNewIcon || 'torta',
+          traits: ['tradizione'],
+          tags: tags.length > 0 ? tags : ['Famiglia'],
+          anecdote,
+          driveUrl,
+          ingredients,
+          steps,
+          isCustom: true
+        };
+
+        state.customRecipes.push(newRecipe);
+        await saveCustomRecipeToCloud(newRecipe);
+
+        // Reset form
+        e.target.reset();
+        state.uploadedImageBase64 = null;
+        dropzone.classList.remove('hidden');
+        previewWrap.classList.add('hidden');
+        aiStatus.classList.add('hidden');
+
+        renderGrid();
+        openRecipe(newRecipe.id);
+        showToast(state.firebaseReady ? 'Ricetta salvata e sincronizzata!' : 'Ricetta salvata in locale');
       });
 
       // Ricerca
@@ -1132,22 +1691,44 @@
       document.getElementById('back-to-catalog-btn').addEventListener('click', showCatalogView);
       document.getElementById('print-recipe-btn').addEventListener('click', () => window.print());
 
+      // Eliminazione ricetta personalizzata con modale
+      const deleteModal = document.getElementById('confirm-delete-modal');
+      document.getElementById('delete-custom-recipe-btn').addEventListener('click', () => {
+        deleteModal.classList.remove('hidden');
+        deleteModal.classList.add('flex');
+      });
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+      });
+      document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+        const id = state.currentRecipeId;
+        deleteModal.classList.add('hidden');
+        deleteModal.classList.remove('flex');
+        if (!id) return;
+        state.customRecipes = state.customRecipes.filter(r => r.id !== id);
+        await deleteCustomRecipeFromCloud(id);
+        renderGrid();
+        showCatalogView();
+        showToast('Ricetta eliminata');
+      });
+
       // Edit Google Drive link
       document.getElementById('toggle-drive-edit-btn').addEventListener('click', () => {
         document.getElementById('drive-edit-panel').classList.toggle('hidden');
       });
-      document.getElementById('save-drive-url-btn').addEventListener('click', () => {
+      document.getElementById('save-drive-url-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const url = document.getElementById('drive-url-input').value.trim();
         state.driveLinks[id] = url;
-        localStorage.setItem('rina_drive_links', JSON.stringify(state.driveLinks));
         document.getElementById('detail-drive-link').href = url || '#';
         document.getElementById('detail-drive-label').textContent = url
           ? 'Apri la ricetta originale (Drive)'
           : 'Pagina del ricettario originale (Drive) — link da collegare';
         document.getElementById('drive-edit-panel').classList.add('hidden');
-        showToast('Link Drive salvato');
+        await saveRecipeOverride(id, { driveUrl: url });
+        showToast(state.firebaseReady ? 'Link Drive sincronizzato' : 'Link Drive salvato');
       });
       document.getElementById('detail-drive-link').addEventListener('click', e => {
         if (e.currentTarget.getAttribute('href') === '#') {
@@ -1164,17 +1745,17 @@
       document.getElementById('cancel-anecdote-btn').addEventListener('click', () => {
         document.getElementById('anecdote-edit-panel').classList.add('hidden');
       });
-      document.getElementById('save-anecdote-btn').addEventListener('click', () => {
+      document.getElementById('save-anecdote-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const text = document.getElementById('anecdote-input').value.trim();
         state.anecdotes[id] = text;
-        localStorage.setItem('rina_anecdotes', JSON.stringify(state.anecdotes));
         document.getElementById('detail-anecdote').textContent = text
           ? `“${text}”`
           : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
         document.getElementById('anecdote-edit-panel').classList.add('hidden');
-        showToast('Aneddoto salvato');
+        await saveRecipeOverride(id, { anecdote: text });
+        showToast(state.firebaseReady ? 'Aneddoto sincronizzato' : 'Aneddoto salvato');
       });
 
       // Edit Ingredienti
@@ -1184,7 +1765,7 @@
       document.getElementById('cancel-ingredients-btn').addEventListener('click', () => {
         document.getElementById('ingredients-edit-panel').classList.add('hidden');
       });
-      document.getElementById('save-ingredients-btn').addEventListener('click', () => {
+      document.getElementById('save-ingredients-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const lines = document.getElementById('ingredients-input').value
@@ -1193,20 +1774,20 @@
           .filter(Boolean);
         if (lines.length === 0) return;
         state.customIngredients[id] = lines;
-        localStorage.setItem('rina_custom_ingredients', JSON.stringify(state.customIngredients));
         renderIngredientsList(id, lines);
         document.getElementById('ingredients-edit-panel').classList.add('hidden');
-        showToast('Ingredienti aggiornati');
+        await saveRecipeOverride(id, { ingredients: lines });
+        showToast(state.firebaseReady ? 'Ingredienti sincronizzati' : 'Ingredienti aggiornati');
       });
-      document.getElementById('reset-ingredients-btn').addEventListener('click', () => {
+      document.getElementById('reset-ingredients-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
-        const r = RECIPES.find(x => x.id === id);
+        const r = getAllRecipes().find(x => x.id === id);
         if (!id || !r) return;
         delete state.customIngredients[id];
-        localStorage.setItem('rina_custom_ingredients', JSON.stringify(state.customIngredients));
         document.getElementById('ingredients-input').value = r.ingredients.join('\n');
         renderIngredientsList(id, r.ingredients);
         document.getElementById('ingredients-edit-panel').classList.add('hidden');
+        await saveRecipeOverride(id, { ingredients: null });
         showToast('Ingredienti originali ripristinati');
       });
 
@@ -1217,7 +1798,7 @@
       document.getElementById('cancel-steps-btn').addEventListener('click', () => {
         document.getElementById('steps-edit-panel').classList.add('hidden');
       });
-      document.getElementById('save-steps-btn').addEventListener('click', () => {
+      document.getElementById('save-steps-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const lines = document.getElementById('steps-input').value
@@ -1226,24 +1807,24 @@
           .filter(Boolean);
         if (lines.length === 0) return;
         state.customSteps[id] = lines;
-        localStorage.setItem('rina_custom_steps', JSON.stringify(state.customSteps));
         renderStepsList(lines);
         document.getElementById('placeholder-steps-banner').classList.add('hidden');
         document.getElementById('steps-edit-panel').classList.add('hidden');
         renderGrid();
-        showToast('Preparazione aggiornata');
+        await saveRecipeOverride(id, { steps: lines });
+        showToast(state.firebaseReady ? 'Preparazione sincronizzata' : 'Preparazione aggiornata');
       });
-      document.getElementById('reset-steps-btn').addEventListener('click', () => {
+      document.getElementById('reset-steps-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
-        const r = RECIPES.find(x => x.id === id);
+        const r = getAllRecipes().find(x => x.id === id);
         if (!id || !r) return;
         delete state.customSteps[id];
-        localStorage.setItem('rina_custom_steps', JSON.stringify(state.customSteps));
         document.getElementById('steps-input').value = r.steps.join('\n');
         renderStepsList(r.steps);
         document.getElementById('placeholder-steps-banner').classList.toggle('hidden', !r.placeholderSteps);
         document.getElementById('steps-edit-panel').classList.add('hidden');
         renderGrid();
+        await saveRecipeOverride(id, { steps: null });
         showToast('Preparazione originale ripristinata');
       });
     });
