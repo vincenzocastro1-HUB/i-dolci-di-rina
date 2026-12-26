@@ -104,7 +104,6 @@
       }
     }
 
-    /* Bandierina terracotta numerata per gli step */
     .step-ribbon {
       position: relative;
       display: inline-flex;
@@ -118,7 +117,6 @@
       flex-shrink: 0;
     }
 
-    /* Checkbox personalizzata */
     .rina-checkbox {
       appearance: none;
       -webkit-appearance: none;
@@ -321,6 +319,19 @@
         <p class="text-muted dark:text-dark-muted mt-2 scalable-body">
           Ho raccolto per te <span id="recipe-count" class="font-semibold text-terracotta">46</span> dolci
         </p>
+
+        <!-- Selettore modalità di visualizzazione (Card / Elenco puntato 2 o 3 colonne) -->
+        <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-2 p-1 bg-paper dark:bg-dark-card border border-ink/20 dark:border-dark-line rounded-full">
+          <button type="button" data-view-mode="cards" class="view-mode-btn px-3.5 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-colors">
+            Card
+          </button>
+          <button type="button" data-view-mode="list-2" class="view-mode-btn px-3.5 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-colors">
+            Elenco &bull; 2 col
+          </button>
+          <button type="button" data-view-mode="list-3" class="view-mode-btn px-3.5 py-1.5 rounded-full text-xs uppercase tracking-wider font-semibold transition-colors">
+            Elenco &bull; 3 col
+          </button>
+        </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -366,6 +377,7 @@
 
         <div class="lg:col-span-9">
           <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6"></div>
+          <div id="recipes-bullet-list" class="hidden bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm p-6 sm:p-8"></div>
           <div id="empty-state" class="hidden text-center py-16 border border-dashed border-ink/25 dark:border-dark-line rounded-sm bg-paper/50 dark:bg-dark-card/50">
             <p class="font-serif text-3xl text-ink dark:text-dark-ink">Nessun dolce trovato</p>
             <p class="text-muted dark:text-dark-muted mt-2 scalable-sm">Prova a modificare la ricerca o a rimuovere qualche filtro.</p>
@@ -406,42 +418,20 @@
             <div id="detail-illustration" class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line rounded-sm flex items-center justify-center p-6"></div>
           </div>
           <div class="md:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-3">
-                <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta"></span>
-                <span class="text-muted/50 dark:text-dark-muted/50">&bull;</span>
-                <span id="detail-page" class="scalable-sm font-medium text-muted dark:text-dark-muted"></span>
-              </div>
-              <button id="toggle-meta-edit-btn" type="button" class="no-print text-xs text-terracotta hover:underline font-medium">
-                Modifica titolo / categoria
-              </button>
+            <div class="flex flex-wrap items-center gap-3">
+              <span id="detail-category" class="scalable-sm font-semibold uppercase tracking-[0.14em] text-terracotta"></span>
+              <span class="text-muted/50 dark:text-dark-muted/50">&bull;</span>
+              <span id="detail-page" class="scalable-sm font-medium text-muted dark:text-dark-muted"></span>
             </div>
             <h1 id="detail-title" class="font-serif text-ink dark:text-dark-ink scalable-h1"></h1>
 
-            <div id="meta-edit-panel" class="hidden no-print p-4 bg-panna dark:bg-dark-bg border border-ocra rounded-sm space-y-3">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label for="meta-title-input" class="block text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-dark-muted mb-1">Titolo del dolce</label>
-                  <input id="meta-title-input" type="text" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta" />
-                </div>
-                <div>
-                  <label for="meta-category-select" class="block text-[11px] font-semibold uppercase tracking-wider text-muted dark:text-dark-muted mb-1">Categoria</label>
-                  <select id="meta-category-select" class="w-full px-3 py-2 text-sm bg-paper dark:bg-dark-card border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta">
-                    <option value="Torte e Crostate">Torte e Crostate</option>
-                    <option value="Fritti e Carnevale">Fritti e Carnevale</option>
-                    <option value="Biscotti e Piccola Pasticceria">Biscotti e Piccola Pasticceria</option>
-                    <option value="Creme e Dolci al Cucchiaio">Creme e Dolci al Cucchiaio</option>
-                    <option value="Lievitati e Basi">Lievitati e Basi</option>
-                  </select>
-                </div>
-              </div>
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="reset-meta-btn" type="button" class="px-3 py-1.5 text-xs text-muted dark:text-dark-muted hover:text-terracotta underline">Ripristina originale</button>
-                <div class="flex gap-2">
-                  <button id="cancel-meta-btn" type="button" class="px-3 py-1.5 text-xs border border-ink/25 dark:border-dark-line rounded-sm">Annulla</button>
-                  <button id="save-meta-btn" type="button" class="px-4 py-1.5 text-xs uppercase tracking-widest font-semibold bg-terracotta text-white rounded-sm">Salva</button>
-                </div>
-              </div>
+            <!-- Modifica rapida categoria -->
+            <div class="no-print flex flex-wrap items-center gap-2 pt-1">
+              <label for="detail-category-select" class="text-[11px] uppercase tracking-wider font-semibold text-muted dark:text-dark-muted">Categoria:</label>
+              <select id="detail-category-select" class="px-3 py-1.5 text-xs bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm text-ink dark:text-dark-ink focus:outline-none focus:border-terracotta"></select>
+              <button id="save-category-btn" type="button" class="px-3 py-1.5 text-[11px] uppercase tracking-wider font-semibold bg-terracotta text-white rounded-sm hover:opacity-90">
+                Salva categoria
+              </button>
             </div>
 
             <div id="detail-source-badge" class="hidden">
@@ -558,7 +548,6 @@
           <p class="text-muted dark:text-dark-muted mt-2 scalable-body">Scrivila da zero, carica uno screenshot/foto oppure incolla il link di un sito di cucina.</p>
         </div>
 
-        <!-- Tabs: Da zero / Da screenshot / Da link -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-8 p-1.5 bg-panna dark:bg-dark-bg border border-ink/20 dark:border-dark-line rounded-sm">
           <button id="tab-manual-btn" type="button" class="py-3 px-3 rounded-sm text-xs sm:text-sm uppercase tracking-widest font-semibold transition-colors bg-terracotta text-white">
             1. Da zero
@@ -620,7 +609,7 @@
           <p id="link-status-msg" class="hidden text-center scalable-sm text-terracotta font-medium"></p>
         </div>
 
-        <!-- Form condiviso (compilato a mano o automaticamente) -->
+        <!-- Form condiviso -->
         <form id="new-recipe-form" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <div>
@@ -631,7 +620,8 @@
               <label for="new-category" class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-2">Categoria *</label>
               <select id="new-category" class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body">
                 <option value="Torte e Crostate">Torte e Crostate</option>
-                <option value="Fritti e Carnevale">Fritti e Carnevale</option>
+                <option value="Fritti">Fritti</option>
+                <option value="Dolci di Carnevale">Dolci di Carnevale</option>
                 <option value="Biscotti e Piccola Pasticceria">Biscotti e Piccola Pasticceria</option>
                 <option value="Creme e Dolci al Cucchiaio">Creme e Dolci al Cucchiaio</option>
                 <option value="Lievitati e Basi">Lievitati e Basi</option>
@@ -655,7 +645,6 @@
             <input id="new-tags" type="text" placeholder="Es. Colazione, Veloce, Limone" class="w-full px-4 py-3 bg-panna dark:bg-dark-bg border border-ink/25 dark:border-dark-line rounded-sm focus:outline-none focus:border-terracotta scalable-body" />
           </div>
 
-          <!-- Scelta rapida illustrazione SVG -->
           <div>
             <span class="block text-xs font-semibold uppercase tracking-widest text-muted dark:text-dark-muted mb-3">Scegli l'illustrazione</span>
             <div id="new-icon-picker" class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-7 gap-2.5"></div>
@@ -721,9 +710,6 @@
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-    /* =========================================================================
-       1. ILLUSTRAZIONI SVG HAND-DRAWN
-       ========================================================================= */
     const ICON_TYPES = [
       { id: 'torta', label: 'Torta' },
       { id: 'crostata', label: 'Crostata' },
@@ -747,104 +733,35 @@
       const ocra = '#E5A93B';
 
       const svgs = {
-        torta: `<svg ${common}>
-          <path d="M35 74c0 10 20 17 45 17s45-7 45-17" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M35 50c0-11 20-18 45-18s45 7 45 18v24c0 9-20 15-45 15s-45-6-45-15V50z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <path d="M36 51c8 9 19 11 44 11s36-2 44-11" stroke="${terra}" stroke-width="3.2"/>
-          <path d="M51 44c4 6 9-4 14 2s10-5 15 2 10-4 15 2 8-3 12 1" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <circle cx="80" cy="25" r="5" stroke="${terra}" stroke-width="3.2" fill="${terra}" fill-opacity="0.28"/>
-          <circle cx="24" cy="40" r="2.6" fill="${terra}"/><circle cx="136" cy="44" r="2.4" fill="${ocra}"/><circle cx="28" cy="83" r="2.2" fill="currentColor" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-        </svg>`,
-        crostata: `<svg ${common}>
-          <ellipse cx="80" cy="60" rx="50" ry="25" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <ellipse cx="80" cy="56" rx="43" ry="19" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M47 47l65 18M60 40l42 32M47 65l65-18M60 72l42-32" stroke="${terra}" stroke-width="3.2"/>
-          <circle cx="80" cy="56" r="3.4" fill="${terra}"/>
-          <circle cx="26" cy="56" r="2.5" fill="${ocra}"/><circle cx="136" cy="40" r="2.4" fill="${terra}"/>
-        </svg>`,
-        ciambella: `<svg ${common}>
-          <ellipse cx="80" cy="60" rx="47" ry="26" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.14"/>
-          <path d="M36 56c3 11 10 8 15 14s13-2 20 3 14-5 22 0 14-2 21-8 8-4 11-11" stroke="${terra}" stroke-width="3.2"/>
-          <ellipse cx="80" cy="54" rx="16" ry="8.5" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M52 46l5 3M98 44l4 4M68 41l4-2M108 58l5-2" stroke="${terra}" stroke-width="3.2"/>
-          <circle cx="24" cy="46" r="2.4" fill="${terra}"/><circle cx="137" cy="66" r="2.6" fill="${ocra}"/>
-        </svg>`,
-        budino: `<svg ${common}>
-          <path d="M40 82c14 10 66 10 80 0" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M46 78l11-36c3-8 11-13 23-13s20 5 23 13l11 36c-12 7-56 7-68 0z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <path d="M53 45c7 9 13-3 19 6s13-4 19 5 10-3 15 3" stroke="${terra}" stroke-width="3.5"/>
-          <circle cx="80" cy="24" r="5" stroke="${terra}" stroke-width="3.2" fill="${terra}" fill-opacity="0.28"/>
-        </svg>`,
-        plumcake: `<svg ${common}>
-          <path d="M36 74l12-26 32-12 44 18-12 28-44 10-32-18z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <path d="M48 48l44 18 32-12M68 62l-10 22" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M62 43c8-2 22 4 30 9" stroke="${terra}" stroke-width="3.2"/>
-          <circle cx="30" cy="54" r="2.6" fill="${terra}"/><circle cx="132" cy="74" r="2.4" fill="${ocra}"/>
-        </svg>`,
-        fritti: `<svg ${common}>
-          <ellipse cx="62" cy="64" rx="22" ry="15" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/>
-          <ellipse cx="98" cy="60" rx="23" ry="15" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <ellipse cx="80" cy="46" rx="21" ry="13.5" stroke="${terra}" stroke-width="3.4"/>
-          <circle cx="72" cy="44" r="2.6" fill="${terra}"/><circle cx="85" cy="48" r="2.4" fill="${ocra}"/>
-          <path d="M30 82c22 9 78 9 100 0" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-        </svg>`,
-        biscotti: `<svg ${common}>
-          <ellipse cx="56" cy="52" rx="24" ry="20" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/>
-          <circle cx="48" cy="46" r="3.4" fill="${terra}"/><circle cx="62" cy="48" r="3" fill="${terra}"/><circle cx="53" cy="59" r="3.4" fill="${terra}"/>
-          <ellipse cx="104" cy="62" rx="22" ry="19" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <circle cx="98" cy="56" r="3" fill="${ocra}"/><circle cx="110" cy="60" r="3" fill="${terra}"/><circle cx="102" cy="69" r="2.8" fill="${terra}"/>
-        </svg>`,
-        crema: `<svg ${common}>
-          <path d="M40 50h80l-9 29c-3 8-13 12-31 12s-28-4-31-12L40 50z" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <ellipse cx="80" cy="50" rx="40" ry="10.5" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.2"/>
-          <path d="M62 46c8-9 28-9 36 0" stroke="${terra}" stroke-width="3.2"/>
-          <path d="M106 38l20-18" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-        </svg>`,
-        cassata: `<svg ${common}>
-          <ellipse cx="80" cy="70" rx="50" ry="18" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M36 66V48c0-10 20-16 44-16s44 6 44 16v18" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <path d="M54 44l52 10M54 54l52-10M72 36l16 24M88 36L72 60" stroke="currentColor" stroke-width="2.8" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <circle cx="80" cy="48" r="4.5" fill="${terra}"/>
-        </svg>`,
-        zelten: `<svg ${common}>
-          <ellipse cx="80" cy="60" rx="52" ry="23" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/>
-          <ellipse cx="64" cy="56" rx="7" ry="4.5" stroke="currentColor" stroke-width="3" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <ellipse cx="96" cy="56" rx="7" ry="4.5" stroke="currentColor" stroke-width="3" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <ellipse cx="80" cy="48" rx="7" ry="4.5" stroke="${terra}" stroke-width="3"/>
-          <ellipse cx="80" cy="68" rx="7" ry="4.5" stroke="${terra}" stroke-width="3"/>
-        </svg>`,
-        rotolo: `<svg ${common}>
-          <path d="M40 44h70c11 0 19 10 19 22s-8 22-19 22H40" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/>
-          <ellipse cx="40" cy="66" rx="16" ry="22" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M40 66c0-4 3-7 6-7s6 4 6 9c0 6-6 11-12 11s-12-7-12-15 6-15 13-15" stroke="${terra}" stroke-width="3.2"/>
-        </svg>`,
-        tiramisu: `<svg ${common}>
-          <rect x="34" y="40" width="92" height="44" rx="6" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.14"/>
-          <path d="M35 55h90M35 69h90" stroke="${terra}" stroke-width="3.2"/>
-          <path d="M34 42h92" stroke="currentColor" stroke-width="3.5" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <circle cx="52" cy="32" r="2.6" fill="${terra}"/><circle cx="80" cy="31" r="2.4" fill="${ocra}"/><circle cx="108" cy="32" r="2.6" fill="${terra}"/>
-        </svg>`,
-        granita: `<svg ${common}>
-          <path d="M52 46h56l-8 42c-1 6-8 10-20 10s-19-4-20-10L52 46z" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/>
-          <path d="M52 46c6-12 20-18 28-18s22 6 28 18" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/>
-          <path d="M90 24l15-11" stroke="${terra}" stroke-width="3.2"/>
-        </svg>`
+        torta: `<svg ${common}><path d="M35 74c0 10 20 17 45 17s45-7 45-17" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><path d="M35 50c0-11 20-18 45-18s45 7 45 18v24c0 9-20 15-45 15s-45-6-45-15V50z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/><path d="M36 51c8 9 19 11 44 11s36-2 44-11" stroke="${terra}" stroke-width="3.2"/><path d="M51 44c4 6 9-4 14 2s10-5 15 2 10-4 15 2 8-3 12 1" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><circle cx="80" cy="25" r="5" stroke="${terra}" stroke-width="3.2" fill="${terra}" fill-opacity="0.28"/></svg>`,
+        crostata: `<svg ${common}><ellipse cx="80" cy="60" rx="50" ry="25" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/><ellipse cx="80" cy="56" rx="43" ry="19" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><path d="M47 47l65 18M60 40l42 32M47 65l65-18M60 72l42-32" stroke="${terra}" stroke-width="3.2"/></svg>`,
+        ciambella: `<svg ${common}><ellipse cx="80" cy="60" rx="47" ry="26" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.14"/><ellipse cx="80" cy="54" rx="16" ry="8.5" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/></svg>`,
+        budino: `<svg ${common}><path d="M46 78l11-36c3-8 11-13 23-13s20 5 23 13l11 36c-12 7-56 7-68 0z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/><circle cx="80" cy="24" r="5" stroke="${terra}" stroke-width="3.2" fill="${terra}" fill-opacity="0.28"/></svg>`,
+        plumcake: `<svg ${common}><path d="M36 74l12-26 32-12 44 18-12 28-44 10-32-18z" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/></svg>`,
+        fritti: `<svg ${common}><ellipse cx="62" cy="64" rx="22" ry="15" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/><ellipse cx="98" cy="60" rx="23" ry="15" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><ellipse cx="80" cy="46" rx="21" ry="13.5" stroke="${terra}" stroke-width="3.4"/></svg>`,
+        biscotti: `<svg ${common}><ellipse cx="56" cy="52" rx="24" ry="20" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/><ellipse cx="104" cy="62" rx="22" ry="19" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/></svg>`,
+        crema: `<svg ${common}><path d="M40 50h80l-9 29c-3 8-13 12-31 12s-28-4-31-12L40 50z" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><ellipse cx="80" cy="50" rx="40" ry="10.5" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.2"/></svg>`,
+        cassata: `<svg ${common}><ellipse cx="80" cy="70" rx="50" ry="18" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><path d="M36 66V48c0-10 20-16 44-16s44 6 44 16v18" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/></svg>`,
+        zelten: `<svg ${common}><ellipse cx="80" cy="60" rx="52" ry="23" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/></svg>`,
+        rotolo: `<svg ${common}><path d="M40 44h70c11 0 19 10 19 22s-8 22-19 22H40" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.16"/><ellipse cx="40" cy="66" rx="16" ry="22" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/></svg>`,
+        tiramisu: `<svg ${common}><rect x="34" y="40" width="92" height="44" rx="6" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.14"/><path d="M35 55h90M35 69h90" stroke="${terra}" stroke-width="3.2"/></svg>`,
+        granita: `<svg ${common}><path d="M52 46h56l-8 42c-1 6-8 10-20 10s-19-4-20-10L52 46z" stroke="currentColor" stroke-width="3.2" class="text-[#2B2623] dark:text-[#F3ECE1]"/><path d="M52 46c6-12 20-18 28-18s22 6 28 18" stroke="${terra}" stroke-width="3.4" fill="${ocra}" fill-opacity="0.18"/></svg>`
       };
 
       return svgs[type] || svgs.torta;
     }
 
-    /* =========================================================================
-       2. CATALOGO BASE DELLE 46 RICETTE DOLCI
-       ========================================================================= */
     const CATEGORIES = [
       'Tutte',
       'Torte e Crostate',
-      'Fritti e Carnevale',
+      'Fritti',
+      'Dolci di Carnevale',
       'Biscotti e Piccola Pasticceria',
       'Creme e Dolci al Cucchiaio',
       'Lievitati e Basi'
     ];
+
+    const EDITABLE_CATEGORIES = CATEGORIES.filter(c => c !== 'Tutte');
 
     const TRAITS = [
       { id: 'forno', label: 'Al forno', icon: '<rect x="5" y="6" width="14" height="12" rx="2"/><path d="M5 10h14M9 14h6"/>' },
@@ -860,16 +777,16 @@
       { id: 'budino-pane', title: 'Il budino con il pane', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 5', pageNum: 5, icon: 'budino', traits: ['forno', 'frutta', 'liquore', 'tradizione'], tags: ['Recupero', 'Bagnomaria', 'Caramello'], anecdote: 'La ricetta di casa per trasformare il pane secco nel dolce della domenica.', ingredients: ['Due etti e mezzo di pane secco', 'Un po’ di latte', '3 uova', '3 cucchiai di zucchero', 'Un po’ di mandorle', 'Un po’ di frutta candita', 'Uvette', 'Rum'], steps: ['Tagliate a dadetti il pane secco e fatelo rinvenire nel latte caldo schiacciandolo con la forchetta; scolate il latte in più.', 'Unite uova battute, zucchero, mandorle, uvetta, frutta candita e rum.', 'Rivestite di zucchero caramellato uno stampo da forno e versatevi il composto.', 'Mettete in forno a bagnomaria per circa mezz’ora.'] },
       { id: 'plum-cake-macchiato', title: 'Plum-cake macchiato', category: 'Torte e Crostate', page: 'Pag. 5-6', pageNum: 5.5, icon: 'plumcake', traits: ['forno', 'frutta'], tags: ['Colazione', 'Cacao', 'Canditi'], anecdote: '', ingredients: ['2 etti di farina bianca', 'Un etto e mezzo di burro', '[? 2] cucchiai di lievito in polvere', '1 pizzico di sale', '[? 3] uova', '1 etto e mezzo di zucchero', '[? 1] etto di uve sultanine', 'Un etto di arance e limoni canditi', '[? Mandorle]', 'Cacao'], steps: ['Lavorate la farina con lievito, burro, zucchero, due tuorli; unite tutto con 2 uova, uva e canditi.', 'Foderate uno stampo a cassetta con carta oleata o burro e versate la pasta non oltre i tre quarti.', 'Versate da una parte un po’ di cacao sciolto nel latte.', 'Cuocete in forno caldo per circa un’ora.'] },
       { id: 'rotolo-riso-canditi', title: 'Rotolo di riso ai canditi', category: 'Torte e Crostate', page: 'Pag. 6-7', pageNum: 6, icon: 'rotolo', traits: ['forno', 'frutta', 'liquore'], tags: ['Riso', 'Cognac', 'Festa'], anecdote: '', ingredients: ['Circa 3 etti di riso', '2 uova', '1 cucchiaio farina bianca', '1 bicchiere latte', 'Sale', '25 gr. uve passe', '25 gr. pinoli', '150 gr. cedro e ciliegine candite', 'Mezzo etto zucchero', '2 bicchierini cognac'], steps: ['Fate bollire il riso in acqua appena salata e scolatelo al dente.', 'Preparate una frittata larga e sottile con 2 uova, farina sciolta nel latte e pizzico di sale.', 'Unite al riso uvetta, pinoli, canditi, zucchero e cognac; riempite la frittata e arrotolatela.', 'Cospargete di zucchero, passate in forno pochi minuti e annaffiate con il cognac rimasto.'] },
-      { id: 'ciambelle-fritte-miele', title: 'Ciambelle fritte al miele', category: 'Fritti e Carnevale', page: 'Pag. 7', pageNum: 7, icon: 'ciambella', traits: ['fritto', 'senza_lattosio', 'tradizione'], tags: ['Miele', 'Alloro', 'Fritto'], anecdote: 'Il profumo unico delle foglie di lauro bollite con il miele.', ingredients: ['500 gr. farina', '40 gr. semolino', '8 tuorli d’uovo', '300 gr. miele', '2 foglie di lauro', '1 litro d’acqua', 'Poco sale', 'Zucchero', 'Strutto per friggere'], steps: ['In casseruola mettete miele, strutto, sale e foglie di lauro.', 'Fate bollire, togliete dal fuoco e unite farina e semolino mescolando velocemente.', 'Rimettete sul fuoco alcuni minuti sempre rimestando.', 'Quando è tiepido togliete il lauro e unite uno alla volta i tuorli.', 'Formate ciambelline, friggete in strutto bollente e cospargete di zucchero.'] },
-      { id: 'ravioloni-dolci-fritti', title: 'Ravioloni dolci fritti', category: 'Fritti e Carnevale', page: 'Pag. 9', pageNum: 9, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Marmellata', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina setacciata', '80 g. burro', '60 g. zucchero', '6 uova', 'Vino bianco', 'Kirsch', 'Marmellata di ciliegie', 'Sale', '2 bustine zucchero vanigliato', 'Olio per friggere'], steps: ['Impastate farina, burro, zucchero, uova, sale, Kirsch e vino bianco.', 'Spianate la pasta sottile e ricavate dischi rotondi con un bicchiere.', 'Farcite metà dei dischi con marmellata, chiudete e sigillate i bordi.', 'Friggete, asciugate e cospargete di zucchero vanigliato.'] },
-      { id: 'tortelli-dorati-cannella', title: 'Tortelli dorati alla cannella', category: 'Fritti e Carnevale', page: 'Pag. 10', pageNum: 10, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Cannella', 'Limone'], anecdote: 'Trucco d’epoca: un pezzo di pane secco nell’olio come spia della temperatura.', ingredients: ['3 uova', '3 cucchiai latte', '1 limone', 'Sale', 'Cannella in polvere', 'Lievito in polvere', 'Farina', 'Olio', 'Zucchero al velo'], steps: ['Sbattete le uova con cannella, sale, scorza di limone, latte e farina fino a una pastella fluida.', 'Unite il lievito e mescolate bene.', 'Friggete a cucchiaiate nell’olio caldo usando un pezzo di pane secco come spia.', 'Asciugate su carta assorbente e spolverizzate con zucchero a velo.'] },
-      { id: 'frittelle-ciliegine-candite', title: 'Frittelle alle ciliegine candite', category: 'Fritti e Carnevale', page: 'Pag. 11', pageNum: 11, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Ciliegie', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina bianca', '80 gr. burro', '60 g. zucchero', '6 uova', 'Vino bianco', '2 cucchiai Kirsch', 'Ciliegie candite', 'Sale', '2 bustine zucchero vanigliato', 'Olio'], steps: ['Impastate tutti gli ingredienti come la pasta delle tagliatelle.', 'Spianate sottile e tagliate dischetti rotondi.', 'Sovrapponeteli a due a due schiacciandoli al centro.', 'Friggete, asciugate, spolverizzate di zucchero a velo e decorate con ciliegine candite.'] },
-      { id: 'frittelle-uva-sultanina', title: 'Frittelle all’uva sultanina', category: 'Fritti e Carnevale', page: 'Pag. 12', pageNum: 12, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Uvetta', 'Rum'], anecdote: '', ingredients: ['125 g. farina', '175 g. zucchero', '25 g. burro', '1 uovo', '½ bicchiere vino bianco', '1 bicchierino rum', '50 g. uva sultanina', 'Olio', 'Zucchero al velo vanigliato'], steps: ['Fate rinvenire l’uvetta in acqua tiepida e macerate mezz’ora nel liquore.', 'Preparate la pastella con farina, burro fuso, vino e zucchero.', 'Unite tuorlo, uvetta e infine albume montato a neve.', 'Friggete a cucchiaiate e servite calde con zucchero a velo.'] },
+      { id: 'ciambelle-fritte-miele', title: 'Ciambelle fritte al miele', category: 'Fritti', page: 'Pag. 7', pageNum: 7, icon: 'ciambella', traits: ['fritto', 'senza_lattosio', 'tradizione'], tags: ['Miele', 'Alloro', 'Fritto'], anecdote: 'Il profumo unico delle foglie di lauro bollite con il miele.', ingredients: ['500 gr. farina', '40 gr. semolino', '8 tuorli d’uovo', '300 gr. miele', '2 foglie di lauro', '1 litro d’acqua', 'Poco sale', 'Zucchero', 'Strutto per friggere'], steps: ['In casseruola mettete miele, strutto, sale e foglie di lauro.', 'Fate bollire, togliete dal fuoco e unite farina e semolino mescolando velocemente.', 'Rimettete sul fuoco alcuni minuti sempre rimestando.', 'Quando è tiepido togliete il lauro e unite uno alla volta i tuorli.', 'Formate ciambelline, friggete in strutto bollente e cospargete di zucchero.'] },
+      { id: 'ravioloni-dolci-fritti', title: 'Ravioloni dolci fritti', category: 'Dolci di Carnevale', page: 'Pag. 9', pageNum: 9, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Marmellata', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina setacciata', '80 g. burro', '60 g. zucchero', '6 uova', 'Vino bianco', 'Kirsch', 'Marmellata di ciliegie', 'Sale', '2 bustine zucchero vanigliato', 'Olio per friggere'], steps: ['Impastate farina, burro, zucchero, uova, sale, Kirsch e vino bianco.', 'Spianate la pasta sottile e ricavate dischi rotondi con un bicchiere.', 'Farcite metà dei dischi con marmellata, chiudete e sigillate i bordi.', 'Friggete, asciugate e cospargete di zucchero vanigliato.'] },
+      { id: 'tortelli-dorati-cannella', title: 'Tortelli dorati alla cannella', category: 'Fritti', page: 'Pag. 10', pageNum: 10, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Cannella', 'Limone'], anecdote: 'Trucco d’epoca: un pezzo di pane secco nell’olio come spia della temperatura.', ingredients: ['3 uova', '3 cucchiai latte', '1 limone', 'Sale', 'Cannella in polvere', 'Lievito in polvere', 'Farina', 'Olio', 'Zucchero al velo'], steps: ['Sbattete le uova con cannella, sale, scorza di limone, latte e farina fino a una pastella fluida.', 'Unite il lievito e mescolate bene.', 'Friggete a cucchiaiate nell’olio caldo usando un pezzo di pane secco come spia.', 'Asciugate su carta assorbente e spolverizzate con zucchero a velo.'] },
+      { id: 'frittelle-ciliegine-candite', title: 'Frittelle alle ciliegine candite', category: 'Dolci di Carnevale', page: 'Pag. 11', pageNum: 11, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Ciliegie', 'Kirsch'], anecdote: '', ingredients: ['800 g. farina bianca', '80 gr. burro', '60 g. zucchero', '6 uova', 'Vino bianco', '2 cucchiai Kirsch', 'Ciliegie candite', 'Sale', '2 bustine zucchero vanigliato', 'Olio'], steps: ['Impastate tutti gli ingredienti come la pasta delle tagliatelle.', 'Spianate sottile e tagliate dischetti rotondi.', 'Sovrapponeteli a due a due schiacciandoli al centro.', 'Friggete, asciugate, spolverizzate di zucchero a velo e decorate con ciliegine candite.'] },
+      { id: 'frittelle-uva-sultanina', title: 'Frittelle all’uva sultanina', category: 'Dolci di Carnevale', page: 'Pag. 12', pageNum: 12, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Uvetta', 'Rum'], anecdote: '', ingredients: ['125 g. farina', '175 g. zucchero', '25 g. burro', '1 uovo', '½ bicchiere vino bianco', '1 bicchierino rum', '50 g. uva sultanina', 'Olio', 'Zucchero al velo vanigliato'], steps: ['Fate rinvenire l’uvetta in acqua tiepida e macerate mezz’ora nel liquore.', 'Preparate la pastella con farina, burro fuso, vino e zucchero.', 'Unite tuorlo, uvetta e infine albume montato a neve.', 'Friggete a cucchiaiate e servite calde con zucchero a velo.'] },
       { id: 'cassata', title: 'Cassata', category: 'Torte e Crostate', page: 'Pag. 14', pageNum: 14, icon: 'cassata', traits: ['forno', 'liquore', 'tradizione'], tags: ['Mandorle', 'Scacchiera'], anecdote: '', ingredients: ['Sugna', 'Farina bianca gr. 300', 'Zucchero gr. 150', 'Bustina lievito [? 1]', 'Uova 2', 'Mandorle gr. 200', '1 limone grattugiato', '1 uovo', 'Zucchero gr. 200', 'Vermouth o liquore'], steps: ['Impastate la base e disponete la sfoglia nella teglia imburrata.', 'Impastate le mandorle con limone, uovo, zucchero e vermouth e spalmate sulla base.', 'Con la pasta rimasta create strisce a scacchiera e infornate.'] },
-      { id: 'croccata', title: 'Croccata', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Mandorle', 'Mela', 'Caramello'], anecdote: '', placeholderSteps: true, ingredients: ['gr. 300 farina', 'gr. 150 margarina Gradina', 'gr. 300 zucchero', '1 uovo', 'Buccia di limone', 'Sale', 'Una mela', 'gr. 150 mandorle sgusciate'], steps: ['Stendete la pasta in teglia, coprite con fettine di mela.', 'Caramellate zucchero rimasto e mandorle sul fuoco, versate sulla torta e cuocete 45 minuti.'] },
+      { id: 'torta-broccata', title: 'Torta broccata', category: 'Torte e Crostate', page: 'Pag. 15', pageNum: 15, icon: 'torta', traits: ['forno', 'frutta', 'tradizione'], tags: ['Mandorle', 'Mela', 'Caramello'], anecdote: '', placeholderSteps: true, ingredients: ['gr. 300 farina', 'gr. 150 margarina Gradina', 'gr. 300 zucchero', '1 uovo', 'Buccia di limone', 'Sale', 'Una mela', 'gr. 150 mandorle sgusciate'], steps: ['Stendete la pasta in teglia, coprite con fettine di mela.', 'Caramellate zucchero rimasto e mandorle sul fuoco, versate sulla torta e cuocete 45 minuti.'] },
       { id: 'zelten', title: 'Zelten', category: 'Torte e Crostate', page: 'Pag. 16-17', pageNum: 16, icon: 'zelten', traits: ['forno', 'frutta', 'tradizione'], tags: ['Trentino', 'Fichi', 'Noci'], anecdote: 'Ottimo se consumato dopo 5-6 giorni avvolto in carta oleata.', placeholderSteps: true, ingredients: ['250 gr. fichi secchi', '150 gr. margarina Gradina', '200 gr. zucchero', '400 gr. farina', '3 uova', '100 gr. noci', '100 gr. uva sultanina', '50 gr. pinoli', '100 gr. mandorle', '50 gr. cedro candito', '1 bustina lievito', '1 dl. latte'], steps: ['Lasciate i fichi a bagno nel latte la sera prima.', 'Unite margarina, zucchero, uova, farina, lievito e tutta la frutta secca.', 'Formate un ovale, decorate con mandorle e noci, spennellate con tuorlo e cuocete a 200° per 60 minuti.'] },
       { id: 'brioches-colazione', title: 'Brioches da prima colazione', category: 'Lievitati e Basi', page: 'Pag. 19', pageNum: 19, icon: 'plumcake', traits: ['forno', 'tradizione'], tags: ['Colazione', 'Lievitato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. farina', '150 gr. zucchero', '3 uova', '1 cucchiaiata olio d’oliva', '1 bustina lievito', '1 bustina zucchero vanigliato'], steps: ['Dividete in pezzi (rosette, mezzaluna, spirale), decorate con uvetta o zucchero granellato e cuocete 25 minuti a forno medio.'] },
-      { id: 'frittelle-mele', title: 'Frittelle di mele', category: 'Fritti e Carnevale', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
+      { id: 'frittelle-mele', title: 'Frittelle di mele', category: 'Fritti', page: 'Pag. 21', pageNum: 21, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Mele', 'Rum'], anecdote: '', placeholderSteps: true, ingredients: ['Mele a rondelle', '500 gr. farina', '1 bustina lievito', '3 uova', '1 cucchiaio fiori d’arancio', '75 gr. zucchero', '125 gr. burro', '1 bicchierino rum'], steps: ['Marinate le mele nel liquore, immergetele nella pastella soffiate e friggete.'] },
       { id: 'pasta-frolla', title: 'Pasta frolla', category: 'Lievitati e Basi', page: 'Pag. 22', pageNum: 22, icon: 'crostata', traits: ['forno', 'tradizione'], tags: ['Base', 'Crostate'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '200 gr. burro', '100 gr. zucchero', '1 tuorlo d’uovo', 'Sale'], steps: ['Amalgamate gli ingredienti rapidamente e lasciate riposare 1 ora circa.'] },
       { id: 'dolce-casalingo', title: 'Dolce casalingo', category: 'Torte e Crostate', page: 'Pag. 24', pageNum: 24, icon: 'torta', traits: ['forno', 'liquore', 'tradizione'], tags: ['Grande dose', 'Vermouth'], anecdote: '', placeholderSteps: true, ingredients: ['1200 gr. farina di frumento', '600 gr. farina bianca', '1200 gr. zucchero', '[? Sugna]', 'Bustine lievito Bertolini', '8 uova', 'Vermouth'], steps: ['Impastate tutti gli ingredienti secondo le dosi di casa e cuocete in forno.'] },
       { id: 'crostata-fragole', title: 'Crostata di fragole', category: 'Torte e Crostate', page: 'Pag. 25', pageNum: 25, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Fragole', 'Panna'], anecdote: '', placeholderSteps: true, ingredients: ['[? 300] gr. farina', '[? 200] gr. zucchero', 'Burro', 'Uova', 'Limone', 'Lievito Vanigliato Bertolini', '500 gr. fragole', 'Panna', 'Pistacchio'], steps: ['Cuocete la base circa 40 min a calore moderato, poi decorate con panna, fragole e pistacchio.'] },
@@ -881,17 +798,17 @@
       { id: 'torta-rose', title: 'Torta di rose', category: 'Lievitati e Basi', page: 'Pag. 35', pageNum: 35, icon: 'rotolo', traits: ['forno', 'tradizione'], tags: ['Ricotta', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. farina', '100 gr. zucchero', '300 gr. ricotta', 'Sale', '1 busta lievito', '60 gr. burro', '3 uova', '1 limone'], steps: ['Sfogliate con burro e limone, formate rotoli a rosa e cuocete in forno.'] },
       { id: 'torta-farcita-mele', title: 'Torta farcita di mele', category: 'Torte e Crostate', page: 'Pag. 37-38', pageNum: 37, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Cannella', 'Brandy'], anecdote: '', placeholderSteps: true, ingredients: ['250 gr. farina', '250 gr. zucchero', 'Burro', 'Uova', 'Mandorle tritate', 'Limone', 'Brandy', 'Cannella', 'Lievito', 'Mele'], steps: ['Unite tutti gli ingredienti e le mele, poi cuocete in forno a 180° per circa 1 ora.'] },
       { id: 'tiramisu', title: 'Tiramisù', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 39', pageNum: 39, icon: 'tiramisu', traits: ['liquore', 'tradizione'], tags: ['Mascarpone', 'Caffè'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['500 gr. mascarpone', '4 uova', '150 gr. di zucchero', 'Savoiardi', 'Caffè (caffettiera da 6 tazze) con 2 cucchiai di Marsala e 3 cucchiai di zucchero', 'Cacao'], steps: ['Montate tuorli e zucchero con il mascarpone.', 'Alternate savoiardi bagnati nel caffè zuccherato al Marsala alla crema, infine cacao amaro.'] },
-      { id: 'pignolate', title: 'Pignolate', category: 'Fritti e Carnevale', page: 'Pag. 40', pageNum: 40, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Appunti', 'Festa'], anecdote: '', placeholderSteps: true, ingredients: ['3 uova', '1 kg farina [?]', '100/200 gr. zucchero/olio'], steps: ['Appunti parziali presenti sul quaderno: completa la preparazione dalla foto originale.'] },
+      { id: 'pignolate', title: 'Pignolate', category: 'Dolci di Carnevale', page: 'Pag. 40', pageNum: 40, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Appunti', 'Festa'], anecdote: '', placeholderSteps: true, ingredients: ['3 uova', '1 kg farina [?]', '100/200 gr. zucchero/olio'], steps: ['Appunti parziali presenti sul quaderno: completa la preparazione dalla foto originale.'] },
       { id: 'baci-di-ricotta', title: 'Baci di ricotta', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 41', pageNum: 41, icon: 'biscotti', traits: ['liquore'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['100 gr. biscotti', '150 gr. ricotta', 'Cioccolato fondente', 'Zucchero', 'Mandorle', 'Brandy', 'Codette'], steps: ['Amalgamate gli ingredienti, formate delle palline e passatele nelle codette.'] },
       { id: 'torta-bianca', title: 'Torta bianca', category: 'Torte e Crostate', page: 'Pag. 45', pageNum: 45, icon: 'torta', traits: ['forno'], tags: ['Soffice', 'Vaniglia'], anecdote: '', placeholderSteps: true, ingredients: ['Burro', '200 gr. zucchero', 'Farina', '75 gr. fecola', '3 albumi', '1 bust. vaniglia', '2 cucchiaini lievito', '1 bicchiere latte'], steps: ['Amalgamate gli ingredienti e cuocete in forno a 180° per circa 40 minuti.'] },
-      { id: 'chiacchiere', title: 'Chiacchiere', category: 'Fritti e Carnevale', page: 'Pag. 60', pageNum: 60, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Carnevale', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['Farina', 'Lievito di birra', '4 uova', '100 gr. burro', '3 limoni grattugiati', '300 gr. zucchero', '1 bicchiere latte', 'Olio'], steps: ['Impastate tutti gli ingredienti, tagliate a ventaglietti e friggete.'] },
+      { id: 'chiacchiere', title: 'Chiacchiere', category: 'Dolci di Carnevale', page: 'Pag. 60', pageNum: 60, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Carnevale', 'Limone'], anecdote: '', placeholderSteps: true, ingredients: ['Farina', 'Lievito di birra', '4 uova', '100 gr. burro', '3 limoni grattugiati', '300 gr. zucchero', '1 bicchiere latte', 'Olio'], steps: ['Impastate tutti gli ingredienti, tagliate a ventaglietti e friggete.'] },
       { id: 'torta-a-sorpresa', title: 'Torta a sorpresa', category: 'Torte e Crostate', page: 'Pag. 61', pageNum: 61, icon: 'torta', traits: ['forno'], tags: ['Ricotta', 'Cioccolato'], anecdote: '', placeholderSteps: true, ingredients: ['200 gr. biscotti secchi', '200 gr. burro', '200 gr. ricotta', 'Panna fresca', '150 gr. cioccolato fondente', 'Latte', '3 tuorli', '50 gr. farina 00', '50 gr. zucchero', 'Albumi'], steps: ['Lavorate i biscotti con il burro e farcite con la crema di ricotta e cioccolato secondo appunti originali.'] },
       { id: 'torta-mele-golden', title: 'Torta di mele', category: 'Torte e Crostate', page: 'Pag. 62', pageNum: 62, icon: 'torta', traits: ['forno', 'frutta', 'liquore'], tags: ['Mele', 'Frutta secca'], anecdote: '', placeholderSteps: true, ingredients: ['1 kg mele golden', '200 gr. farina', '150 gr. zucchero', '100 gr. liquore', '80 gr. frutta secca', '2 uova', '1 bustina lievito', 'Limone'], steps: ['Unite gli ingredienti alle mele tagliate e cuocete in forno a 180° per ~60 min.'] },
-      { id: 'bombolotti-messinese', title: 'Bombolotti alla messinese', category: 'Fritti e Carnevale', page: 'Pag. 63-64', pageNum: 63, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Cacao', 'Cannella'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. riso', 'Latte', '2 cucchiai cacao', '2 uova', 'Zucchero', 'Cioccolato fondente', 'Pangrattato', 'Cannella', 'Olio'], steps: ['Cuocete il riso nel latte con cacao e cannella, farcite con cioccolato, panate e friggete.'] },
+      { id: 'bombolotti-messinese', title: 'Bombolotti alla messinese', category: 'Dolci di Carnevale', page: 'Pag. 63-64', pageNum: 63, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Cacao', 'Cannella'], anecdote: '', placeholderSteps: true, ingredients: ['500 gr. riso', 'Latte', '2 cucchiai cacao', '2 uova', 'Zucchero', 'Cioccolato fondente', 'Pangrattato', 'Cannella', 'Olio'], steps: ['Cuocete il riso nel latte con cacao e cannella, farcite con cioccolato, panate e friggete.'] },
       { id: 'ciambelline-rustiche', title: 'Ciambelline rustiche', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 64', pageNum: 64, icon: 'ciambella', traits: ['forno', 'senza_lattosio', 'tradizione'], tags: ['Vino rosso', 'Anice'], anecdote: '', placeholderSteps: true, ingredients: ['Farina integrale', 'Zucchero', 'Vino rosso', 'Olio di semi', 'Semi di anice'], steps: ['Impastate tutti gli ingredienti, formate le ciambelline e cuocete in forno a 200°.'] },
       { id: 'biscotti-arancia', title: 'Biscotti all’arancia', category: 'Biscotti e Piccola Pasticceria', page: 'Pag. 65', pageNum: 65, icon: 'biscotti', traits: ['forno', 'frutta'], tags: ['Arancia', 'Friabili'], anecdote: '', placeholderSteps: true, ingredients: ['120 gr. burro', '200 gr. farina', '100 gr. zucchero', '2 tuorli', '2 cucchiai succo d’arancia', 'Scorza di 2 arance'], steps: ['Impastate, formate i biscotti e cuocete in forno a 200° per ~15 minuti.'] },
       { id: 'crostate-marmellata', title: 'Crostate di marmellata', category: 'Torte e Crostate', page: 'Pag. 67', pageNum: 67, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Marmellata', 'Nutella'], anecdote: '', placeholderSteps: true, ingredients: ['125 gr. burro', 'Zucchero', '250 gr. farina', 'Vanillina', 'Sale', 'Marmellata o Nutella'], steps: ['Preparate la frolla, fate riposare, stendete con le strisce e cuocete a 200° per 25 min.'] },
-      { id: 'zeppole-riso', title: 'Zeppole di riso', category: 'Fritti e Carnevale', page: 'Pag. 68', pageNum: 68, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Zia Franca'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['Farina 00', 'Uova', '3 tuorli', 'Lievito', 'Latte'], steps: ['Amalgamate farina 00, uova, tuorli, lievito e latte, quindi friggete in olio caldo fino a doratura.'] },
+      { id: 'zeppole-riso', title: 'Zeppole di riso', category: 'Dolci di Carnevale', page: 'Pag. 68', pageNum: 68, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Riso', 'Zia Franca'], anecdote: 'Ricetta tramandata dalla zia Franca', placeholderSteps: true, ingredients: ['Farina 00', 'Uova', '3 tuorli', 'Lievito', 'Latte'], steps: ['Amalgamate farina 00, uova, tuorli, lievito e latte, quindi friggete in olio caldo fino a doratura.'] },
       { id: 'torta-ciambella-cioccolato', title: 'Torta ciambella al cioccolato', category: 'Torte e Crostate', page: 'Pag. 75', pageNum: 75, icon: 'ciambella', traits: ['forno', 'senza_lattosio'], tags: ['Cacao', 'Soffice'], anecdote: '', placeholderSteps: true, ingredients: ['300 gr. farina 00', '300 gr. zucchero', '3 uova intere', 'Lievito', 'Olio di semi', 'Latte', 'Cacao'], steps: ['Lavorate tutti gli ingredienti e cuocete in forno a 200° per 25 minuti.'] },
       { id: 'crema-pasticcera', title: 'Crema pasticcera', category: 'Lievitati e Basi', page: 'Pag. 76-77', pageNum: 76, icon: 'crema', traits: ['tradizione'], tags: ['Base', 'Bertolini'], anecdote: '', placeholderSteps: true, ingredients: ['1 litro (o 1,5 / 2 litri) di latte', 'Zucchero', 'Farina 00', 'Sale', 'Tuorli', 'Vanillina', 'Limone'], steps: ['Lavorate tuorli, zucchero e farina, unite il latte caldo aromatizzato al limone e cuocete mescolando.'] },
       { id: 'torta-paradiso', title: 'Torta Paradiso', category: 'Torte e Crostate', page: 'Pag. 79', pageNum: 79, icon: 'torta', traits: ['forno', 'tradizione'], tags: ['Soffice', 'Panna', 'Miele'], anecdote: '', placeholderSteps: true, ingredients: ['Uova', 'Zucchero', 'Farina', 'Burro', 'Tuorli', 'Albumi', 'Limone', 'Lievito', 'Farcitura: panna, miele, gelatina'], steps: ['Preparate la base soffice in forno e farcite con panna, miele e gelatina.'] },
@@ -904,21 +821,18 @@
       { id: 'torta-al-limone', title: 'Torta al limone', category: 'Torte e Crostate', page: 'Pag. 88', pageNum: 88, icon: 'crostata', traits: ['forno', 'frutta'], tags: ['Limone', 'Pasta Brisée'], anecdote: 'È l’ultima ricetta scritta sul quaderno originale, a pagina 88.', placeholderSteps: true, ingredients: ['200 gr. farina', 'Sale', '100 gr. burro', 'Acqua', 'Farcitura: 3 limoni', '150 gr. zucchero', 'Burro', 'Panna'], steps: ['Preparate la pasta brisée, farcite con crema al limone e completate la cottura in forno.'] }
     ];
 
-    /* =========================================================================
-       3. STATO & FIREBASE FIRESTORE
-       ========================================================================= */
     const state = {
       activeCategory: 'Tutte',
       searchQuery: '',
       sortBy: 'page',
+      viewMode: 'cards', // 'cards' | 'list-2' | 'list-3'
       activeTraits: new Set(),
       currentRecipeId: null,
       fontScale: 'sm',
       theme: 'light',
       driveLinks: {},
+      categories: {},
       anecdotes: {},
-      customTitles: {},
-      customCategories: {},
       customIngredients: {},
       customSteps: {},
       checkedIngredients: {},
@@ -932,14 +846,12 @@
       appId: 'i-dolci-di-rina'
     };
 
-    function getEffectiveRecipe(r) {
-      const title = state.customTitles[r.id] || r.title;
-      const category = state.customCategories[r.id] || r.category;
-      return { ...r, title, category };
+    function getEffectiveCategory(r) {
+      return state.categories[r.id] || r.category;
     }
 
     function getAllRecipes() {
-      return [...BASE_RECIPES, ...state.customRecipes].map(getEffectiveRecipe);
+      return [...BASE_RECIPES, ...state.customRecipes];
     }
 
     function detectSourceNameFromUrl(url) {
@@ -953,11 +865,6 @@
         if (host.includes('lacucinaitaliana')) return 'La Cucina Italiana';
         if (host.includes('misya')) return 'Misya';
         if (host.includes('tavolartegusto')) return 'Tavolartegusto';
-        if (host.includes('cookaround')) return 'Cookaround';
-        if (host.includes('ricettasprint')) return 'RicettaSprint';
-        if (host.includes('salepepe')) return 'Sale&Pepe';
-        if (host.includes('soniaperonaci')) return 'Sonia Peronaci';
-        if (host.includes('chiarapassion')) return 'Chiarapassion';
         const base = host.split('.').filter(p => p !== 'ricette' && p !== 'blog')[0] || host;
         return base.charAt(0).toUpperCase() + base.slice(1);
       } catch {
@@ -1018,11 +925,8 @@
               const data = d.data() || {};
               const id = d.id;
               if (data.driveUrl !== undefined) state.driveLinks[id] = data.driveUrl;
+              if (data.category !== undefined && data.category) state.categories[id] = data.category;
               if (data.anecdote !== undefined) state.anecdotes[id] = data.anecdote;
-              if (typeof data.title === 'string' && data.title.trim()) state.customTitles[id] = data.title.trim();
-              else if (data.title === null) delete state.customTitles[id];
-              if (typeof data.category === 'string' && CATEGORIES.includes(data.category)) state.customCategories[id] = data.category;
-              else if (data.category === null) delete state.customCategories[id];
               if (Array.isArray(data.ingredients)) state.customIngredients[id] = data.ingredients;
               else if (data.ingredients === null) delete state.customIngredients[id];
               if (Array.isArray(data.steps)) state.customSteps[id] = data.steps;
@@ -1092,66 +996,43 @@
       }
     }
 
-    /* =========================================================================
-       4. ESTRAZIONE RICETTA (DA SCREENSHOT & DA LINK WEB) CON GEMINI API
-       ========================================================================= */
     async function extractRecipeFromImage(base64Data, mimeType) {
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      const prompt = `Analizza questa immagine di una ricetta dolce (può essere uno screenshot, una foto di un libro o un quaderno scritto a mano in italiano).
-Estrai in modo fedele i dati nel formato JSON richiesto.
-- category deve essere una tra: "Torte e Crostate", "Fritti e Carnevale", "Biscotti e Piccola Pasticceria", "Creme e Dolci al Cucchiaio", "Lievitati e Basi".
-- source: nome del sito, app, canale, libro o autore visibile nell'immagine (es. "GialloZafferano", "Casa Pappagallo", ecc.), oppure stringa vuota se non presente.
-- tags: massimo 4 tag brevi in italiano.
-- ingredients: array di stringhe, un ingrediente per elemento con quantità.
-- steps: array di stringhe, un passaggio chiaro per elemento.
-- anecdote: eventuale nota, dedica o origine trovata nell'immagine (altrimenti stringa vuota).`;
-
-      const payload = {
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType: mimeType || "image/png",
-                  data: base64Data
-                }
-              }
-            ]
-          }
-        ],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              title: { type: "STRING" },
-              category: { type: "STRING" },
-              source: { type: "STRING" },
-              tags: { type: "ARRAY", items: { type: "STRING" } },
-              ingredients: { type: "ARRAY", items: { type: "STRING" } },
-              steps: { type: "ARRAY", items: { type: "STRING" } },
-              anecdote: { type: "STRING" }
-            },
-            required: ["title", "category", "ingredients", "steps"]
-          }
-        }
-      };
+      const prompt = `Analizza questa immagine di una ricetta dolce. Estrai i dati in JSON:
+- category deve essere una tra: "Torte e Crostate", "Fritti", "Dolci di Carnevale", "Biscotti e Piccola Pasticceria", "Creme e Dolci al Cucchiaio", "Lievitati e Basi".
+- source: nome del sito, libro o autore visibile, oppure stringa vuota.
+- tags: massimo 4 tag brevi.
+- ingredients: array di stringhe.
+- steps: array di stringhe.
+- anecdote: nota eventuale o stringa vuota.`;
 
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }, { inlineData: { mimeType: mimeType || "image/png", data: base64Data } }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                category: { type: "STRING" },
+                source: { type: "STRING" },
+                tags: { type: "ARRAY", items: { type: "STRING" } },
+                ingredients: { type: "ARRAY", items: { type: "STRING" } },
+                steps: { type: "ARRAY", items: { type: "STRING" } },
+                anecdote: { type: "STRING" }
+              },
+              required: ["title", "category", "ingredients", "steps"]
+            }
+          }
+        })
       });
-
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
-      const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) throw new Error("Risposta vuota dall'AI");
-      return JSON.parse(rawText);
+      return JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
     }
 
     async function extractRecipeFromUrl(url) {
@@ -1159,7 +1040,6 @@ Estrai in modo fedele i dati nel formato JSON richiesto.
       const res = await fetch(proxyUrl);
       if (!res.ok) throw new Error("Impossibile raggiungere il link");
       const htmlText = await res.text();
-
       const parser = new DOMParser();
       const docHtml = parser.parseFromString(htmlText, 'text/html');
       docHtml.querySelectorAll('script, style, nav, footer, noscript, svg').forEach(el => el.remove());
@@ -1167,54 +1047,45 @@ Estrai in modo fedele i dati nel formato JSON richiesto.
 
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const prompt = `Dal testo della pagina "${url}", estrai la ricetta dolce in JSON:
+- category deve essere una tra: "Torte e Crostate", "Fritti", "Dolci di Carnevale", "Biscotti e Piccola Pasticceria", "Creme e Dolci al Cucchiaio", "Lievitati e Basi".
+- source: nome del sito o blog.
+- tags: massimo 4 tag brevi.
+- ingredients: array di stringhe.
+- steps: array di stringhe.
+- anecdote: nota breve o stringa vuota.
 
-      const prompt = `Dal seguente testo estratto dalla pagina web "${url}", estrai la ricetta dolce nel formato JSON richiesto.
-- category deve essere una tra: "Torte e Crostate", "Fritti e Carnevale", "Biscotti e Piccola Pasticceria", "Creme e Dolci al Cucchiaio", "Lievitati e Basi".
-- source: nome del sito o blog di cucina (es. "GialloZafferano", "Casa Pappagallo", "Fatto in casa da Benedetta").
-- tags: massimo 4 tag brevi in italiano.
-- ingredients: array di stringhe, un ingrediente per elemento con quantità.
-- steps: array di stringhe, un passaggio chiaro per elemento.
-- anecdote: eventuale nota breve o presentazione del dolce.
-
-TESTO PAGINA:
+TESTO:
 ${cleanText}`;
-
-      const payload = {
-        contents: [{ role: "user", parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          responseSchema: {
-            type: "OBJECT",
-            properties: {
-              title: { type: "STRING" },
-              category: { type: "STRING" },
-              source: { type: "STRING" },
-              tags: { type: "ARRAY", items: { type: "STRING" } },
-              ingredients: { type: "ARRAY", items: { type: "STRING" } },
-              steps: { type: "ARRAY", items: { type: "STRING" } },
-              anecdote: { type: "STRING" }
-            },
-            required: ["title", "category", "ingredients", "steps"]
-          }
-        }
-      };
 
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({
+          contents: [{ role: "user", parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            responseSchema: {
+              type: "OBJECT",
+              properties: {
+                title: { type: "STRING" },
+                category: { type: "STRING" },
+                source: { type: "STRING" },
+                tags: { type: "ARRAY", items: { type: "STRING" } },
+                ingredients: { type: "ARRAY", items: { type: "STRING" } },
+                steps: { type: "ARRAY", items: { type: "STRING" } },
+                anecdote: { type: "STRING" }
+              },
+              required: ["title", "category", "ingredients", "steps"]
+            }
+          }
+        })
       });
-
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const result = await response.json();
-      const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!rawText) throw new Error("Risposta vuota dall'AI");
-      return JSON.parse(rawText);
+      return JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || '{}');
     }
 
-    /* =========================================================================
-       5. TEMA, SCALA TESTO, DRAWER, VISTE
-       ========================================================================= */
     function applyTheme(theme) {
       state.theme = theme;
       const html = document.documentElement;
@@ -1241,6 +1112,16 @@ ${cleanText}`;
         btn.classList.toggle('bg-terracotta', active);
         btn.classList.toggle('text-white', active);
         btn.classList.toggle('border-terracotta', active);
+        btn.classList.toggle('text-ink', !active);
+        btn.classList.toggle('dark:text-dark-ink', !active);
+      });
+    }
+
+    function updateViewModeButtons() {
+      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+        const active = btn.dataset.viewMode === state.viewMode;
+        btn.classList.toggle('bg-terracotta', active);
+        btn.classList.toggle('text-white', active);
         btn.classList.toggle('text-ink', !active);
         btn.classList.toggle('dark:text-dark-ink', !active);
       });
@@ -1311,13 +1192,9 @@ ${cleanText}`;
         const active = state.selectedNewIcon === item.id;
         return `
           <button type="button" data-icon="${item.id}" class="icon-pick-btn p-2 rounded-sm border text-center transition-colors ${
-            active
-              ? 'border-terracotta bg-terracotta/15'
-              : 'border-line dark:border-dark-line bg-panna dark:bg-dark-bg hover:border-ocra'
+            active ? 'border-terracotta bg-terracotta/15' : 'border-line dark:border-dark-line bg-panna dark:bg-dark-bg hover:border-ocra'
           }">
-            <div class="w-full h-12 flex items-center justify-center">
-              ${getIllustrationSVG(item.id, false)}
-            </div>
+            <div class="w-full h-12 flex items-center justify-center">${getIllustrationSVG(item.id, false)}</div>
             <div class="text-[10px] uppercase tracking-wider mt-1 text-ink dark:text-dark-ink">${item.label}</div>
           </button>
         `;
@@ -1331,24 +1208,14 @@ ${cleanText}`;
       });
     }
 
-    /* =========================================================================
-       6. RENDER NAVIGAZIONE, FILTRI, GRIGLIA & DETTAGLIO
-       ========================================================================= */
     function renderNavigation() {
       const nav = document.getElementById('top-categories-nav');
       nav.innerHTML = CATEGORIES.map(cat => {
         const active = state.activeCategory === cat;
         return `
-          <button
-            type="button"
-            data-cat="${cat}"
-            class="cat-nav-btn whitespace-nowrap px-3 py-1.5 text-xs uppercase tracking-widest font-medium border-b-2 transition-colors ${
-              active
-                ? 'border-terracotta text-terracotta font-semibold'
-                : 'border-transparent text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink'
-            }">
-            ${cat}
-          </button>
+          <button type="button" data-cat="${cat}" class="cat-nav-btn whitespace-nowrap px-3 py-1.5 text-xs uppercase tracking-widest font-medium border-b-2 transition-colors ${
+            active ? 'border-terracotta text-terracotta font-semibold' : 'border-transparent text-muted dark:text-dark-muted hover:text-ink dark:hover:text-dark-ink'
+          }">${cat}</button>
         `;
       }).join('');
 
@@ -1369,16 +1236,9 @@ ${cleanText}`;
       list.innerHTML = CATEGORIES.map(cat => {
         const active = state.activeCategory === cat;
         return `
-          <button
-            type="button"
-            data-cat="${cat}"
-            class="mobile-cat-btn w-full text-left px-3 py-3 rounded-sm text-base transition-colors ${
-              active
-                ? 'bg-terracotta/15 text-terracotta font-semibold'
-                : 'text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-card'
-            }">
-            ${cat}
-          </button>
+          <button type="button" data-cat="${cat}" class="mobile-cat-btn w-full text-left px-3 py-3 rounded-sm text-base transition-colors ${
+            active ? 'bg-terracotta/15 text-terracotta font-semibold' : 'text-ink dark:text-dark-ink hover:bg-paper dark:hover:bg-dark-card'
+          }">${cat}</button>
         `;
       }).join('');
 
@@ -1425,17 +1285,11 @@ ${cleanText}`;
         return `
           <button type="button" data-trait="${t.id}" class="trait-btn flex flex-col items-center gap-1.5 group focus:outline-none">
             <div class="w-12 h-12 rounded-full border-[1.8px] flex items-center justify-center transition-colors ${
-              active
-                ? 'border-terracotta bg-terracotta/15 text-terracotta'
-                : 'border-ink dark:border-dark-ink text-ink dark:text-dark-ink group-hover:border-terracotta'
+              active ? 'border-terracotta bg-terracotta/15 text-terracotta' : 'border-ink dark:border-dark-ink text-ink dark:text-dark-ink group-hover:border-terracotta'
             }">
-              <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                ${t.icon}
-              </svg>
+              <svg viewBox="0 0 24 24" class="w-6 h-6 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${t.icon}</svg>
             </div>
-            <span class="text-[11px] leading-tight text-ink dark:text-dark-ink ${active ? 'font-semibold text-terracotta' : ''}">
-              ${t.label}
-            </span>
+            <span class="text-[11px] leading-tight text-ink dark:text-dark-ink ${active ? 'font-semibold text-terracotta' : ''}">${t.label}</span>
           </button>
         `;
       }).join('');
@@ -1454,7 +1308,8 @@ ${cleanText}`;
     function getFilteredRecipes() {
       const q = state.searchQuery.trim().toLowerCase();
       const list = getAllRecipes().filter(r => {
-        if (state.activeCategory !== 'Tutte' && r.category !== state.activeCategory) return false;
+        const effCat = getEffectiveCategory(r);
+        if (state.activeCategory !== 'Tutte' && effCat !== state.activeCategory) return false;
         if (state.activeTraits.size > 0) {
           const traits = r.traits || [];
           for (const tr of state.activeTraits) {
@@ -1464,14 +1319,9 @@ ${cleanText}`;
         if (q) {
           const customIng = state.customIngredients[r.id] || r.ingredients || [];
           const hay = [
-            r.title,
-            r.category,
-            r.page || '',
-            r.source || '',
-            (r.tags || []).join(' '),
-            customIng.join(' '),
-            r.anecdote || '',
-            state.anecdotes[r.id] || ''
+            r.title, effCat, r.page || '', r.source || '',
+            (r.tags || []).join(' '), customIng.join(' '),
+            r.anecdote || '', state.anecdotes[r.id] || ''
           ].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1490,58 +1340,75 @@ ${cleanText}`;
         state.activeCategory === 'Tutte' ? 'Tutte le ricette' : state.activeCategory;
 
       const grid = document.getElementById('recipes-grid');
+      const bulletList = document.getElementById('recipes-bullet-list');
       const empty = document.getElementById('empty-state');
+
+      updateViewModeButtons();
 
       if (list.length === 0) {
         grid.innerHTML = '';
+        bulletList.innerHTML = '';
+        grid.classList.add('hidden');
+        bulletList.classList.add('hidden');
         empty.classList.remove('hidden');
         return;
       }
       empty.classList.add('hidden');
 
-      grid.innerHTML = list.map(r => `
-        <article data-id="${r.id}" class="recipe-card cursor-pointer bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm flex flex-col justify-between p-4 hover:shadow-md hover:border-terracotta transition-all group">
-          <div>
-            <div class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line/80 rounded-sm flex items-center justify-center p-4 mb-4">
-              ${getIllustrationSVG(r.icon, false)}
-            </div>
-            <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">
-                ${r.category}
-              </span>
-              <span class="text-[11px] text-muted dark:text-dark-muted truncate max-w-[45%]">${r.source ? r.source : (r.page || 'Aggiunta di famiglia')}</span>
-            </div>
-            <h3 class="font-serif text-ink dark:text-dark-ink scalable-title group-hover:text-terracotta transition-colors">
-              ${r.title}
-            </h3>
-            <div class="flex flex-wrap gap-1.5 mt-2.5 mb-4">
-              ${r.source ? `
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 border border-ocra/70 text-ink dark:text-dark-ink rounded-sm font-medium">
-                  Fonte: ${r.source}
-                </span>
-              ` : ''}
-              ${(r.tags || []).slice(0, 3).map(tag => `
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
-                  ${tag}
-                </span>
-              `).join('')}
-              ${(r.placeholderSteps && !state.customSteps[r.id]) ? `
-                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 border border-ocra/60 text-ink dark:text-dark-ink rounded-sm font-medium">
-                  Prep. segnaposto
-                </span>
-              ` : ''}
-            </div>
-          </div>
-          <div class="pt-3 border-t border-ocra/60 flex items-center justify-between text-xs uppercase tracking-[0.14em] font-semibold text-ink dark:text-dark-ink group-hover:text-terracotta transition-colors">
-            <span>Vai alla ricetta</span>
-            <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
-          </div>
-        </article>
-      `).join('');
+      if (state.viewMode === 'cards') {
+        bulletList.classList.add('hidden');
+        grid.classList.remove('hidden');
+        grid.innerHTML = list.map(r => {
+          const effCat = getEffectiveCategory(r);
+          return `
+            <article data-id="${r.id}" class="recipe-card cursor-pointer bg-paper dark:bg-dark-card border border-ink dark:border-dark-line rounded-sm flex flex-col justify-between p-4 hover:shadow-md hover:border-terracotta transition-all group">
+              <div>
+                <div class="w-full aspect-[4/3] bg-panna dark:bg-dark-bg border border-line dark:border-dark-line/80 rounded-sm flex items-center justify-center p-4 mb-4">
+                  ${getIllustrationSVG(r.icon, false)}
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta">${effCat}</span>
+                  <span class="text-[11px] text-muted dark:text-dark-muted truncate max-w-[45%]">${r.source ? r.source : (r.page || 'Aggiunta di famiglia')}</span>
+                </div>
+                <h3 class="font-serif text-ink dark:text-dark-ink scalable-title group-hover:text-terracotta transition-colors">${r.title}</h3>
+                <div class="flex flex-wrap gap-1.5 mt-2.5 mb-4">
+                  ${r.source ? `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-ocra/20 border border-ocra/70 text-ink dark:text-dark-ink rounded-sm font-medium">Fonte: ${r.source}</span>` : ''}
+                  ${(r.tags || []).slice(0, 3).map(tag => `<span class="text-[10px] uppercase tracking-wider px-2 py-0.5 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">${tag}</span>`).join('')}
+                </div>
+              </div>
+              <div class="pt-3 border-t border-ocra/60 flex items-center justify-between text-xs uppercase tracking-[0.14em] font-semibold text-ink dark:text-dark-ink group-hover:text-terracotta transition-colors">
+                <span>Vai alla ricetta</span>
+                <span class="transition-transform group-hover:translate-x-1">&rarr;</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+        grid.querySelectorAll('.recipe-card').forEach(card => card.addEventListener('click', () => openRecipe(card.dataset.id)));
+      } else {
+        grid.classList.add('hidden');
+        bulletList.classList.remove('hidden');
+        const colsClass = state.viewMode === 'list-3'
+          ? 'columns-1 sm:columns-2 xl:columns-3 gap-8 space-y-2.5'
+          : 'columns-1 md:columns-2 gap-10 space-y-2.5';
 
-      grid.querySelectorAll('.recipe-card').forEach(card => {
-        card.addEventListener('click', () => openRecipe(card.dataset.id));
-      });
+        bulletList.innerHTML = `
+          <ul class="list-disc pl-5 marker:text-terracotta ${colsClass}">
+            ${list.map(r => {
+              const effCat = getEffectiveCategory(r);
+              const meta = r.source ? `Fonte: ${r.source}` : (r.page || '');
+              return `
+                <li data-id="${r.id}" class="bullet-recipe-item break-inside-avoid py-1.5 cursor-pointer group">
+                  <span class="font-serif text-xl sm:text-2xl text-ink dark:text-dark-ink group-hover:text-terracotta underline-offset-4 group-hover:underline">${r.title}</span>
+                  <span class="block text-xs text-muted dark:text-dark-muted">
+                    ${effCat}${meta ? ` &bull; ${meta}` : ''}
+                  </span>
+                </li>
+              `;
+            }).join('')}
+          </ul>
+        `;
+        bulletList.querySelectorAll('.bullet-recipe-item').forEach(li => li.addEventListener('click', () => openRecipe(li.dataset.id)));
+      }
     }
 
     function renderIngredientsList(id, ingredients) {
@@ -1552,9 +1419,7 @@ ${cleanText}`;
         return `
           <li class="flex items-start gap-3.5 py-2 border-b border-line/70 dark:border-dark-line/50">
             <input type="checkbox" data-idx="${idx}" ${isChecked ? 'checked' : ''} class="rina-checkbox ing-cb mt-1" />
-            <span class="scalable-body ${isChecked ? 'line-through text-muted dark:text-dark-muted' : 'text-ink dark:text-dark-ink'}">
-              ${ing}
-            </span>
+            <span class="scalable-body ${isChecked ? 'line-through text-muted dark:text-dark-muted' : 'text-ink dark:text-dark-ink'}">${ing}</span>
           </li>
         `;
       }).join('');
@@ -1574,9 +1439,7 @@ ${cleanText}`;
       document.getElementById('detail-steps').innerHTML = steps.map((step, i) => `
         <div class="flex items-start gap-4 sm:gap-6">
           <div class="step-ribbon mt-1">${i + 1}</div>
-          <div class="border-l-2 border-ink/60 dark:border-dark-ink/40 pl-5 sm:pl-6 py-0.5 text-ink dark:text-dark-ink scalable-step flex-1">
-            ${step}
-          </div>
+          <div class="border-l-2 border-ink/60 dark:border-dark-ink/40 pl-5 sm:pl-6 py-0.5 text-ink dark:text-dark-ink scalable-step flex-1">${step}</div>
         </div>
       `).join('');
     }
@@ -1591,20 +1454,18 @@ ${cleanText}`;
       document.getElementById('detail-view').classList.remove('hidden');
       document.getElementById('delete-custom-recipe-btn').classList.toggle('hidden', !r.isCustom);
 
+      const effCat = getEffectiveCategory(r);
       document.getElementById('detail-illustration').innerHTML = getIllustrationSVG(r.icon, true);
-      document.getElementById('detail-category').textContent = r.category;
+      document.getElementById('detail-category').textContent = effCat;
       document.getElementById('detail-page').textContent = r.isCustom
         ? (r.source ? `Aggiunta da ${r.source}` : 'Aggiunta di famiglia')
         : `Pagina del ricettario originale: ${r.page}`;
       document.getElementById('detail-title').textContent = r.title;
 
-      if (!silent) {
-        document.getElementById('meta-title-input').value = r.title;
-        document.getElementById('meta-category-select').value = CATEGORIES.includes(r.category) ? r.category : 'Torte e Crostate';
-        document.getElementById('meta-edit-panel').classList.add('hidden');
-      }
+      // Popola selettore modifica categoria
+      const catSelect = document.getElementById('detail-category-select');
+      catSelect.innerHTML = EDITABLE_CATEGORIES.map(c => `<option value="${c}" ${c === effCat ? 'selected' : ''}>${c}</option>`).join('');
 
-      // Badge Provenienza
       const sourceBadge = document.getElementById('detail-source-badge');
       const sourceText = document.getElementById('detail-source-text');
       if (r.source) {
@@ -1615,9 +1476,7 @@ ${cleanText}`;
       }
 
       document.getElementById('detail-tags').innerHTML = (r.tags || []).map(tag => `
-        <span class="text-xs uppercase tracking-wider px-2.5 py-1 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">
-          ${tag}
-        </span>
+        <span class="text-xs uppercase tracking-wider px-2.5 py-1 bg-panna dark:bg-dark-bg border border-line dark:border-dark-line text-muted dark:text-dark-muted rounded-sm">${tag}</span>
       `).join('');
 
       const savedUrl = state.driveLinks[id] ?? (r.driveUrl || '');
@@ -1630,9 +1489,7 @@ ${cleanText}`;
         driveLabel.textContent = r.source ? `Apri su ${r.source}` : 'Apri link ricetta originale';
       } else {
         linkHeading.textContent = 'Pagina del ricettario originale';
-        driveLabel.textContent = savedUrl
-          ? 'Apri la ricetta originale (Drive)'
-          : 'Pagina del ricettario originale (Drive) — link da collegare';
+        driveLabel.textContent = savedUrl ? 'Apri la ricetta originale (Drive)' : 'Pagina del ricettario originale (Drive) — link da collegare';
       }
       if (!silent) {
         document.getElementById('drive-url-input').value = savedUrl;
@@ -1666,9 +1523,6 @@ ${cleanText}`;
       if (!silent) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* =========================================================================
-       7. INIZIALIZZAZIONE & EVENT LISTENER
-       ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
       applyTheme(state.theme);
       applyFontScale(state.fontScale);
@@ -1679,16 +1533,38 @@ ${cleanText}`;
       renderGrid();
       initFirebase();
 
+      // View mode (Card / Elenco 2 col / Elenco 3 col)
+      document.querySelectorAll('.view-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.viewMode = btn.dataset.viewMode;
+          renderGrid();
+        });
+      });
+
+      // Salva categoria ricetta
+      document.getElementById('save-category-btn').addEventListener('click', async () => {
+        const id = state.currentRecipeId;
+        if (!id) return;
+        const newCat = document.getElementById('detail-category-select').value;
+        state.categories[id] = newCat;
+        const customObj = state.customRecipes.find(r => r.id === id);
+        if (customObj) {
+          customObj.category = newCat;
+          await saveCustomRecipeToCloud(customObj);
+        } else {
+          await saveRecipeOverride(id, { category: newCat });
+        }
+        document.getElementById('detail-category').textContent = newCat;
+        renderGrid();
+        showToast(`Categoria aggiornata: ${newCat}`);
+      });
+
       document.querySelectorAll('.scale-btn').forEach(btn => {
         btn.addEventListener('click', () => applyFontScale(btn.dataset.scale));
       });
 
-      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
-      document.getElementById('mobile-theme-toggle-btn').addEventListener('click', () => {
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
-      });
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
+      document.getElementById('mobile-theme-toggle-btn').addEventListener('click', () => applyTheme(state.theme === 'dark' ? 'light' : 'dark'));
 
       document.getElementById('mobile-menu-open-btn').addEventListener('click', openMobileDrawer);
       document.getElementById('mobile-menu-close-btn').addEventListener('click', closeMobileDrawer);
@@ -1711,7 +1587,6 @@ ${cleanText}`;
       document.getElementById('tab-screenshot-btn').addEventListener('click', () => switchNewRecipeTab('screenshot'));
       document.getElementById('tab-link-btn').addEventListener('click', () => switchNewRecipeTab('link'));
 
-      // Upload Screenshot / Foto & Estrazione AI
       const fileInput = document.getElementById('screenshot-file-input');
       const dropzone = document.getElementById('dropzone-area');
       const previewWrap = document.getElementById('screenshot-preview-wrap');
@@ -1736,50 +1611,33 @@ ${cleanText}`;
       dropzone.addEventListener('click', () => fileInput.click());
       document.getElementById('change-screenshot-btn').addEventListener('click', () => fileInput.click());
       fileInput.addEventListener('change', (e) => handleSelectedFile(e.target.files[0]));
-      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); });
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        handleSelectedFile(e.dataTransfer.files[0]);
-      });
+      dropzone.addEventListener('dragover', (e) => e.preventDefault());
+      dropzone.addEventListener('drop', (e) => { e.preventDefault(); handleSelectedFile(e.dataTransfer.files[0]); });
 
       document.getElementById('extract-ai-btn').addEventListener('click', async () => {
         if (!state.uploadedImageBase64) return;
         const btn = document.getElementById('extract-ai-btn');
         const spinner = document.getElementById('extract-ai-spinner');
         const label = document.getElementById('extract-ai-label');
-
         btn.disabled = true;
         spinner.classList.remove('hidden');
         label.textContent = 'Lettura in corso...';
         aiStatus.classList.remove('hidden');
         aiStatus.textContent = 'Sto leggendo la ricetta dallo screenshot...';
-
         try {
           const extracted = await extractRecipeFromImage(state.uploadedImageBase64, state.uploadedImageMime);
           if (extracted.title) document.getElementById('new-title').value = extracted.title;
-          if (extracted.category && CATEGORIES.includes(extracted.category)) {
-            document.getElementById('new-category').value = extracted.category;
-          }
-          if (extracted.source) {
-            document.getElementById('new-source').value = extracted.source;
-          }
-          if (Array.isArray(extracted.tags)) {
-            document.getElementById('new-tags').value = extracted.tags.join(', ');
-          }
-          if (Array.isArray(extracted.ingredients)) {
-            document.getElementById('new-ingredients').value = extracted.ingredients.join('\n');
-          }
-          if (Array.isArray(extracted.steps)) {
-            document.getElementById('new-steps').value = extracted.steps.join('\n');
-          }
-          if (extracted.anecdote) {
-            document.getElementById('new-anecdote').value = extracted.anecdote;
-          }
-          aiStatus.textContent = 'Ricetta estratta! Controlla i campi (inclusa la provenienza) e poi premi “Salva nel ricettario”.';
+          if (extracted.category && EDITABLE_CATEGORIES.includes(extracted.category)) document.getElementById('new-category').value = extracted.category;
+          if (extracted.source) document.getElementById('new-source').value = extracted.source;
+          if (Array.isArray(extracted.tags)) document.getElementById('new-tags').value = extracted.tags.join(', ');
+          if (Array.isArray(extracted.ingredients)) document.getElementById('new-ingredients').value = extracted.ingredients.join('\n');
+          if (Array.isArray(extracted.steps)) document.getElementById('new-steps').value = extracted.steps.join('\n');
+          if (extracted.anecdote) document.getElementById('new-anecdote').value = extracted.anecdote;
+          aiStatus.textContent = 'Ricetta estratta! Controlla i campi e poi premi “Salva nel ricettario”.';
           showToast('Ricetta estratta dallo screenshot');
         } catch (err) {
           console.warn('AI extraction error:', err);
-          aiStatus.textContent = 'Non sono riuscito a leggere la foto in automatico. Puoi comunque compilare i campi qui sotto.';
+          aiStatus.textContent = 'Non sono riuscito a leggere la foto in automatico. Puoi compilare i campi qui sotto.';
         } finally {
           btn.disabled = false;
           spinner.classList.add('hidden');
@@ -1787,12 +1645,10 @@ ${cleanText}`;
         }
       });
 
-      // Estrazione da Link Web
       document.getElementById('extract-link-btn').addEventListener('click', async () => {
         const url = document.getElementById('recipe-web-url-input').value.trim();
         const linkStatus = document.getElementById('link-status-msg');
         if (!url) return;
-
         document.getElementById('new-drive').value = url;
         const guessedSource = detectSourceNameFromUrl(url);
         if (guessedSource) document.getElementById('new-source').value = guessedSource;
@@ -1800,39 +1656,25 @@ ${cleanText}`;
         const btn = document.getElementById('extract-link-btn');
         const spinner = document.getElementById('extract-link-spinner');
         const label = document.getElementById('extract-link-label');
-
         btn.disabled = true;
         spinner.classList.remove('hidden');
         label.textContent = 'Lettura...';
         linkStatus.classList.remove('hidden');
         linkStatus.textContent = `Sto leggendo la ricetta da ${guessedSource || 'questo sito'}...`;
-
         try {
           const extracted = await extractRecipeFromUrl(url);
           if (extracted.title) document.getElementById('new-title').value = extracted.title;
-          if (extracted.category && CATEGORIES.includes(extracted.category)) {
-            document.getElementById('new-category').value = extracted.category;
-          }
-          if (extracted.source) {
-            document.getElementById('new-source').value = extracted.source;
-          }
-          if (Array.isArray(extracted.tags)) {
-            document.getElementById('new-tags').value = extracted.tags.join(', ');
-          }
-          if (Array.isArray(extracted.ingredients)) {
-            document.getElementById('new-ingredients').value = extracted.ingredients.join('\n');
-          }
-          if (Array.isArray(extracted.steps)) {
-            document.getElementById('new-steps').value = extracted.steps.join('\n');
-          }
-          if (extracted.anecdote) {
-            document.getElementById('new-anecdote').value = extracted.anecdote;
-          }
-          linkStatus.textContent = 'Ricetta estratta dal link! Controlla i campi qui sotto e poi premi “Salva nel ricettario”.';
+          if (extracted.category && EDITABLE_CATEGORIES.includes(extracted.category)) document.getElementById('new-category').value = extracted.category;
+          if (extracted.source) document.getElementById('new-source').value = extracted.source;
+          if (Array.isArray(extracted.tags)) document.getElementById('new-tags').value = extracted.tags.join(', ');
+          if (Array.isArray(extracted.ingredients)) document.getElementById('new-ingredients').value = extracted.ingredients.join('\n');
+          if (Array.isArray(extracted.steps)) document.getElementById('new-steps').value = extracted.steps.join('\n');
+          if (extracted.anecdote) document.getElementById('new-anecdote').value = extracted.anecdote;
+          linkStatus.textContent = 'Ricetta estratta dal link! Controlla i campi e poi premi “Salva nel ricettario”.';
           showToast('Ricetta estratta dal link');
         } catch (err) {
           console.warn('Link extraction error:', err);
-          linkStatus.textContent = `Il sito non ha permesso la lettura automatica. Ho comunque salvato il link e la provenienza (${guessedSource || 'sito web'}): puoi incollare ingredienti e preparazione qui sotto.`;
+          linkStatus.textContent = `Lettura automatica non riuscita. Link e provenienza (${guessedSource || 'sito web'}) salvati nel form.`;
         } finally {
           btn.disabled = false;
           spinner.classList.add('hidden');
@@ -1840,37 +1682,25 @@ ${cleanText}`;
         }
       });
 
-      // Salvataggio Nuova Ricetta
       document.getElementById('new-recipe-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const title = document.getElementById('new-title').value.trim();
         const category = document.getElementById('new-category').value;
         const source = document.getElementById('new-source').value.trim();
         const driveUrl = document.getElementById('new-drive').value.trim();
-        const tags = document.getElementById('new-tags').value
-          .split(',')
-          .map(t => t.trim())
-          .filter(Boolean);
-        const ingredients = document.getElementById('new-ingredients').value
-          .split('\n')
-          .map(l => l.trim())
-          .filter(Boolean);
-        const steps = document.getElementById('new-steps').value
-          .split('\n')
-          .map(l => l.trim())
-          .filter(Boolean);
+        const tags = document.getElementById('new-tags').value.split(',').map(t => t.trim()).filter(Boolean);
+        const ingredients = document.getElementById('new-ingredients').value.split('\n').map(l => l.trim()).filter(Boolean);
+        const steps = document.getElementById('new-steps').value.split('\n').map(l => l.trim()).filter(Boolean);
         const anecdote = document.getElementById('new-anecdote').value.trim();
-
         if (!title || ingredients.length === 0 || steps.length === 0) return;
 
         const finalSource = source || detectSourceNameFromUrl(driveUrl) || '';
-
         const newRecipe = {
           id: 'custom-' + Date.now(),
           title,
           category,
           source: finalSource,
-          page: finalSource ? finalSource : 'Aggiunta di famiglia',
+          page: finalSource || 'Aggiunta di famiglia',
           pageNum: 100 + state.customRecipes.length,
           icon: state.selectedNewIcon || 'torta',
           traits: ['tradizione'],
@@ -1884,7 +1714,6 @@ ${cleanText}`;
 
         state.customRecipes.push(newRecipe);
         await saveCustomRecipeToCloud(newRecipe);
-
         e.target.reset();
         document.getElementById('recipe-web-url-input').value = '';
         state.uploadedImageBase64 = null;
@@ -1892,13 +1721,11 @@ ${cleanText}`;
         previewWrap.classList.add('hidden');
         aiStatus.classList.add('hidden');
         document.getElementById('link-status-msg').classList.add('hidden');
-
         renderGrid();
         openRecipe(newRecipe.id);
         showToast(state.firebaseReady ? 'Ricetta salvata e sincronizzata!' : 'Ricetta salvata in locale');
       });
 
-      // Ricerca
       const searchInput = document.getElementById('search-input');
       const clearBtn = document.getElementById('clear-search-btn');
       searchInput.addEventListener('input', e => {
@@ -1913,15 +1740,10 @@ ${cleanText}`;
         renderGrid();
       });
 
-      // Ordinamento
       document.querySelectorAll('input[name="sort"]').forEach(radio => {
-        radio.addEventListener('change', e => {
-          state.sortBy = e.target.value;
-          renderGrid();
-        });
+        radio.addEventListener('change', e => { state.sortBy = e.target.value; renderGrid(); });
       });
 
-      // Azzera filtri
       document.getElementById('reset-filters-btn').addEventListener('click', () => {
         state.activeCategory = 'Tutte';
         state.activeTraits.clear();
@@ -1937,69 +1759,12 @@ ${cleanText}`;
         renderGrid();
       });
 
-      // Torna al ricettario & Stampa
       document.getElementById('back-to-catalog-btn').addEventListener('click', showCatalogView);
       document.getElementById('print-recipe-btn').addEventListener('click', () => window.print());
 
-      // Edit Titolo & Categoria
-      document.getElementById('toggle-meta-edit-btn').addEventListener('click', () => {
-        const panel = document.getElementById('meta-edit-panel');
-        const r = getAllRecipes().find(x => x.id === state.currentRecipeId);
-        if (r && panel.classList.contains('hidden')) {
-          document.getElementById('meta-title-input').value = r.title;
-          document.getElementById('meta-category-select').value = CATEGORIES.includes(r.category) ? r.category : 'Torte e Crostate';
-        }
-        panel.classList.toggle('hidden');
-      });
-      document.getElementById('cancel-meta-btn').addEventListener('click', () => {
-        document.getElementById('meta-edit-panel').classList.add('hidden');
-      });
-      document.getElementById('save-meta-btn').addEventListener('click', async () => {
-        const id = state.currentRecipeId;
-        if (!id) return;
-        const newTitle = document.getElementById('meta-title-input').value.trim();
-        const newCategory = document.getElementById('meta-category-select').value;
-        if (!newTitle || !CATEGORIES.includes(newCategory)) return;
-
-        const baseOrCustom = [...BASE_RECIPES, ...state.customRecipes].find(x => x.id === id);
-        if (baseOrCustom?.isCustom) {
-          baseOrCustom.title = newTitle;
-          baseOrCustom.category = newCategory;
-          await saveCustomRecipeToCloud(baseOrCustom);
-        } else {
-          state.customTitles[id] = newTitle;
-          state.customCategories[id] = newCategory;
-          await saveRecipeOverride(id, { title: newTitle, category: newCategory });
-        }
-
-        document.getElementById('meta-edit-panel').classList.add('hidden');
-        renderGrid();
-        openRecipe(id, true);
-        showToast(state.firebaseReady ? 'Titolo e categoria sincronizzati' : 'Titolo e categoria aggiornati');
-      });
-      document.getElementById('reset-meta-btn').addEventListener('click', async () => {
-        const id = state.currentRecipeId;
-        const base = BASE_RECIPES.find(x => x.id === id);
-        if (!id || !base) return;
-        delete state.customTitles[id];
-        delete state.customCategories[id];
-        document.getElementById('meta-edit-panel').classList.add('hidden');
-        await saveRecipeOverride(id, { title: null, category: null });
-        renderGrid();
-        openRecipe(id, true);
-        showToast('Titolo e categoria originali ripristinati');
-      });
-
-      // Eliminazione ricetta personalizzata
       const deleteModal = document.getElementById('confirm-delete-modal');
-      document.getElementById('delete-custom-recipe-btn').addEventListener('click', () => {
-        deleteModal.classList.remove('hidden');
-        deleteModal.classList.add('flex');
-      });
-      document.getElementById('cancel-delete-btn').addEventListener('click', () => {
-        deleteModal.classList.add('hidden');
-        deleteModal.classList.remove('flex');
-      });
+      document.getElementById('delete-custom-recipe-btn').addEventListener('click', () => { deleteModal.classList.remove('hidden'); deleteModal.classList.add('flex'); });
+      document.getElementById('cancel-delete-btn').addEventListener('click', () => { deleteModal.classList.add('hidden'); deleteModal.classList.remove('flex'); });
       document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         deleteModal.classList.add('hidden');
@@ -2012,19 +1777,14 @@ ${cleanText}`;
         showToast('Ricetta eliminata');
       });
 
-      // Edit Google Drive / Web link
-      document.getElementById('toggle-drive-edit-btn').addEventListener('click', () => {
-        document.getElementById('drive-edit-panel').classList.toggle('hidden');
-      });
+      document.getElementById('toggle-drive-edit-btn').addEventListener('click', () => document.getElementById('drive-edit-panel').classList.toggle('hidden'));
       document.getElementById('save-drive-url-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const url = document.getElementById('drive-url-input').value.trim();
         state.driveLinks[id] = url;
         document.getElementById('detail-drive-link').href = url || '#';
-        document.getElementById('detail-drive-label').textContent = url
-          ? 'Apri link ricetta originale'
-          : 'Pagina del ricettario originale (Drive) — link da collegare';
+        document.getElementById('detail-drive-label').textContent = url ? 'Apri link ricetta originale' : 'Pagina del ricettario originale (Drive) — link da collegare';
         document.getElementById('drive-edit-panel').classList.add('hidden');
         await saveRecipeOverride(id, { driveUrl: url });
         showToast(state.firebaseReady ? 'Link sincronizzato' : 'Link salvato');
@@ -2037,40 +1797,25 @@ ${cleanText}`;
         }
       });
 
-      // Edit Aneddoto
-      document.getElementById('toggle-anecdote-edit-btn').addEventListener('click', () => {
-        document.getElementById('anecdote-edit-panel').classList.toggle('hidden');
-      });
-      document.getElementById('cancel-anecdote-btn').addEventListener('click', () => {
-        document.getElementById('anecdote-edit-panel').classList.add('hidden');
-      });
+      document.getElementById('toggle-anecdote-edit-btn').addEventListener('click', () => document.getElementById('anecdote-edit-panel').classList.toggle('hidden'));
+      document.getElementById('cancel-anecdote-btn').addEventListener('click', () => document.getElementById('anecdote-edit-panel').classList.add('hidden'));
       document.getElementById('save-anecdote-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
         const text = document.getElementById('anecdote-input').value.trim();
         state.anecdotes[id] = text;
-        document.getElementById('detail-anecdote').textContent = text
-          ? `“${text}”`
-          : 'Nessun aneddoto ancora scritto. Clicca su “Modifica / aggiungi aneddoto” per custodire un ricordo di famiglia.';
+        document.getElementById('detail-anecdote').textContent = text ? `“${text}”` : 'Nessun aneddoto ancora scritto.';
         document.getElementById('anecdote-edit-panel').classList.add('hidden');
         await saveRecipeOverride(id, { anecdote: text });
         showToast(state.firebaseReady ? 'Aneddoto sincronizzato' : 'Aneddoto salvato');
       });
 
-      // Edit Ingredienti
-      document.getElementById('toggle-ingredients-edit-btn').addEventListener('click', () => {
-        document.getElementById('ingredients-edit-panel').classList.toggle('hidden');
-      });
-      document.getElementById('cancel-ingredients-btn').addEventListener('click', () => {
-        document.getElementById('ingredients-edit-panel').classList.add('hidden');
-      });
+      document.getElementById('toggle-ingredients-edit-btn').addEventListener('click', () => document.getElementById('ingredients-edit-panel').classList.toggle('hidden'));
+      document.getElementById('cancel-ingredients-btn').addEventListener('click', () => document.getElementById('ingredients-edit-panel').classList.add('hidden'));
       document.getElementById('save-ingredients-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
-        const lines = document.getElementById('ingredients-input').value
-          .split('\n')
-          .map(l => l.trim())
-          .filter(Boolean);
+        const lines = document.getElementById('ingredients-input').value.split('\n').map(l => l.trim()).filter(Boolean);
         if (lines.length === 0) return;
         state.customIngredients[id] = lines;
         renderIngredientsList(id, lines);
@@ -2090,20 +1835,12 @@ ${cleanText}`;
         showToast('Ingredienti originali ripristinati');
       });
 
-      // Edit Preparazione
-      document.getElementById('toggle-steps-edit-btn').addEventListener('click', () => {
-        document.getElementById('steps-edit-panel').classList.toggle('hidden');
-      });
-      document.getElementById('cancel-steps-btn').addEventListener('click', () => {
-        document.getElementById('steps-edit-panel').classList.add('hidden');
-      });
+      document.getElementById('toggle-steps-edit-btn').addEventListener('click', () => document.getElementById('steps-edit-panel').classList.toggle('hidden'));
+      document.getElementById('cancel-steps-btn').addEventListener('click', () => document.getElementById('steps-edit-panel').classList.add('hidden'));
       document.getElementById('save-steps-btn').addEventListener('click', async () => {
         const id = state.currentRecipeId;
         if (!id) return;
-        const lines = document.getElementById('steps-input').value
-          .split('\n')
-          .map(l => l.trim())
-          .filter(Boolean);
+        const lines = document.getElementById('steps-input').value.split('\n').map(l => l.trim()).filter(Boolean);
         if (lines.length === 0) return;
         state.customSteps[id] = lines;
         renderStepsList(lines);
