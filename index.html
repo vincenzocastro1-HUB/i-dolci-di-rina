@@ -655,6 +655,8 @@
 
     const ASSET_BASE = './assets/';
 
+    // Se i PNG sono dentro sottocartelle, aggiungi il nome della cartella davanti al nome del file:
+    // es. torte: 'Torte e Crostate/Torte e Crostate.png',
     const ILLUSTRATION_FILES = {
       torte: 'Torte e Crostate.png',
       biscotti: 'Biscotti e Piccola pasticceria.png',
@@ -685,28 +687,17 @@
       'Salato e Antipasti': 'vuoto'
     };
 
-    const LEGACY_ICON_MAP = {
-      torta: 'torte', crostata: 'torte', ciambella: 'torte', cassata: 'torte', zelten: 'torte',
-      biscotti: 'biscotti',
-      crema: 'creme', budino: 'creme', tiramisu: 'creme', granita: 'creme',
-      fritti: 'fritti',
-      plumcake: 'lievitati', rotolo: 'lievitati', lievitati: 'lievitati',
-      basi: 'basi',
-      vuoto: 'vuoto'
-    };
-
+    // L'illustrazione segue sempre la categoria effettiva (così non ci sono più disegni sbagliati)
     function resolveRecipeIcon(recipe) {
       const effCat = getEffectiveCategory(recipe);
       if (effCat === 'Salato e Antipasti') return 'vuoto';
-      const mapped = LEGACY_ICON_MAP[recipe.icon] || recipe.icon;
-      if (mapped && mapped !== 'vuoto' && ILLUSTRATION_FILES[mapped]) return mapped;
       return CATEGORY_TO_ICON[effCat] || 'torte';
     }
 
     function getIllustrationHTML(type, altText = 'Illustrazione ricetta') {
       const file = ILLUSTRATION_FILES[type];
       if (!file) return '';
-      const src = ASSET_BASE + encodeURIComponent(file);
+      const src = ASSET_BASE + file.split('/').map(encodeURIComponent).join('/');
       return `<img src="${src}" alt="${altText}" loading="lazy" class="category-illustration" onerror="this.style.display='none'" />`;
     }
 
@@ -735,8 +726,8 @@
     const BASE_RECIPES = [
       { id: 'una-torta-buona', title: 'Una torta buona', category: 'Torte e Crostate', page: 'Pag. 2-3', pageNum: 2, icon: 'torte', traits: ['forno', 'frutta', 'tradizione'], tags: ['Credenza', 'Uva passa', 'Canditi'], anecdote: 'Annotata all’inizio del quaderno: il segreto era lavorarla per mezz’ora intera con tanta pazienza.', ingredients: ['Farina finissima gr. 300', 'Burro gr. 100', 'Zucchero gr. 100', 'Uva passa', 'Un pizzico di sale', 'Bicarbonato [? gr. 5 / 1 cucchiaino]', 'Un uovo e due tuorli', 'Cremor di tartaro gr. 10', 'Canditi a pezzettini gr. 20', 'Latte (per la consistenza)'], steps: ['Ammorbidire il burro a bagnomaria e lavorarlo nella ciotola con le uova.', 'Aggiungere poco per volta la farina e poi il resto, meno l’uva e le polveri; lavorare il composto per mezz’ora almeno.', 'Ridurlo con il latte a giusta consistenza e aggiungere l’uva immersa in acqua tiepida, colata e passata nella farina.', 'Unire il bicarbonato disciolto in poco latte e poi il cremor di tartaro disciolto in 2-3 cucchiaini di latte.', 'Versare in uno stampo alto unto di burro e spolverizzato con zucchero a velo e farina.', 'Cuocere in forno moderato circa mezz’ora finché si forma in cima un rigonfiamento screpolato.'] },
       { id: 'budino-pane', title: 'Il budino con il pane', category: 'Creme e Dolci al Cucchiaio', page: 'Pag. 5', pageNum: 5, icon: 'creme', traits: ['forno', 'frutta', 'liquore', 'tradizione'], tags: ['Recupero', 'Bagnomaria', 'Caramello'], anecdote: 'La ricetta di casa per trasformare il pane secco nel dolce della domenica.', ingredients: ['Due etti e mezzo di pane secco', 'Un po’ di latte', '3 uova', '3 cucchiai di zucchero', 'Un po’ di mandorle', 'Un po’ di frutta candita', 'Uvette', 'Rum'], steps: ['Tagliate a dadetti il pane secco e fatelo rinvenire nel latte caldo schiacciandolo con la forchetta; scolate il latte in più.', 'Unite uova battute, zucchero, mandorle, uvetta, frutta candita e rum.', 'Rivestite di zucchero caramellato uno stampo da forno e versatevi il composto.', 'Mettete in forno a bagnomaria per circa mezz’ora.'] },
-      { id: 'plum-cake-macchiato', title: 'Plum-cake macchiato', category: 'Torte e Crostate', page: 'Pag. 5-6', pageNum: 5.5, icon: 'lievitati', traits: ['forno', 'frutta'], tags: ['Colazione', 'Cacao', 'Canditi'], anecdote: '', ingredients: ['2 etti di farina bianca', 'Un etto e mezzo di burro', '[? 2] cucchiai di lievito in polvere', '1 pizzico di sale', '[? 3] uova', '1 etto e mezzo di zucchero', '[? 1] etto di uve sultanine', 'Un etto di arance e limoni canditi', '[? Mandorle]', 'Cacao'], steps: ['Lavorate la farina con lievito, burro, zucchero, due tuorli; unite tutto con 2 uova, uva e canditi.', 'Foderate uno stampo a cassetta con carta oleata o burro e versate la pasta non oltre i tre quarti.', 'Versate da una parte un po’ di cacao sciolto nel latte.', 'Cuocete in forno caldo per circa un’ora.'] },
-      { id: 'rotolo-riso-canditi', title: 'Rotolo di riso ai canditi', category: 'Torte e Crostate', page: 'Pag. 6-7', pageNum: 6, icon: 'lievitati', traits: ['forno', 'frutta', 'liquore'], tags: ['Riso', 'Cognac', 'Festa'], anecdote: '', ingredients: ['Circa 3 etti di riso', '2 uova', '1 cucchiaio farina bianca', '1 bicchiere latte', 'Sale', '25 gr. uve passe', '25 gr. pinoli', '150 gr. cedro e ciliegine candite', 'Mezzo etto zucchero', '2 bicchierini cognac'], steps: ['Fate bollire il riso in acqua appena salata e scolatelo al dente.', 'Preparate una frittata larga e sottile con 2 uova, farina sciolta nel latte e pizzico di sale.', 'Unite al riso uvetta, pinoli, canditi, zucchero e cognac; riempite la frittata e arrotolatela.', 'Cospargete di zucchero, passate in forno pochi minuti e annaffiate con il cognac rimasto.'] },
+      { id: 'plum-cake-macchiato', title: 'Plum-cake macchiato', category: 'Torte e Crostate', page: 'Pag. 5-6', pageNum: 5.5, icon: 'torte', traits: ['forno', 'frutta'], tags: ['Colazione', 'Cacao', 'Canditi'], anecdote: '', ingredients: ['2 etti di farina bianca', 'Un etto e mezzo di burro', '[? 2] cucchiai di lievito in polvere', '1 pizzico di sale', '[? 3] uova', '1 etto e mezzo di zucchero', '[? 1] etto di uve sultanine', 'Un etto di arance e limoni canditi', '[? Mandorle]', 'Cacao'], steps: ['Lavorate la farina con lievito, burro, zucchero, due tuorli; unite tutto con 2 uova, uva e canditi.', 'Foderate uno stampo a cassetta con carta oleata o burro e versate la pasta non oltre i tre quarti.', 'Versate da una parte un po’ di cacao sciolto nel latte.', 'Cuocete in forno caldo per circa un’ora.'] },
+      { id: 'rotolo-riso-canditi', title: 'Rotolo di riso ai canditi', category: 'Torte e Crostate', page: 'Pag. 6-7', pageNum: 6, icon: 'torte', traits: ['forno', 'frutta', 'liquore'], tags: ['Riso', 'Cognac', 'Festa'], anecdote: '', ingredients: ['Circa 3 etti di riso', '2 uova', '1 cucchiaio farina bianca', '1 bicchiere latte', 'Sale', '25 gr. uve passe', '25 gr. pinoli', '150 gr. cedro e ciliegine candite', 'Mezzo etto zucchero', '2 bicchierini cognac'], steps: ['Fate bollire il riso in acqua appena salata e scolatelo al dente.', 'Preparate una frittata larga e sottile con 2 uova, farina sciolta nel latte e pizzico di sale.', 'Unite al riso uvetta, pinoli, canditi, zucchero e cognac; riempite la frittata e arrotolatela.', 'Cospargete di zucchero, passate in forno pochi minuti e annaffiate con il cognac rimasto.'] },
       { id: 'ciambelle-fritte-miele', title: 'Ciambelle fritte al miele', category: 'Fritti e Carnevale', page: 'Pag. 7', pageNum: 7, icon: 'fritti', traits: ['fritto', 'senza_lattosio', 'tradizione'], tags: ['Miele', 'Alloro', 'Fritto'], anecdote: 'Il profumo unico delle foglie di lauro bollite con il miele.', ingredients: ['500 gr. farina', '40 gr. semolino', '8 tuorli d’uovo', '300 gr. miele', '2 foglie di lauro', '1 litro d’acqua', 'Poco sale', 'Zucchero', 'Strutto per friggere'], steps: ['In casseruola mettete miele, strutto, sale e foglie di lauro.', 'Fate bollire, togliete dal fuoco e unite farina e semolino mescolando velocemente.', 'Rimettete sul fuoco alcuni minuti sempre rimestando.', 'Quando è tiepido togliete il lauro e unite uno alla volta i tuorli.', 'Formate ciambelline, friggete in strutto bollente e cospargete di zucchero.'] },
       { id: 'ravioloni-dolci-fritti', title: 'Ravioloni dolci fritti', category: 'Fritti e Carnevale', page: 'Pag. 9', pageNum: 9, icon: 'fritti', traits: ['fritto', 'frutta', 'liquore'], tags: ['Marmellata', 'Kirsch', 'Carnevale'], anecdote: '', ingredients: ['800 g. farina setacciata', '80 g. burro', '60 g. zucchero', '6 uova', 'Vino bianco', 'Kirsch', 'Marmellata di ciliegie', 'Sale', '2 bustine zucchero vanigliato', 'Olio per friggere'], steps: ['Impastate farina, burro, zucchero, uova, sale, Kirsch e vino bianco.', 'Spianate la pasta sottile e ricavate dischi rotondi con un bicchiere.', 'Farcite metà dei dischi con marmellata, chiudete e sigillate i bordi.', 'Friggete, asciugate e cospargete di zucchero vanigliato.'] },
       { id: 'tortelli-dorati-cannella', title: 'Tortelli dorati alla cannella', category: 'Fritti e Carnevale', page: 'Pag. 10', pageNum: 10, icon: 'fritti', traits: ['fritto', 'tradizione'], tags: ['Cannella', 'Limone'], anecdote: 'Trucco d’epoca: un pezzo di pane secco nell’olio come spia della temperatura.', ingredients: ['3 uova', '3 cucchiai latte', '1 limone', 'Sale', 'Cannella in polvere', 'Lievito in polvere', 'Farina', 'Olio', 'Zucchero al velo'], steps: ['Sbattete le uova con cannella, sale, scorza di limone, latte e farina fino a una pastella fluida.', 'Unite il lievito e mescolate bene.', 'Friggete a cucchiaiate nell’olio caldo usando un pezzo di pane secco come spia.', 'Asciugate su carta assorbente e spolverizzate con zucchero a velo.'] },
@@ -1290,8 +1281,13 @@
         const newCat = document.getElementById('detail-category-select').value;
         state.categories[id] = newCat;
         const customObj = state.customRecipes.find(r => r.id === id);
-        if (customObj) { customObj.category = newCat; await saveCustomRecipeToCloud(customObj); }
-        else await saveRecipeOverride(id, { category: newCat });
+        if (customObj) {
+          customObj.category = newCat;
+          customObj.icon = CATEGORY_TO_ICON[newCat] || 'torte';
+          await saveCustomRecipeToCloud(customObj);
+        } else {
+          await saveRecipeOverride(id, { category: newCat });
+        }
         openRecipe(id, true); renderGrid(); showToast(`Categoria aggiornata: ${newCat}`);
       });
 
@@ -1310,7 +1306,7 @@
         const newRecipe = {
           id: 'custom-' + Date.now(), title, category, source: finalSource,
           page: finalSource || 'Aggiunta di famiglia', pageNum: 100 + state.customRecipes.length,
-          icon: category === 'Salato e Antipasti' ? 'vuoto' : (state.selectedNewIcon || CATEGORY_TO_ICON[category] || 'torte'),
+          icon: category === 'Salato e Antipasti' ? 'vuoto' : (CATEGORY_TO_ICON[category] || 'torte'),
           traits: ['tradizione'], tags: tags.length ? tags : ['Famiglia'],
           anecdote, driveUrl, ingredients, steps, isCustom: true
         };
